@@ -485,6 +485,32 @@ def build_payload() -> dict[str, Any]:
             continue
         rec["k"].append(row)
 
+    # ---------- 空气动力学套件（前铲） ----------
+    # 前铲挂在具体车身（List_UpgradeCarBodyFrontBumper.CarBodyID）上，
+    # 取每台车原厂车身（List_UpgradeCarBody.IsStock=1）对应的那组改装件。
+    # 与尾翼同样的去重规则：只有外观差别、参数完全一致的档位合并。
+    aero_front: dict[str, dict[str, Any]] = {}
+    for cid, lvl, price, mass, ds, wis, d0, d1, f0, f1, ang, isstock in cur.execute(
+            "SELECT b.Ordinal, w.Level, w.Price, w.MassDiff, w.DragScale, w.WindInstabilityScale,"
+            " a.Drag0, a.Drag1, a.Downforce0, a.Downforce1, a.AngleZeroDownforce, w.IsStock"
+            " FROM List_UpgradeCarBody b"
+            " JOIN List_UpgradeCarBodyFrontBumper w ON w.CarBodyID = b.CarBodyID"
+            " LEFT JOIN List_AeroPhysics a ON a.AeroPhysicsID = w.AeroPhysicsID"
+            " WHERE b.IsStock = 1"
+            " ORDER BY b.Ordinal, w.IsStock DESC, w.Level"):
+        rec = aero_front.setdefault(str(cid), {"s": None, "k": []})
+        row = [lvl, price or 0, round(mass or 0, 2), round(ds if ds else 1, 4),
+               round(wis if wis else 1, 3), round(d0 or 0, 2), round(d1 or 0, 2),
+               round(f0 or 0, 2), round(f1 or 0, 2), round(ang or 0, 1)]
+        if isstock:
+            if rec["s"] is None:
+                rec["s"] = row
+            continue
+        key = tuple(row[2:])
+        if any(tuple(k[2:]) == key for k in rec["k"]):
+            continue
+        rec["k"].append(row)
+
     # ---------- 悬挂结构 / 后轮转向 / 转向手感 ----------
     # 三者都挂在 List_UpgradeSpringDamper 的原厂档（IsStock=1）上；
     # 具体悬挂结构要从 List_SuspensionPhysicsType.Path 的文件名里取
@@ -793,7 +819,8 @@ def build_payload() -> dict[str, Any]:
         "wide": wide,      # carId -> [[等级, 价格, 加宽 cm], ...]
         "wideFull": wide_full,  # carId -> {s: 原厂车身, k: [[等级, 价格, 车身...], ...]}
         "bodyFields": BODY_FIELDS,  # 车身数组的字段顺序
-        "aero": aero,      # carId -> {s: 原厂尾翼, k: [[等级, 价格, 质量, 风阻缩放, 稳定性, 风阻0/1, 下压力0/1, 零攻角], ...]}
+        "aero": aero,      # carId -> 尾翼 {s: 原厂, k: [[等级, 价格, 质量, 风阻缩放, 稳定性, 风阻0/1, 下压力0/1, 零攻角], ...]}
+        "aeroF": aero_front,  # carId -> 前铲，结构同上
         "uniform": uniform,  # 全库取值完全一致的字段名（详情页默认折叠）
         "tier": tier_pairs,  # carId -> [[强度序号, 组别序号], ...]（首个为主标签）
         "tierRows": tier_rows,  # carId -> [[强度, 组别, 驱动, 难度, 轮胎, 定位, 备注], ...]

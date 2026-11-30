@@ -433,6 +433,13 @@ class App:
         self._thread(job)
 
 
+def _write_crash(text: str) -> None:
+    try:
+        (HERE / "启动错误.log").write_text(text, encoding="utf-8")
+    except Exception:
+        pass
+
+
 def main() -> None:
     try:
         import ctypes
@@ -441,8 +448,27 @@ def main() -> None:
         pass
     root = Tk()
     App(root)
+
+    def report(exc_type, exc, tb) -> None:
+        text = "".join(traceback.format_exception(exc_type, exc, tb))
+        _write_crash(text)
+        try:
+            messagebox.showerror("运行出错", text[-1800:])
+        except Exception:
+            pass
+
+    root.report_callback_exception = report
+    # 自检：启动后自动退出，供启动脚本/CI 验证环境是否可用
+    import os
+    if os.environ.get("FH6_UI_SELFTEST") == "1":
+        root.after(900, root.destroy)
     root.mainloop()
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback as _tb
+        _write_crash(_tb.format_exc())
+        raise

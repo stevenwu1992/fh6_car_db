@@ -763,6 +763,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     padding-bottom:9px;border-bottom:1px solid var(--ink);
     font:600 17px/1.2 var(--disp);letter-spacing:.01em;
   }
+  .sec h4.aerosub{display:flex;align-items:baseline;gap:8px;margin:20px 0 8px;
+    font:600 13px/1.3 var(--text);color:var(--ink);letter-spacing:.02em}
+  .sec h4.aerosub em{font-style:normal;font-weight:500;font-size:11.5px;color:var(--steel)}
+  .sec h4.aerosub:first-of-type{margin-top:14px}
   .sec h3 em{font:400 12.5px/1 var(--text);color:var(--steel);font-style:normal;letter-spacing:.02em}
   .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}
   .kv>span{min-width:0}
@@ -2710,9 +2714,8 @@ function openCar(id) {
       <p class="hint">同一台车若在不同改装等级下都有推荐，会分多行列出；备注为原表作者对该调校的说明。</p></div></section>`;
   }
 
-  /* 空气动力学套件：尾翼改装的阻力/下压力曲线（List_UpgradeRearWing + List_AeroPhysics） */
-  const ae = (DATA.aero || {})[String(c.id)];
-  if (ae && ae.k.length) {
+  /* 空气动力学套件：前铲与尾翼分开列，各自的原厂 + 改装档 */
+  {
     const num = v => (v === null || v === undefined ? 0 : Number(v));
     const pair = (a, b) => (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9
       ? "—" : `${num(a).toFixed(1)} <i>→</i> ${num(b).toFixed(1)}`);
@@ -2720,8 +2723,9 @@ function openCar(id) {
       const d = (num(v) - 1) * 100;
       return `×${num(v).toFixed(3)}${Math.abs(d) < 0.05 ? "" : `<em>${d > 0 ? "+" : ""}${d.toFixed(1)}%</em>`}`;
     };
-    const st = ae.s;
-    const rowOf = (r, stock) => `<tr class="${stock ? "isstock" : ""}">
+    const block = (title, data, note) => {
+      if (!data || !(data.k || []).length) return "";
+      const rowOf = (r, stock) => `<tr class="${stock ? "isstock" : ""}">
         <td><span class="lv">${stock ? "原厂" : "Lv " + r[0]}</span></td>
         <td>${stock ? "—" : nf(r[1])}</td>
         <td>${stock ? "—" : (r[2] > 0 ? "+" : "") + num(r[2]).toFixed(1)}</td>
@@ -2730,14 +2734,21 @@ function openCar(id) {
         <td>${pair(r[7], r[8])}</td>
         <td>${pair(r[5], r[6])}</td>
         <td>${num(r[9]).toFixed(1)}<i>°</i></td></tr>`;
-    html += `<section class="sec"><h3><span>空气动力学套件</span><em>${ae.k.length} 档可选</em></h3><div class="tirewrap">
+      return `<h4 class="aerosub">${title}<em>${data.k.length} 档可选</em></h4><div class="tirewrap">
       <table class="tire swp awing">
       <thead><tr><th>套件</th><th>价格</th><th>质量</th><th>风阻缩放</th><th>稳定性</th>
       <th>下压力<em>低 → 高攻角</em></th><th>空气阻力<em>低 → 高攻角</em></th><th>零攻角</th></tr></thead><tbody>
-      ${st ? rowOf(st, true) : ""}${ae.k.map(r => rowOf(r, false)).join("")}
+      ${data.s ? rowOf(data.s, true) : ""}${data.k.map(r => rowOf(r, false)).join("")}
       </tbody></table>
-      <p class="hint">下压力与空气阻力取自 List_AeroPhysics，是尾翼攻角滑杆两端的标定值；
-      风阻缩放为该套件对整车风阻的乘数（&lt;1 表示更省风），稳定性数值越低越不易被侧风扰动。</p></div></section>`;
+      <p class="hint">${note}</p></div>`;
+    };
+    const front = block("前铲（车头）", (DATA.aeroF || {})[String(c.id)],
+      "前铲数据取自 List_UpgradeCarBodyFrontBumper + List_AeroPhysics（原厂车身对应档位）；下压力 / 空气阻力为攻角两端的标定值。");
+    const rear = block("尾翼（车尾）", (DATA.aero || {})[String(c.id)],
+      "尾翼数据取自 List_UpgradeRearWing + List_AeroPhysics；风阻缩放为该套件对整车风阻的乘数（<1 更省风），稳定性越低越不易被侧风扰动。");
+    if (front || rear) {
+      html += `<section class="sec"><h3><span>空气动力学套件</span></h3>${front}${rear}</section>`;
+    }
   }
 
   /* 车辆悬挂：前后结构 / 转向手感 / 后轮转向（支持的车型才出标签块） */

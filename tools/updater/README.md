@@ -13,7 +13,8 @@
 py -3 tools\updater\app.py
 ```
 
-界面进程只需要 `tkinter + Pillow`（系统 Python 3.11 自带）；
+启动脚本会自动探测带 `tkinter + Pillow` 的解释器（优先 `py -3`，再退回系统 Python 3.11），
+找不到会给出提示；运行期异常写入 `tools/updater/启动错误.log`。界面进程只需要 `tkinter + Pillow`；
 真正跑 `build_web.py` 的解释器会自动挑一个装了 `openpyxl / zhconv` 的，
 也可以用环境变量 `FH6_BUILD_PYTHON` 指定。
 
