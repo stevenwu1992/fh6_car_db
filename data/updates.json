@@ -1,9 +1,9 @@
 [
  {
-  "id": "20261201-024600",
+  "id": "20261201-031951",
   "version": "3.498.592.0",
   "db_time": "2026-12-01 03:00",
-  "published_at": "2026-12-01 02:46:00",
+  "published_at": "2026-12-01 03:19:51",
   "cars_before": 691,
   "cars_after": 705,
   "new_cars": [
@@ -14,7 +14,11 @@
     "year": 2011,
     "cls": "C",
     "pi": 480,
-    "media": "FOR_SVTRaptor_12"
+    "media": "FOR_SVTRaptor_12",
+    "acq": "赛季赛奖励",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 2656,
@@ -23,7 +27,11 @@
     "year": 2007,
     "cls": "D",
     "pi": 362,
-    "media": "TOY_HiluxArctic_14"
+    "media": "TOY_HiluxArctic_14",
+    "acq": "赛季赛奖励",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 2985,
@@ -32,7 +40,11 @@
     "year": 1973,
     "cls": "D",
     "pi": 177,
-    "media": "LR_RangeRover_70"
+    "media": "LR_RangeRover_70",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 3188,
@@ -41,7 +53,11 @@
     "year": 1989,
     "cls": "A",
     "pi": 605,
-    "media": "POR_65_911Desert_85"
+    "media": "POR_65_911Desert_85",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 3261,
@@ -50,7 +66,11 @@
     "year": 1968,
     "cls": "D",
     "pi": 100,
-    "media": "REN_4L_68"
+    "media": "REN_4L_68",
+    "acq": "车房宝物",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 3898,
@@ -59,7 +79,11 @@
     "year": 2024,
     "cls": "C",
     "pi": 420,
-    "media": "SUB_Outback_24"
+    "media": "SUB_Outback_24",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4071,
@@ -68,7 +92,11 @@
     "year": 2024,
     "cls": "C",
     "pi": 435,
-    "media": "LEX_GX550_24"
+    "media": "LEX_GX550_24",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4120,
@@ -77,7 +105,11 @@
     "year": 1996,
     "cls": "A",
     "pi": 643,
-    "media": "NIS_Skyline400R_96"
+    "media": "NIS_Skyline400R_96",
+    "acq": "Car Pass",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4189,
@@ -86,7 +118,11 @@
     "year": 1964,
     "cls": "D",
     "pi": 100,
-    "media": "DAT_Baby_65"
+    "media": "DAT_Baby_65",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4274,
@@ -95,7 +131,11 @@
     "year": 1971,
     "cls": "S2",
     "pi": 835,
-    "media": "DAT_46_1600WTA_71"
+    "media": "DAT_46_1600WTA_71",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4301,
@@ -104,7 +144,11 @@
     "year": 1986,
     "cls": "A",
     "pi": 624,
-    "media": "MAZ_RX7Drift_86"
+    "media": "MAZ_RX7Drift_86",
+    "acq": "Car Pass",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4302,
@@ -113,7 +157,11 @@
     "year": 1993,
     "cls": "S1",
     "pi": 795,
-    "media": "MAZ_RX7Drift_93"
+    "media": "MAZ_RX7Drift_93",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4309,
@@ -122,7 +170,11 @@
     "year": 2025,
     "cls": "C",
     "pi": 474,
-    "media": "TOY_4RunnerTRDPro_25"
+    "media": "TOY_4RunnerTRDPro_25",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    },
    {
     "id": 4327,
@@ -131,7 +183,11 @@
     "year": 2005,
     "cls": "B",
     "pi": 528,
-    "media": "SUB_ForesterSTI_05"
+    "media": "SUB_ForesterSTI_05",
+    "acq": "Autoshow / Wheelspin",
+    "sea": [
+     8
+    ]
    }
   ],
   "changed_cars": [],
@@ -238,6 +294,226 @@
     "t": "List_UpgradeCarBodyChassisStiffness",
     "old": 2337,
     "new": 2400
+   },
+   {
+    "t": "List_UpgradeCarBodyFrontBumper",
+    "old": 1832,
+    "new": 1885
+   },
+   {
+    "t": "List_UpgradeCarBodyHood",
+    "old": 1253,
+    "new": 1282
+   },
+   {
+    "t": "List_UpgradeCarBodyRearBumper",
+    "old": 1106,
+    "new": 1130
+   },
+   {
+    "t": "List_UpgradeCarBodySideSkirt",
+    "old": 1104,
+    "new": 1130
+   },
+   {
+    "t": "List_UpgradeCarBodyTireAspectRatioFront",
+    "old": 1896,
+    "new": 1903
+   },
+   {
+    "t": "List_UpgradeCarBodyTireAspectRatioRear",
+    "old": 1912,
+    "new": 1919
+   },
+   {
+    "t": "List_UpgradeCarBodyTireWidthFront",
+    "old": 3611,
+    "new": 3720
+   },
+   {
+    "t": "List_UpgradeCarBodyTireWidthRear",
+    "old": 3703,
+    "new": 3812
+   },
+   {
+    "t": "List_UpgradeCarBodyTrackSpacingFront",
+    "old": 2232,
+    "new": 2283
+   },
+   {
+    "t": "List_UpgradeCarBodyTrackSpacingRear",
+    "old": 2233,
+    "new": 2279
+   },
+   {
+    "t": "List_UpgradeCarBodyWeight",
+    "old": 2654,
+    "new": 2718
+   },
+   {
+    "t": "List_UpgradeDrivetrain",
+    "old": 1419,
+    "new": 1448
+   },
+   {
+    "t": "List_UpgradeDrivetrainClutch",
+    "old": 1817,
+    "new": 1858
+   },
+   {
+    "t": "List_UpgradeDrivetrainDifferential",
+    "old": 3591,
+    "new": 3660
+   },
+   {
+    "t": "List_UpgradeDrivetrainDriveline",
+    "old": 1998,
+    "new": 2037
+   },
+   {
+    "t": "List_UpgradeDrivetrainTransmission",
+    "old": 5212,
+    "new": 5320
+   },
+   {
+    "t": "List_UpgradeEngine",
+    "old": 3270,
+    "new": 3453
+   },
+   {
+    "t": "List_UpgradeEngineCSC",
+    "old": 311,
+    "new": 350
+   },
+   {
+    "t": "List_UpgradeEngineCamshaft",
+    "old": 1780,
+    "new": 1819
+   },
+   {
+    "t": "List_UpgradeEngineDSC",
+    "old": 557,
+    "new": 581
+   },
+   {
+    "t": "List_UpgradeEngineDisplacement",
+    "old": 1874,
+    "new": 1911
+   },
+   {
+    "t": "List_UpgradeEngineExhaust",
+    "old": 1851,
+    "new": 1896
+   },
+   {
+    "t": "List_UpgradeEngineFlywheel",
+    "old": 2157,
+    "new": 2201
+   },
+   {
+    "t": "List_UpgradeEngineFuelSystem",
+    "old": 1721,
+    "new": 1759
+   },
+   {
+    "t": "List_UpgradeEngineIgnition",
+    "old": 1695,
+    "new": 1730
+   },
+   {
+    "t": "List_UpgradeEngineIntake",
+    "old": 1892,
+    "new": 1935
+   },
+   {
+    "t": "List_UpgradeEngineIntercooler",
+    "old": 1689,
+    "new": 1727
+   },
+   {
+    "t": "List_UpgradeEngineManifold",
+    "old": 850,
+    "new": 864
+   },
+   {
+    "t": "List_UpgradeEngineOilCooling",
+    "old": 1745,
+    "new": 1788
+   },
+   {
+    "t": "List_UpgradeEnginePistonsCompression",
+    "old": 1630,
+    "new": 1662
+   },
+   {
+    "t": "List_UpgradeEngineRestrictorPlate",
+    "old": 120,
+    "new": 126
+   },
+   {
+    "t": "List_UpgradeEngineTurboSingle",
+    "old": 1045,
+    "new": 1072
+   },
+   {
+    "t": "List_UpgradeEngineTurboTwin",
+    "old": 1206,
+    "new": 1218
+   },
+   {
+    "t": "List_UpgradeEngineValves",
+    "old": 1929,
+    "new": 1973
+   },
+   {
+    "t": "List_UpgradeMotor",
+    "old": 43,
+    "new": 44
+   },
+   {
+    "t": "List_UpgradeRearWing",
+    "old": 1730,
+    "new": 1787
+   },
+   {
+    "t": "List_UpgradeRimSizeFront",
+    "old": 2393,
+    "new": 2461
+   },
+   {
+    "t": "List_UpgradeRimSizeRear",
+    "old": 2395,
+    "new": 2463
+   },
+   {
+    "t": "List_UpgradeSpringDamper",
+    "old": 2846,
+    "new": 2891
+   },
+   {
+    "t": "List_UpgradeTireCompound",
+    "old": 6911,
+    "new": 7054
+   },
+   {
+    "t": "List_Wheels",
+    "old": 1279,
+    "new": 1293
+   },
+   {
+    "t": "OnDiscContent",
+    "old": 640,
+    "new": 652
+   },
+   {
+    "t": "PrizeCars",
+    "old": 104,
+    "new": 106
+   },
+   {
+    "t": "UpgradePresetPackages",
+    "old": 450,
+    "new": 456
    }
   ]
  }

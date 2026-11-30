@@ -26,6 +26,7 @@ CAR_DIR = OUT / "assets" / "car"
 DATA_DIR = ROOT / "data"
 UPDATES_JSON = DATA_DIR / "updates.json"
 SITE_META = DATA_DIR / "site.json"
+ACQ_PATCH = DATA_DIR / "acq_patch.json"
 BACKUP_DIR = ROOT / "backups"
 BUILD_SCRIPT = ROOT / "build_web.py"
 
@@ -33,7 +34,7 @@ DICT_TABLES = ["_中文字典", "_字段字典", "_枚举字典", "_表目录"]
 CODE_FILES = [
     "build.py", "build_web.py", "web_template.py", "dictionary.py",
     "build_assets.py", "tables.py", "strtable.py", "field_names.py",
-    "physics_dict.py",
+    "physics_dict.py", "updates_page.py",
 ]
 CLASS_ORDER = {0: "D", 1: "C", 2: "B", 3: "A", 4: "S1", 5: "S2", 6: "R", 7: "X"}
 
@@ -219,6 +220,45 @@ def _same(a: Any, b: Any) -> bool:
     return a == b
 
 
+def derive_acquisition(new_db: Path, ids: list[int]) -> tuple[dict[int, dict[str, Any]], int]:
+    """从游戏库推断新车的获取方式与所属赛季。
+
+    依据：
+      · ContentOffersMapping + ContentOffers(Style='Car') → Car Pass，ReleaseOrder 即赛季号
+      · BarnfindCars → 车房宝物；PrizeCars → 赛季赛奖励
+      · 其余按车展 / 轮盘（游戏内绝大多数车的来源）
+    """
+    con = _connect(new_db)
+    try:
+        offers: dict[int, int] = {}
+        for cid, order, style in con.execute(
+                "SELECT m.ContentId, o.ReleaseOrder, o.Style FROM ContentOffersMapping m "
+                "JOIN ContentOffers o ON o.Id=m.OfferId"):
+            try:
+                if str(style).lower() == "car":
+                    offers[int(cid)] = int(order or 0)
+            except (TypeError, ValueError):
+                continue
+        barn = {r[0] for r in con.execute("SELECT CarId FROM BarnfindCars")}
+        prize = {r[0] for r in con.execute("SELECT CarId FROM PrizeCars")}
+        season = max(offers.values()) if offers else 1
+        out: dict[int, dict[str, Any]] = {}
+        for cid in ids:
+            if cid in offers:
+                out[cid] = {"acq": "Car Pass", "sea": [offers[cid]], "cp": 1,
+                            "src": f"ContentOffers.ReleaseOrder={offers[cid]}"}
+            elif cid in barn:
+                out[cid] = {"acq": "车房宝物", "sea": [season], "cp": 0, "src": "BarnfindCars"}
+            elif cid in prize:
+                out[cid] = {"acq": "赛季赛奖励", "sea": [season], "cp": 0, "src": "PrizeCars"}
+            else:
+                out[cid] = {"acq": "Autoshow / Wheelspin", "sea": [season], "cp": 0,
+                            "src": "默认（车展 / 轮盘）"}
+        return out, season
+    finally:
+        con.close()
+
+
 def diff_databases(old_db: Path, new_db: Path) -> dict[str, Any]:
     """比对两份游戏库：新增车、删除车、共同车的字段变化。"""
     if not old_db.exists() or not new_db.exists():
@@ -346,7 +386,7 @@ def _import_new_car_dict(con: sqlite3.Connection, entries: list[dict[str, Any]])
         con.commit()
 
 
-def make_thumbnail(src: Path, dest: Path, width: int = 420) -> None:
+def make_thumbnail(src: Path, dest: Path, width: int = 420, quality: int = 80) -> None:
     from PIL import Image  # noqa: PLC0415
 
     im = Image.open(src).convert("RGBA")
@@ -358,7 +398,7 @@ def make_thumbnail(src: Path, dest: Path, width: int = 420) -> None:
         h = round(im.height * width / im.width)
         im = im.resize((width, h), Image.LANCZOS)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    im.save(dest, "WEBP", quality=80, method=6)
+    im.save(dest, "WEBP", quality=quality, method=6)
 
 
 def _find_thumb(folder: Path, cid: int) -> Path | None:
@@ -381,9 +421,12 @@ def import_thumbnails(folder: Path, ids: list[int], log: Logger = _log_default) 
             missing.append(cid)
             continue
         dest = CAR_DIR / f"{cid}.webp"
+        big = CAR_DIR / "big" / f"{cid}.webp"
         make_thumbnail(src, dest)
+        make_thumbnail(src, big, width=680, quality=82)
         ok.append(cid)
-        log(f"  缩略图 {cid} ← {src.name}  ({dest.stat().st_size / 1024:.1f} KB)")
+        log(f"  缩略图 {cid} ← {src.name}  ({dest.stat().st_size / 1024:.1f} KB)"
+            f" + 大图 {big.stat().st_size / 1024:.1f} KB")
     return {"ok": ok, "missing": missing}
 
 
@@ -442,7 +485,7 @@ def make_backup(version: str = "", log: Logger = _log_default) -> Path:
             zf.write(p, f"output/{p.name}")
         if SITE_DB.exists():
             zf.write(SITE_DB, f"output/{SITE_DB.name}")
-        for p in (UPDATES_JSON, SITE_META):
+        for p in (UPDATES_JSON, SITE_META, ACQ_PATCH):
             if p.exists():
                 zf.write(p, f"data/{p.name}")
     prune_backups(keep=3)
@@ -468,7 +511,7 @@ def rollback(backup_zip: Path, rebuild: bool = True, log: Logger = _log_default)
             zf.extractall(td)
             names = set(zf.namelist())
         # 备份里没有的记录文件，说明当时还不存在：回滚后要一并清掉，否则会留下"未来"的记录
-        for rel in ("data/updates.json", "data/site.json"):
+        for rel in ("data/updates.json", "data/site.json", "data/acq_patch.json"):
             if rel not in names and (ROOT / rel).exists():
                 (ROOT / rel).unlink()
                 log(f"  移除 {rel}")
@@ -557,6 +600,9 @@ def run_build(log: Logger = _log_default) -> None:
 
 def append_history(entry: dict[str, Any]) -> None:
     hist = _read_json(UPDATES_JSON, [])
+    # 同一版本 + 同一数据库时间视为一次更新的重跑，覆盖旧记录而不是堆两条
+    key = (entry.get("version"), entry.get("db_time"))
+    hist = [e for e in hist if (e.get("version"), e.get("db_time")) != key]
     hist.insert(0, entry)
     # 只留最近 30 次，页面不用背着全部历史
     _write_json(UPDATES_JSON, hist[:30])
@@ -570,7 +616,8 @@ def _trim_changes(changes: list[dict[str, Any]], max_cars: int = 40, max_fields:
 
 
 def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
-                 version: str, db_time: str, log: Logger = _log_default) -> dict[str, Any]:
+                 version: str, db_time: str, log: Logger = _log_default,
+                 acq: dict[int, dict[str, Any]] | None = None) -> dict[str, Any]:
     """执行一次完整更新：备份 → 比对 → 换库 → 缩略图 → 更新记录 → 重建页面。"""
     log("① 备份当前网站 …")
     make_backup(version="", log=log)
@@ -587,6 +634,14 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
     for c in d["changed_cars"]:
         c["name"] = name_of.get(c["id"], f"车辆 {c['id']}")
     log(f"  已有车辆数据变化：{len(d['changed_cars'])} 台 / {sum(len(c['changes']) for c in d['changed_cars'])} 项")
+
+    auto_acq, season = derive_acquisition(new_db, d["new_ids"])
+    if acq:
+        for cid, rec in acq.items():
+            if int(cid) in auto_acq:
+                auto_acq[int(cid)].update({k: rec[k] for k in ("acq", "sea", "cp") if k in rec})
+    log(f"  获取方式：Car Pass {sum(1 for v in auto_acq.values() if v['acq']=='Car Pass')} 台，"
+        f"其它 {sum(1 for v in auto_acq.values() if v['acq']!='Car Pass')} 台（第 {season} 赛季）")
 
     log("③ 替换站点数据库（保留字典表）…")
     _swap_site_db(new_db, d["new_cars"], log)
@@ -605,14 +660,22 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
         "db_time": db_time,
         "published_at": stamp.strftime("%Y-%m-%d %H:%M:%S"),
         "cars_before": d["cars_before"], "cars_after": d["cars_after"],
-        "new_cars": [{k: c[k] for k in ("id", "name", "brand", "year", "cls", "pi", "media")}
-                     for c in d["new_cars"]],
-        "changed_cars": _trim_changes(d["changed_cars"]),
+        "new_cars": [{
+            **{k: c[k] for k in ("id", "name", "brand", "year", "cls", "pi", "media")},
+            "acq": auto_acq.get(c["id"], {}).get("acq", ""),
+            "sea": auto_acq.get(c["id"], {}).get("sea", []),
+        } for c in d["new_cars"]],
+        "changed_cars": d["changed_cars"],          # 完整差异，独立页面展示
         "changed_total": len(d["changed_cars"]),
-        "changed_fields": sum(len(c["changes"]) for c in d["changed_cars"]) ,
+        "changed_fields": sum(len(c["changes"]) for c in d["changed_cars"]),
         "thumbs": len(thumbs_res["ok"]),
-        "tables": d["tables"][:20],
+        "tables": d["tables"],
     }
+    patch = _read_json(DATA_DIR / "acq_patch.json", {})
+    for cid, rec in auto_acq.items():
+        patch[str(cid)] = {"acq": rec.get("acq", ""), "sea": rec.get("sea", []), "cp": rec.get("cp", 0)}
+    _write_json(DATA_DIR / "acq_patch.json", patch)
+
     append_history(entry)
     log(f"⑤ 写入更新记录（{len(entry['new_cars'])} 台新车，{entry['changed_total']} 台车数据调整）")
     _write_json(SITE_META, {"game_version": version or "", "data_updated": db_time})
@@ -626,6 +689,11 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
 def preview_update(old_db: Path, new_db: Path) -> dict[str, Any]:
     """只读预览：给界面展示，不写任何文件。"""
     d = diff_databases(old_db, new_db)
+    acq, season = derive_acquisition(new_db, d["new_ids"])
+    for c in d["new_cars"]:
+        c.update({k: acq[c["id"]][k] for k in ("acq", "sea", "cp", "src")})
+    d["season"] = season
+    d["acq"] = acq
     if SITE_DB.exists():
         con = _connect(SITE_DB)
         names = {r[0]: r[1] for r in con.execute("SELECT 车辆ID, 完整车名 FROM _中文字典")}

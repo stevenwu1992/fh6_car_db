@@ -896,31 +896,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     background:var(--paper-2);border:1px solid var(--rule-soft);
   }
   .about-author p{margin:0 0 14px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
-  /* 数据更新记录 */
-  .upd{padding:18px 0;border-bottom:1px solid var(--rule-soft)}
-  .upd:first-child{padding-top:2px}
-  .upd-h{display:flex;align-items:flex-start;gap:12px}
-  .upd-h h3{font:600 19px/1.25 var(--disp);margin:0 0 4px}
-  .upd-h p{margin:0;font-size:12.5px;color:var(--steel);line-height:1.6}
-  .upd-h p b{color:var(--ink)}
-  .upd-tag{margin-left:auto;font:600 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--accent);
-    border:1px solid currentColor;border-radius:99px;padding:4px 8px;white-space:nowrap}
-  .upd h4{font:600 12px/1.4 var(--text);letter-spacing:.08em;color:var(--steel);margin:16px 0 8px}
-  .upd-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
-  .upd-car{display:block;border:1px solid var(--rule-soft);border-radius:var(--r);padding:8px;
-    text-decoration:none;color:inherit;background:var(--paper-2);transition:border-color .15s}
-  .upd-car:hover{border-color:var(--ink)}
-  .upd-car img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;margin-bottom:6px}
-  .upd-car b{display:block;font-size:12.5px;line-height:1.35;color:var(--ink)}
-  .upd-car span{display:block;font-size:11px;color:var(--steel);margin-top:2px}
-  .upd-chg{display:grid;gap:2px}
-  .upd-chg-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;font-size:12.5px;
-    line-height:1.6;padding:6px 0;border-bottom:1px dashed var(--rule-soft)}
-  .upd-chg-row b{color:var(--ink);font-weight:600}
-  .upd-chg-row span{color:var(--steel)}
-  .upd-chg-row i{font-style:normal;color:var(--accent);font-weight:600}
-  .upd-empty{font-size:12.5px;color:var(--steel);line-height:1.7}
-  @media(max-width:760px){.upd-chg-row{grid-template-columns:1fr;gap:2px}}
   .about-author p b{font-weight:600;color:var(--ink)}
   .about-author .about-link{
     display:inline-flex;align-items:center;gap:8px;
@@ -1151,7 +1126,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <a href="#catalogue" data-view="table">数据表</a>
       <button id="navCompare">并排比对</button>
       <button id="navGlossary">字段说明</button>
-      <button id="navUpdates">更新记录</button>
+      <a href="updates.html">更新记录</a>
       <button id="navAuth" class="nav-auth" aria-haspopup="dialog">登录</button>
     </div>
   </nav>
@@ -1393,17 +1368,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="mb">
       <div id="cBody" style="padding-top:8px"></div>
     </div>
-  </div>
-</div>
-
-<div class="modal" id="updates" role="dialog" aria-modal="true" aria-label="数据更新记录">
-  <div class="box about-box">
-    <div class="mh">
-      <h2>数据更新记录</h2>
-      <div class="grow"></div>
-      <button class="btn btn--line" id="btnUpdatesClose">关闭</button>
-    </div>
-    <div class="mb about-body"><div id="updBody"></div></div>
   </div>
 </div>
 
@@ -3086,61 +3050,10 @@ function openAbout() {
 $("heroAbout").onclick = openAbout;
 $("btnAboutClose").onclick = closeModals;
 
-/* ── 数据更新记录 ───────────────────────────────── */
-function openUpdates() {
-  closeCar();
-  renderUpdates();
-  $("updates").classList.add("on"); scrim.classList.add("on");
-  document.body.style.overflow = "hidden";
-}
-$("navUpdates").onclick = openUpdates;
-$("btnUpdatesClose").onclick = closeModals;
-
-const updVal = v => (v === null || v === undefined || v === "") ? "—"
-  : (typeof v === "number" ? String(Math.round(v * 1000) / 1000) : String(v));
-
-function renderUpdates() {
-  const box = $("updBody");
-  const list = DATA.updates || [];
-  if (!list.length) {
-    box.innerHTML = `<p class="upd-empty">还没有更新记录。数据更新后，这里会按时间倒序列出每次新增的车辆与数据调整。</p>`;
-    return;
-  }
-  box.innerHTML = list.map((u, i) => {
-    const cars = u.new_cars || [];
-    const chg = u.changed_cars || [];
-    return `<section class="upd">
-      <div class="upd-h">
-        <div>
-          <h3>${esc(u.version || "未命名版本")}</h3>
-          <p>数据库时间 ${esc(u.db_time || "—")} · 车辆 ${u.cars_before ?? "—"} → <b>${u.cars_after ?? "—"}</b>
-            ${cars.length ? ` · 新增 <b>${cars.length}</b> 台` : ""}
-            ${chg.length ? ` · 数据调整 <b>${u.changed_total ?? chg.length}</b> 台` : ""}</p>
-        </div>
-        ${i === 0 ? `<span class="upd-tag">最新</span>` : ""}
-      </div>
-      ${cars.length ? `<h4>新增车辆</h4><div class="upd-cars">${cars.map(c => `
-        <a class="upd-car" href="#" data-car="${c.id}" title="查看 ${esc(c.name)}">
-          <img src="assets/car/${c.id}.webp" alt="" loading="lazy" onerror="this.remove()">
-          <b>${esc(c.name)}</b><span>${esc(String(c.year || ""))} · ${esc(c.cls || "")} ${c.pi ?? ""}</span>
-        </a>`).join("")}</div>` : ""}
-      ${chg.length ? `<h4>数据调整</h4><div class="upd-chg">${chg.map(c => `
-        <div class="upd-chg-row"><b>${esc(c.name || ("车辆 " + c.id))}</b>
-          <span>${(c.changes || []).map(x => `${esc(x.cn || x.f)} ${esc(updVal(x.old))} → <i>${esc(updVal(x.new))}</i>`).join("；")}</span>
-        </div>`).join("")}</div>
-        ${(u.changed_total || 0) > chg.length ? `<p class="upd-empty">仅列出前 ${chg.length} 台，共 ${u.changed_total} 台有变化。</p>` : ""}` : ""}
-    </section>`;
-  }).join("");
-  box.querySelectorAll(".upd-car").forEach(a => {
-    a.onclick = e => { e.preventDefault(); closeModals(); openCar(+a.dataset.car); };
-  });
-}
-
 function closeModals() {
   $("glossary").classList.remove("on");
   $("curves").classList.remove("on");
   $("about").classList.remove("on");
-  $("updates").classList.remove("on");
   $("cmp").classList.remove("on");
   scrim.classList.remove("on");
   if (!drawer.classList.contains("on")) document.body.style.overflow = "";

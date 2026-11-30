@@ -618,6 +618,16 @@ def build_payload() -> dict[str, Any]:
         if cid not in acq_map or not acq_map[cid][0]:
             acq_map[cid] = parse_acq(txt)
 
+    # 更新工具从游戏库推断的新车获取方式（含赛季），优先级最高
+    for k, rec in _read_json(DATA_DIR / "acq_patch.json", {}).items():
+        try:
+            cid = int(k)
+        except (TypeError, ValueError):
+            continue
+        acq_map[cid] = (str(rec.get("acq", "")),
+                        [int(x) for x in rec.get("sea", [])],
+                        int(rec.get("cp", 0)))
+
     rows: list[list[Any]] = []
     full_rows: list[list[Any]] = []
     for r in cars:
@@ -783,7 +793,6 @@ def build_payload() -> dict[str, Any]:
         "wide": wide,      # carId -> [[等级, 价格, 加宽 cm], ...]
         "wideFull": wide_full,  # carId -> {s: 原厂车身, k: [[等级, 价格, 车身...], ...]}
         "bodyFields": BODY_FIELDS,  # 车身数组的字段顺序
-        "updates": _read_json(UPDATES_JSON, []),   # 数据更新记录（更新工具写入）
         "aero": aero,      # carId -> {s: 原厂尾翼, k: [[等级, 价格, 质量, 风阻缩放, 稳定性, 风阻0/1, 下压力0/1, 零攻角], ...]}
         "uniform": uniform,  # 全库取值完全一致的字段名（详情页默认折叠）
         "tier": tier_pairs,  # carId -> [[强度序号, 组别序号], ...]（首个为主标签）
@@ -1154,6 +1163,17 @@ def write_admin(payload: dict[str, Any]) -> None:
     (OUT.parent / "admin.html").write_text(html, encoding="utf-8")
     print(f"[OK] admin.html  {(OUT.parent / 'admin.html').stat().st_size / 1024:.0f} KB")
 
+
+def write_updates_page() -> None:
+    """独立的更新记录页：逐车逐字段的完整差异，不塞进主页 payload。"""
+    from updates_page import render
+
+    html = render(_read_json(UPDATES_JSON, []))
+    out = OUT.parent / "updates.html"
+    out.write_text(html, encoding="utf-8")
+    print(f"[OK] updates.html  {out.stat().st_size / 1024:.0f} KB")
+
+
 def main() -> int:
     if not DB.exists():
         raise SystemExit(f"找不到数据库：{DB}")
@@ -1168,6 +1188,7 @@ def main() -> int:
         print(f"[OK] {path.name} + {HANS_ASCII[theme]}  {path.stat().st_size / 1024:.0f} KB")
 
     write_admin(payload)
+    write_updates_page()
 
     # ── 繁體版：分类名换成 CHT 原文，其余文案整体转繁 ──
     hant = copy.deepcopy(payload)

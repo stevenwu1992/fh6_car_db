@@ -12,7 +12,7 @@ import traceback
 import webbrowser
 from datetime import datetime
 from pathlib import Path
-from tkinter import BOTH, END, LEFT, RIGHT, X, Y, StringVar, Tk, filedialog, messagebox
+from tkinter import BOTH, END, LEFT, RIGHT, X, Y, StringVar, Tk, Toplevel, filedialog, messagebox
 from tkinter import ttk
 
 HERE = Path(__file__).resolve().parent
@@ -132,6 +132,14 @@ class App:
                                    [("t", "数据表", 300), ("old", "旧行数", 100), ("new", "新行数", 100)],
                                    [300, 100, 100])
         self.res.add(self.tree_tab.master, text=" 其他数据表 ")
+        self.tree_acq = self._tree(self.res, "获取方式",
+                                   [("id", "ID", 60), ("name", "车辆", 260),
+                                    ("acq", "获取方式", 170), ("sea", "赛季", 70),
+                                    ("src", "推断依据", 180)],
+                                   [60, 260, 170, 70, 180])
+        self.tree_acq._parent_frame.configure(takefocus=True)
+        self.res.add(self.tree_acq.master, text=" 获取方式 / 赛季 ")
+        self.tree_acq.bind("<Double-1>", lambda e: self._edit_acq())
 
         logbox = ttk.LabelFrame(tab, text=" 日志 ", padding=6)
         logbox.pack(fill=BOTH, expand=False, pady=(8, 0))
@@ -267,12 +275,66 @@ class App:
         self.tree_tab.delete(*self.tree_tab.get_children())
         for t in d["tables"]:
             self.tree_tab.insert("", END, values=(t["t"], t["old"], t["new"]))
+        self.acq_map = {c["id"]: {"acq": c.get("acq", ""), "sea": list(c.get("sea") or []),
+                                  "cp": c.get("cp", 0), "src": c.get("src", "")}
+                        for c in d["new_cars"]}
+        self._paint_acq()
         self.lbl_scan.configure(text=f"新增 {len(d['new_ids'])} 台 · 数据变动 {len(d['changed_cars'])} 台 · "
                                      f"表变化 {len(d['tables'])} 张")
         self.logln(f"✓ 新增 {len(d['new_ids'])} 台，数据变动 {len(d['changed_cars'])} 台，"
                    f"其他表变化 {len(d['tables'])} 张")
         self._busy(False)
         self.btn_apply.configure(state="normal")
+
+    def _paint_acq(self) -> None:
+        self.tree_acq.delete(*self.tree_acq.get_children())
+        for cid, rec in getattr(self, "acq_map", {}).items():
+            name = next((c["name"] for c in self.diff["new_cars"] if c["id"] == cid), "")
+            sea = "/".join(str(x) for x in rec.get("sea") or []) or "—"
+            self.tree_acq.insert("", END, iid=str(cid),
+                                 values=(cid, name, rec.get("acq") or "—", sea, rec.get("src") or ""))
+
+    def _edit_acq(self) -> None:
+        sel = self.tree_acq.selection()
+        if not sel:
+            return
+        cid = int(sel[0])
+        rec = self.acq_map.get(cid, {})
+        win = Toplevel(self.root)
+        win.title("修改获取方式")
+        win.transient(self.root)
+        win.resizable(False, False)
+        frm = ttk.Frame(win, padding=14)
+        frm.pack(fill=BOTH, expand=True)
+        ttk.Label(frm, text="获取方式").grid(row=0, column=0, sticky="w", pady=4)
+        acq = StringVar(value=rec.get("acq") or "Autoshow / Wheelspin")
+        cb = ttk.Combobox(frm, textvariable=acq, width=30, values=(
+            "Car Pass", "Autoshow / Wheelspin", "Autoshow", "Wheelspin",
+            "车房宝物", "赛季赛奖励", "通用"))
+        cb.grid(row=0, column=1, sticky="w", pady=4)
+        ttk.Label(frm, text="赛季号").grid(row=1, column=0, sticky="w", pady=4)
+        season = StringVar(value="/".join(str(x) for x in (rec.get("sea") or [1])))
+        ttk.Entry(frm, textvariable=season, width=12).grid(row=1, column=1, sticky="w", pady=4)
+        ttk.Label(frm, text="多个赛季用 / 分隔，例如 7/8", style="Sub.TLabel").grid(
+            row=2, column=1, sticky="w")
+
+        def save() -> None:
+            try:
+                seas = [int(x) for x in season.get().replace("，", "/").split("/") if x.strip()]
+            except ValueError:
+                messagebox.showwarning("赛季格式", "赛季号需为数字，多个用 / 分隔。", parent=win)
+                return
+            self.acq_map[cid] = {"acq": acq.get().strip(), "sea": seas,
+                                 "cp": 1 if "car pass" in acq.get().lower() else 0,
+                                 "src": "手工调整"}
+            self._paint_acq()
+            win.destroy()
+
+        bar = ttk.Frame(frm)
+        bar.grid(row=3, column=0, columnspan=2, sticky="e", pady=(10, 0))
+        ttk.Button(bar, text="确定", command=save).pack(side=LEFT, padx=4)
+        ttk.Button(bar, text="取消", command=win.destroy).pack(side=LEFT)
+        win.grab_set()
 
     # -------------------------------------------------------------- apply
     def on_apply(self) -> None:
@@ -299,7 +361,8 @@ class App:
         def job():
             res = core.apply_update(Path(self.old_db.get()), Path(self.new_db.get()),
                                     Path(self.thumbs.get()) if self.thumbs.get().strip() else None,
-                                    version, db_time, log=lambda m: self.q.put(("log", m)))
+                                    version, db_time, log=lambda m: self.q.put(("log", m)),
+                                    acq=getattr(self, "acq_map", None))
             self.q.put(("apply_done", res))
         self._thread(job)
 
