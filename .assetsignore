@@ -21,6 +21,8 @@ deploy/
 docs/
 server/
 tools/
+data/
+backups/
 work/
 __pycache__/
 
