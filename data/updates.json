@@ -1,0 +1,244 @@
+[
+ {
+  "id": "20261201-024600",
+  "version": "3.498.592.0",
+  "db_time": "2026-12-01 03:00",
+  "published_at": "2026-12-01 02:46:00",
+  "cars_before": 691,
+  "cars_after": 705,
+  "new_cars": [
+   {
+    "id": 1460,
+    "name": "福特 F-150 SVT Raptor",
+    "brand": "福特",
+    "year": 2011,
+    "cls": "C",
+    "pi": 480,
+    "media": "FOR_SVTRaptor_12"
+   },
+   {
+    "id": 2656,
+    "name": "丰田 Hilux Arctic Trucks AT38",
+    "brand": "丰田",
+    "year": 2007,
+    "cls": "D",
+    "pi": 362,
+    "media": "TOY_HiluxArctic_14"
+   },
+   {
+    "id": 2985,
+    "name": "路虎 Range Rover",
+    "brand": "路虎",
+    "year": 1973,
+    "cls": "D",
+    "pi": 177,
+    "media": "LR_RangeRover_70"
+   },
+   {
+    "id": 3188,
+    "name": "保时捷 #65 Rothsport Racing 911 'Desert Flyer'",
+    "brand": "保时捷",
+    "year": 1989,
+    "cls": "A",
+    "pi": 605,
+    "media": "POR_65_911Desert_85"
+   },
+   {
+    "id": 3261,
+    "name": "雷诺 4L Export",
+    "brand": "雷诺",
+    "year": 1968,
+    "cls": "D",
+    "pi": 100,
+    "media": "REN_4L_68"
+   },
+   {
+    "id": 3898,
+    "name": "斯巴鲁 Outback Wilderness",
+    "brand": "斯巴鲁",
+    "year": 2024,
+    "cls": "C",
+    "pi": 420,
+    "media": "SUB_Outback_24"
+   },
+   {
+    "id": 4071,
+    "name": "雷克萨斯 GX 550 Overtrail",
+    "brand": "雷克萨斯",
+    "year": 2024,
+    "cls": "C",
+    "pi": 435,
+    "media": "LEX_GX550_24"
+   },
+   {
+    "id": 4120,
+    "name": "日产 NISMO 400R",
+    "brand": "日产",
+    "year": 1996,
+    "cls": "A",
+    "pi": 643,
+    "media": "NIS_Skyline400R_96"
+   },
+   {
+    "id": 4189,
+    "name": "达特桑 Baby",
+    "brand": "达特桑",
+    "year": 1964,
+    "cls": "D",
+    "pi": 100,
+    "media": "DAT_Baby_65"
+   },
+   {
+    "id": 4274,
+    "name": "达特桑 #46 V-Sport 1600 WTAC",
+    "brand": "达特桑",
+    "year": 1971,
+    "cls": "S2",
+    "pi": 835,
+    "media": "DAT_46_1600WTA_71"
+   },
+   {
+    "id": 4301,
+    "name": "马自达 TRMNL Racing RX-7",
+    "brand": "马自达",
+    "year": 1986,
+    "cls": "A",
+    "pi": 624,
+    "media": "MAZ_RX7Drift_86"
+   },
+   {
+    "id": 4302,
+    "name": "马自达 TRMNL Racing RX-7",
+    "brand": "马自达",
+    "year": 1993,
+    "cls": "S1",
+    "pi": 795,
+    "media": "MAZ_RX7Drift_93"
+   },
+   {
+    "id": 4309,
+    "name": "丰田 4Runner TRD Pro",
+    "brand": "丰田",
+    "year": 2025,
+    "cls": "C",
+    "pi": 474,
+    "media": "TOY_4RunnerTRDPro_25"
+   },
+   {
+    "id": 4327,
+    "name": "斯巴鲁 Forester STi Version",
+    "brand": "斯巴鲁",
+    "year": 2005,
+    "cls": "B",
+    "pi": 528,
+    "media": "SUB_ForesterSTI_05"
+   }
+  ],
+  "changed_cars": [],
+  "changed_total": 0,
+  "changed_fields": 0,
+  "thumbs": 14,
+  "tables": [
+   {
+    "t": "BarnfindCars",
+    "old": 12,
+    "new": 13
+   },
+   {
+    "t": "CameraOverrides",
+    "old": 673,
+    "new": 687
+   },
+   {
+    "t": "CarExceptions",
+    "old": 521,
+    "new": 525
+   },
+   {
+    "t": "CarPartPositions",
+    "old": 2480,
+    "new": 2503
+   },
+   {
+    "t": "ContentOffers",
+    "old": 49,
+    "new": 51
+   },
+   {
+    "t": "ContentOffersMapping",
+    "old": 58,
+    "new": 60
+   },
+   {
+    "t": "Data_Car",
+    "old": 691,
+    "new": 705
+   },
+   {
+    "t": "Data_CarBody",
+    "old": 815,
+    "new": 834
+   },
+   {
+    "t": "Data_Car_Buckets",
+    "old": 675,
+    "new": 689
+   },
+   {
+    "t": "Data_Drivetrain",
+    "old": 693,
+    "new": 707
+   },
+   {
+    "t": "Data_Engine",
+    "old": 699,
+    "new": 713
+   },
+   {
+    "t": "List_AeroPhysics",
+    "old": 1829,
+    "new": 1870
+   },
+   {
+    "t": "List_AntiSwayPhysics",
+    "old": 3224,
+    "new": 3299
+   },
+   {
+    "t": "List_SpringDamperPhysics",
+    "old": 5690,
+    "new": 5780
+   },
+   {
+    "t": "List_TorqueCurve",
+    "old": 1801,
+    "new": 1840
+   },
+   {
+    "t": "List_UpgradeAntiSwayFront",
+    "old": 1593,
+    "new": 1630
+   },
+   {
+    "t": "List_UpgradeAntiSwayRear",
+    "old": 1631,
+    "new": 1669
+   },
+   {
+    "t": "List_UpgradeBrakes",
+    "old": 1744,
+    "new": 1785
+   },
+   {
+    "t": "List_UpgradeCarBody",
+    "old": 815,
+    "new": 834
+   },
+   {
+    "t": "List_UpgradeCarBodyChassisStiffness",
+    "old": 2337,
+    "new": 2400
+   }
+  ]
+ }
+]

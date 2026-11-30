@@ -56,9 +56,22 @@ XLSX = Path(__file__).resolve().parent / "output" / "Forza Horizon 6 Car List.xl
 CLASS_ORDER = {0: "D", 1: "C", 2: "B", 3: "A", 4: "S1", 5: "S2", 6: "R", 7: "X"}
 DRIVE = {1: "FWD", 2: "RWD", 3: "AWD"}
 
-# 头图展示的构建元信息：游戏数据版本 + 数据源更新日期（更新数据时改这里）
-GAME_VERSION = "3.483.970.0"
-DATA_UPDATED = "2026/11/6"
+# 头图展示的构建元信息：优先读 data/site.json（更新工具写入），没有再退回默认值
+DATA_DIR = Path(__file__).resolve().parent / "data"
+SITE_META = DATA_DIR / "site.json"
+UPDATES_JSON = DATA_DIR / "updates.json"
+
+
+def _read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+_META = _read_json(SITE_META, {})
+GAME_VERSION = _META.get("game_version") or "3.483.970.0"
+DATA_UPDATED = _META.get("data_updated") or "2026/11/6"
 
 # Excel 里没有获取方式的 11 台可驾驶车，取自官方 https://forza.net/fh6cars 的
 # Collection + Add-Ons 两列。官方给的年份与数据库略有出入（用首发年），但 PI 完全一致，
@@ -770,6 +783,7 @@ def build_payload() -> dict[str, Any]:
         "wide": wide,      # carId -> [[等级, 价格, 加宽 cm], ...]
         "wideFull": wide_full,  # carId -> {s: 原厂车身, k: [[等级, 价格, 车身...], ...]}
         "bodyFields": BODY_FIELDS,  # 车身数组的字段顺序
+        "updates": _read_json(UPDATES_JSON, []),   # 数据更新记录（更新工具写入）
         "aero": aero,      # carId -> {s: 原厂尾翼, k: [[等级, 价格, 质量, 风阻缩放, 稳定性, 风阻0/1, 下压力0/1, 零攻角], ...]}
         "uniform": uniform,  # 全库取值完全一致的字段名（详情页默认折叠）
         "tier": tier_pairs,  # carId -> [[强度序号, 组别序号], ...]（首个为主标签）

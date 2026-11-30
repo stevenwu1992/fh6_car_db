@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import os
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -33,7 +34,22 @@ from strtable import StrTable, parse_str_bytes
 # --------------------------------------------------------------------------- #
 # 路径配置
 # --------------------------------------------------------------------------- #
-GAME_DIR = Path(r"H:\WindowsApps\Microsoft.ForteBaseGame_3.483.970.0_x64__8wekyb3d8bbwe\media\stripped")
+def _detect_game_dir() -> Path:
+    """自动指向本机最新安装的游戏数据目录（游戏每次更新，WindowsApps 下的版本号都会变）。"""
+    base = Path(r"H://WindowsApps")
+    cands = []
+    if base.exists():
+        for p in base.glob("Microsoft.ForteBaseGame_*"):
+            m = re.search(r"_(\d+(?:\.\d+){2,3})_", p.name)
+            stripped = p / "media" / "stripped"
+            if m and (stripped / "stringtables").exists():
+                cands.append((tuple(int(x) for x in m.group(1).split(".")), stripped))
+    if cands:
+        return max(cands)[1]
+    return Path(r"H://WindowsApps//Microsoft.ForteBaseGame_3.483.970.0_x64__8wekyb3d8bbwe//media//stripped")
+
+
+GAME_DIR = _detect_game_dir()
 SRC_DB = GAME_DIR / "gamedbRC.decrypted.sqlite"
 LANG_ZIP = GAME_DIR / "stringtables" / "CHS.zip"
 
