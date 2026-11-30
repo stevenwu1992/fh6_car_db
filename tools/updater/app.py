@@ -129,8 +129,9 @@ class App:
                                    [220, 140, 140, 140, 80])
         self.res.add(self.tree_chg.master, text=" 已有车辆数据变动 ")
         self.tree_tab = self._tree(self.res, "其他表",
-                                   [("t", "数据表", 300), ("old", "旧行数", 100), ("new", "新行数", 100)],
-                                   [300, 100, 100])
+                                   [("t", "数据表", 280), ("old", "旧行数", 80), ("new", "新行数", 80),
+                                    ("add", "新增", 70), ("chg", "修改", 70)],
+                                   [280, 80, 80, 70, 70])
         self.res.add(self.tree_tab.master, text=" 其他数据表 ")
         self.tree_acq = self._tree(self.res, "获取方式",
                                    [("id", "ID", 60), ("name", "车辆", 260),
@@ -140,6 +141,12 @@ class App:
         self.tree_acq._parent_frame.configure(takefocus=True)
         self.res.add(self.tree_acq.master, text=" 获取方式 / 赛季 ")
         self.tree_acq.bind("<Double-1>", lambda e: self._edit_acq())
+        self.tree_rows = self._tree(self.res, "逐车数据",
+                                    [("car", "车辆", 230), ("t", "数据表", 190),
+                                     ("key", "行键", 110), ("op", "操作", 60),
+                                     ("chg", "数据变化", 360)],
+                                    [230, 190, 110, 60, 360])
+        self.res.add(self.tree_rows.master, text=" 逐车数据变化 ")
 
         logbox = ttk.LabelFrame(tab, text=" 日志 ", padding=6)
         logbox.pack(fill=BOTH, expand=False, pady=(8, 0))
@@ -274,7 +281,27 @@ class App:
                                                       ch["old"], ch["new"], delta))
         self.tree_tab.delete(*self.tree_tab.get_children())
         for t in d["tables"]:
-            self.tree_tab.insert("", END, values=(t["t"], t["old"], t["new"]))
+            self.tree_tab.insert("", END, values=(t["cn"] or t["t"], t["old"], t["new"],
+                                                  t.get("added", "—"), t.get("changed", "—")))
+        self.tree_rows.delete(*self.tree_rows.get_children())
+        names = d.get("names") or {}
+        shown = 0
+        for cid, rows in (d.get("car_rows") or {}).items():
+            for r in rows:
+                if shown >= 3000:
+                    break
+                if r.get("op") == "changed":
+                    chg = "；".join(f'{x["cn"]} {x["old"]}→{x["new"]}' for x in r.get("changes") or [])
+                else:
+                    chg = ("新增 " if r.get("op") == "added" else "删除 ") + "；".join(
+                        f'{x["cn"]}={x["v"]}' for x in r.get("fields") or [] if x.get("v") not in (0, 0.0, "", None))[:240]
+                self.tree_rows.insert("", END, values=(
+                    names.get(cid, f"车辆 {cid}"), r.get("cn") or r.get("t"),
+                    r.get("key"), {"added": "新增", "removed": "删除", "changed": "修改"}.get(r.get("op"), ""),
+                    chg[:240]))
+                shown += 1
+            if shown >= 3000:
+                break
         self.acq_map = {c["id"]: {"acq": c.get("acq", ""), "sea": list(c.get("sea") or []),
                                   "cp": c.get("cp", 0), "src": c.get("src", "")}
                         for c in d["new_cars"]}

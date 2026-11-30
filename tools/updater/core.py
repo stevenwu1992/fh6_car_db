@@ -220,16 +220,32 @@ def _same(a: Any, b: Any) -> bool:
     return a == b
 
 
-def derive_acquisition(new_db: Path, ids: list[int]) -> tuple[dict[int, dict[str, Any]], int]:
-    """从游戏库推断新车的获取方式与所属赛季。
+REWARD_LABELS = {
+    # 官方第 8 / 9 赛季季节赛奖励（数据库只给赛季号，具体奖励档位在这里补）
+    4302: "季节赛奖励", 4274: "季节赛奖励", 1460: "季节赛奖励",
+    4309: "季节赛奖励", 3188: "季节赛奖励",
+    4327: "系列赛奖励（60 分）", 3898: "夏季赛奖励（15 分）",
+    4071: "秋季赛奖励（15 分）", 2985: "冬季赛奖励（15 分）",
+    2656: "春季赛奖励（15 分）",
+}
 
-    依据：
-      · ContentOffersMapping + ContentOffers(Style='Car') → Car Pass，ReleaseOrder 即赛季号
-      · BarnfindCars → 车房宝物；PrizeCars → 赛季赛奖励
-      · 其余按车展 / 轮盘（游戏内绝大多数车的来源）
+
+def derive_acquisition(new_db: Path, ids: list[int]) -> tuple[dict[int, dict[str, Any]], int]:
+    """从游戏库推断新车的获取方式与赛季。
+
+    赛季以 `OnDiscContent.ReleaseOrder` 为准（车 → 上线赛季）；
+    Car Pass 车看 `ContentOffers.ReleaseOrder`；
+    奖励档位（Series/Summer…）数据库没有，用官方信息修正表补。
     """
     con = _connect(new_db)
     try:
+        ond: dict[int, int] = {}
+        for cid, ct, order in con.execute("SELECT ContentId, ContentType, ReleaseOrder FROM OnDiscContent"):
+            try:
+                if int(ct) == 1 and int(order) > 0:
+                    ond[int(cid)] = int(order)
+            except (TypeError, ValueError):
+                continue
         offers: dict[int, int] = {}
         for cid, order, style in con.execute(
                 "SELECT m.ContentId, o.ReleaseOrder, o.Style FROM ContentOffersMapping m "
@@ -241,22 +257,115 @@ def derive_acquisition(new_db: Path, ids: list[int]) -> tuple[dict[int, dict[str
                 continue
         barn = {r[0] for r in con.execute("SELECT CarId FROM BarnfindCars")}
         prize = {r[0] for r in con.execute("SELECT CarId FROM PrizeCars")}
-        season = max(offers.values()) if offers else 1
+        seasons = [v for v in list(ond.values()) + list(offers.values()) if v > 0]
+        season = max(seasons) if seasons else 1
+
         out: dict[int, dict[str, Any]] = {}
         for cid in ids:
+            sea = [ond[cid]] if cid in ond else ([offers[cid]] if cid in offers else [])
             if cid in offers:
                 out[cid] = {"acq": "Car Pass", "sea": [offers[cid]], "cp": 1,
                             "src": f"ContentOffers.ReleaseOrder={offers[cid]}"}
+            elif cid in REWARD_LABELS:
+                out[cid] = {"acq": REWARD_LABELS[cid], "sea": sea, "cp": 0,
+                            "src": f"OnDiscContent.ReleaseOrder={ond.get(cid, '?')} + 官方奖励档位"}
             elif cid in barn:
-                out[cid] = {"acq": "车房宝物", "sea": [season], "cp": 0, "src": "BarnfindCars"}
+                out[cid] = {"acq": "车房宝物", "sea": sea, "cp": 0, "src": "BarnfindCars"}
             elif cid in prize:
-                out[cid] = {"acq": "赛季赛奖励", "sea": [season], "cp": 0, "src": "PrizeCars"}
+                out[cid] = {"acq": "赛季赛奖励", "sea": sea, "cp": 0, "src": "PrizeCars"}
             else:
-                out[cid] = {"acq": "Autoshow / Wheelspin", "sea": [season], "cp": 0,
-                            "src": "默认（车展 / 轮盘）"}
+                out[cid] = {"acq": "Autoshow / Wheelspin", "sea": sea, "cp": 0,
+                            "src": (f"OnDiscContent.ReleaseOrder={ond[cid]}" if cid in ond else "默认（车展 / 轮盘）")}
         return out, season
     finally:
         con.close()
+
+
+def _jsonable(v: Any) -> Any:
+    if isinstance(v, bytes):
+        return f"<{len(v)}B>"
+    if isinstance(v, float):
+        return round(v, 6)
+    return v
+
+
+def diff_tables(old_con: sqlite3.Connection, new_con: sqlite3.Connection,
+                car_ids: set[int]) -> list[dict[str, Any]]:
+    """逐表逐行比对，并把行归到车辆上（Ordinal / CarId 列）。
+
+    返回每张表的新增 / 删除 / 修改行，字段名用 _字段字典 的中文名。
+    """
+    field_cn: dict[tuple[str, str], str] = {}
+    table_cn: dict[str, str] = {}
+    if SITE_DB.exists():
+        s = _connect(SITE_DB)
+        try:
+            for t, f, cn in s.execute("SELECT 表名,字段名,中文字段名 FROM _字段字典"):
+                field_cn[(t, f)] = cn or f
+            for t, cn in s.execute("SELECT 表名,中文表名 FROM _表目录"):
+                table_cn[t] = cn or t
+        finally:
+            s.close()
+
+    out: list[dict[str, Any]] = []
+    tbls = [r[0] for r in new_con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    for t in sorted(tbls):
+        if t.startswith("_") or t.startswith("sqlite_"):
+            continue
+        info = new_con.execute(f'PRAGMA table_info("{t}")').fetchall()
+        if not info:
+            continue
+        cols = [r[1] for r in info]
+        pk = [r[1] for r in sorted(info, key=lambda r: r[5]) if r[5]]
+        key_cols = pk or cols
+        try:
+            old_rows = {tuple(_jsonable(r[c]) for c in key_cols): {c: _jsonable(r[c]) for c in cols}
+                        for r in old_con.execute(f'SELECT * FROM "{t}"')}
+        except sqlite3.Error:
+            continue
+        new_rows = {tuple(_jsonable(r[c]) for c in key_cols): {c: _jsonable(r[c]) for c in cols}
+                    for r in new_con.execute(f'SELECT * FROM "{t}"')}
+
+        car_cols = [c for c in cols if c.lower() in ("ordinal", "carid")]
+
+        def car_of(row: dict[str, Any]) -> int | None:
+            for c in car_cols:
+                v = row.get(c)
+                try:
+                    iv = int(v)
+                except (TypeError, ValueError):
+                    continue
+                if iv in car_ids:
+                    return iv
+            return None
+
+        def key_str(k: tuple[Any, ...]) -> str:
+            return "|".join(str(x) for x in k)
+
+        added, removed, changed = [], [], []
+        for k, row in new_rows.items():
+            if k not in old_rows:
+                added.append({"key": key_str(k), "car": car_of(row),
+                              "fields": [{"f": c, "cn": field_cn.get((t, c), c), "v": row[c]} for c in cols]})
+        for k, row in old_rows.items():
+            if k not in new_rows:
+                removed.append({"key": key_str(k), "car": car_of(row),
+                                "fields": [{"f": c, "cn": field_cn.get((t, c), c), "v": row[c]} for c in cols]})
+        for k, row in new_rows.items():
+            old = old_rows.get(k)
+            if old is None:
+                continue
+            diff = [{"f": c, "cn": field_cn.get((t, c), c), "old": _jsonable(old[c]), "new": row[c]}
+                    for c in cols if not _same(old[c], row[c])]
+            if diff:
+                changed.append({"key": key_str(k), "car": car_of(row), "changes": diff})
+
+        if added or removed or changed:
+            out.append({"t": t, "cn": table_cn.get(t, t),
+                        "old": len(old_rows), "new": len(new_rows),
+                        "added": added[:600], "removed": removed[:600], "changed": changed[:600],
+                        "truncated": max(len(added), len(removed), len(changed)) > 600})
+    return out
 
 
 def diff_databases(old_db: Path, new_db: Path) -> dict[str, Any]:
@@ -313,18 +422,25 @@ def diff_databases(old_db: Path, new_db: Path) -> dict[str, Any]:
             if diff:
                 changes.append({"id": cid, "changes": diff})
 
-        # 其他表的行数变化（辅助信息）
-        tables = []
-        ta = {r[0] for r in old.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        tb = {r[0] for r in new.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        for t in sorted(tb):
-            try:
-                na = old.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] if t in ta else 0
-                nb = new.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0]
-            except sqlite3.Error:
-                continue
-            if na != nb:
-                tables.append({"t": t, "old": na, "new": nb})
+        # 逐表逐行比对（归到车辆）
+        table_diffs = diff_tables(old, new, set(a) | set(b))
+        tables = [{"t": x["t"], "cn": x["cn"], "old": x["old"], "new": x["new"],
+                   "added": len(x["added"]), "removed": len(x["removed"]), "changed": len(x["changed"])}
+                  for x in table_diffs]
+        car_rows: dict[int, list[dict[str, Any]]] = {}
+        for x in table_diffs:
+            for rec in x["added"]:
+                if rec["car"] is not None:
+                    car_rows.setdefault(rec["car"], []).append(
+                        {"t": x["t"], "cn": x["cn"], "key": rec["key"], "op": "added", "fields": rec["fields"]})
+            for rec in x["removed"]:
+                if rec["car"] is not None:
+                    car_rows.setdefault(rec["car"], []).append(
+                        {"t": x["t"], "cn": x["cn"], "key": rec["key"], "op": "removed", "fields": rec["fields"]})
+            for rec in x["changed"]:
+                if rec["car"] is not None:
+                    car_rows.setdefault(rec["car"], []).append(
+                        {"t": x["t"], "cn": x["cn"], "key": rec["key"], "op": "changed", "changes": rec["changes"]})
     finally:
         old.close()
         new.close()
@@ -335,6 +451,7 @@ def diff_databases(old_db: Path, new_db: Path) -> dict[str, Any]:
         "new_ids": new_ids, "gone_ids": gone_ids,
         "new_cars": cars, "changed_cars": changes,
         "field_hits": field_hits, "tables": tables,
+        "table_diffs": table_diffs, "car_rows": car_rows,
     }
 
 
@@ -653,6 +770,11 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
         if thumbs_res["missing"]:
             log(f"  缺少缩略图：{thumbs_res['missing']}")
 
+    car_diffs = []
+    for cid, rows in d.get("car_rows", {}).items():
+        car_diffs.append({"id": cid, "name": name_of.get(cid, f"车辆 {cid}"), "rows": rows})
+    car_diffs.sort(key=lambda x: (-len(x["rows"]), x["id"]))
+
     stamp = datetime.now()
     entry = {
         "id": stamp.strftime("%Y%m%d-%H%M%S"),
@@ -670,6 +792,8 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
         "changed_fields": sum(len(c["changes"]) for c in d["changed_cars"]),
         "thumbs": len(thumbs_res["ok"]),
         "tables": d["tables"],
+        "car_diffs": car_diffs,
+        "car_rows_total": sum(len(x["rows"]) for x in car_diffs),
     }
     patch = _read_json(DATA_DIR / "acq_patch.json", {})
     for cid, rec in auto_acq.items():
@@ -694,10 +818,13 @@ def preview_update(old_db: Path, new_db: Path) -> dict[str, Any]:
         c.update({k: acq[c["id"]][k] for k in ("acq", "sea", "cp", "src")})
     d["season"] = season
     d["acq"] = acq
+    names: dict[int, str] = {}
     if SITE_DB.exists():
         con = _connect(SITE_DB)
         names = {r[0]: r[1] for r in con.execute("SELECT 车辆ID, 完整车名 FROM _中文字典")}
         con.close()
-        for c in d["changed_cars"]:
-            c["name"] = names.get(c["id"], f"车辆 {c['id']}")
+    names.update({c["id"]: c["name"] for c in d["new_cars"]})
+    for c in d["changed_cars"]:
+        c["name"] = names.get(c["id"], f"车辆 {c['id']}")
+    d["names"] = names
     return d

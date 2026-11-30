@@ -1,27 +1,27 @@
 {
  "1460": {
-  "acq": "赛季赛奖励",
+  "acq": "季节赛奖励",
   "sea": [
    8
   ],
   "cp": 0
  },
  "2656": {
-  "acq": "赛季赛奖励",
+  "acq": "春季赛奖励（15 分）",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  },
  "2985": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "冬季赛奖励（15 分）",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  },
  "3188": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "季节赛奖励",
   "sea": [
    8
   ],
@@ -30,21 +30,21 @@
  "3261": {
   "acq": "车房宝物",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  },
  "3898": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "夏季赛奖励（15 分）",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  },
  "4071": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "秋季赛奖励（15 分）",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  },
@@ -58,12 +58,12 @@
  "4189": {
   "acq": "Autoshow / Wheelspin",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  },
  "4274": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "季节赛奖励",
   "sea": [
    8
   ],
@@ -77,23 +77,23 @@
   "cp": 1
  },
  "4302": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "季节赛奖励",
   "sea": [
    8
   ],
   "cp": 0
  },
  "4309": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "季节赛奖励",
   "sea": [
    8
   ],
   "cp": 0
  },
  "4327": {
-  "acq": "Autoshow / Wheelspin",
+  "acq": "系列赛奖励（60 分）",
   "sea": [
-   8
+   9
   ],
   "cp": 0
  }

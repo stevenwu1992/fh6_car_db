@@ -37,6 +37,62 @@ def _num(v: Any) -> str:
     return _e(v) if v is not None and v != "" else "—"
 
 
+def _rows_html(rows: list[dict[str, Any]]) -> str:
+    """一台车的数据变化：按表分组，逐行列出字段变化。"""
+    def rank(t: str) -> int:
+        if t == "Data_Car":
+            return 0
+        if t.startswith("Data_"):
+            return 1
+        if t.startswith("List_Upgrade"):
+            return 2
+        if t.startswith("List_Aero") or t.startswith("List_Spring") or t.startswith("List_AntiSway"):
+            return 3
+        if "Camera" in t or "Position" in t or t.startswith("Livery"):
+            return 9
+        return 5
+
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        groups.setdefault((r.get("t", ""), r.get("cn", "")), []).append(r)
+    out = []
+    for (t, cn), items in sorted(groups.items(), key=lambda kv: (rank(kv[0][0]), kv[0][0])):
+        trs = []
+        for r in items:
+            op = r.get("op")
+            if op == "changed":
+                data = "；".join(
+                    f'{_e(x.get("cn") or x.get("f"))} '
+                    f'<span class="ov">{_num(x.get("old"))}</span> → <b>{_num(x.get("new"))}</b>'
+                    for x in r.get("changes") or [])
+            else:
+                pairs = [f'{_e(x.get("cn") or x.get("f"))} {_num(x.get("v"))}'
+                         for x in r.get("fields") or []
+                         if x.get("v") not in (0, 0.0, "", None)]
+                data = "；".join(pairs) or "—"
+            trs.append(f'<tr><td class="k">{_e(r.get("key"))}</td>'
+                       f'<td class="op">{ {"added": "新增", "removed": "删除", "changed": "修改"}.get(op, op) }</td>'
+                       f'<td class="d">{data}</td></tr>')
+        out.append(f'<h5>{_e(cn)}<code>{_e(t)}</code></h5>'
+                   f'<div class="tablewrap"><table class="rows"><tbody>{"".join(trs)}</tbody></table></div>')
+    return "".join(out)
+
+
+def _car_diffs_html(u: dict[str, Any]) -> str:
+    cars = u.get("car_diffs") or []
+    if not cars:
+        return ""
+    total = u.get("car_rows_total") or sum(len(c.get("rows") or []) for c in cars)
+    blocks = []
+    for c in cars:
+        rows = c.get("rows") or []
+        blocks.append(f'<details class="cd"><summary><b>{_e(c.get("name"))}</b>'
+                      f'<span>#{_e(c.get("id"))} · {len(rows)} 行</span></summary>'
+                      f'{_rows_html(rows)}</details>')
+    return (f'<h3>逐车数据变化 <em>{len(cars)} 台 / {total} 行</em></h3>'
+            f'<div class="cds">{"".join(blocks)}</div>')
+
+
 def _entry_html(u: dict[str, Any], latest: bool) -> str:
     cars = u.get("new_cars") or []
     chg = u.get("changed_cars") or []
@@ -97,14 +153,17 @@ def _entry_html(u: dict[str, Any], latest: bool) -> str:
     tab_html = ""
     if tables:
         rows = "".join(
-            f'<tr><td>{_e(t.get("t"))}</td><td>{_e(t.get("old"))}</td><td>{_e(t.get("new"))}</td>'
-            f'<td>{"" if not isinstance(t.get("old"), int) or not isinstance(t.get("new"), int) else t["new"] - t["old"]:+d}</td></tr>'
+            f'<tr><td>{_e(t.get("cn") or t.get("t"))}<span class="fld">{_e(t.get("t"))}</span></td>'
+            f'<td>{_e(t.get("old"))}</td><td>{_e(t.get("new"))}</td>'
+            f'<td>{_e(t.get("added", "—"))}</td><td>{_e(t.get("changed", "—"))}</td>'
+            f'<td>{"—" if not isinstance(t.get("old"), int) or not isinstance(t.get("new"), int) else format(t["new"] - t["old"], "+d")}</td></tr>'
             for t in tables)
         tab_html = (f'<details class="more"><summary>其他数据表行数变化（{len(tables)} 张）</summary>'
-                    f'<table class="tables"><thead><tr><th>数据表</th><th>旧行数</th><th>新行数</th><th>变化</th></tr></thead>'
+                    f'<table class="tables"><thead><tr><th>数据表</th><th>旧行数</th><th>新行数</th><th>新增</th><th>修改</th><th>合计变化</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></details>')
 
-    return head + new_html + chg_html + tab_html + "</section>"
+    cardiffs_html = _car_diffs_html(u)
+    return head + new_html + chg_html + cardiffs_html + tab_html + "</section>"
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -152,14 +211,29 @@ TEMPLATE = """<!DOCTYPE html>
   .stamp{margin-left:auto;color:var(--steel-2);font-size:12px;white-space:nowrap}
   h3{margin:22px 0 10px;font:600 13px/1.3 var(--text);letter-spacing:.05em;color:var(--steel)}
   h3 em{font-style:normal;color:var(--ink);margin-left:6px;letter-spacing:0}
-  .cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
-  .car{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--rule-soft);
-    border-radius:5px;background:var(--paper-2)}
+  .cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .car{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--rule-soft);
+    border-radius:5px;background:var(--paper-2);min-width:0}
+  .car>div{min-width:0;flex:1}
   .car img{width:92px;height:52px;object-fit:contain;flex:none}
-  .car b{display:block;font-size:12.5px;line-height:1.35}
+  .car b{display:block;font-size:12.5px;line-height:1.35;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .car span{display:block;color:var(--steel);font-size:11.5px;margin-top:2px}
   .car .spec{margin-top:3px}
   .car .acq{color:var(--steel-2);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cds{display:grid;gap:8px}
+  .cd{border:1px solid var(--rule-soft);border-radius:5px;background:var(--paper-2);padding:0 12px}
+  .cd>summary{cursor:pointer;padding:9px 0;font-size:13px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .cd>summary b{font-size:13px}
+  .cd>summary span{color:var(--steel-2);font-size:11.5px}
+  .cd h5{margin:12px 0 6px;font:600 11.5px/1.4 var(--text);color:var(--steel);letter-spacing:.04em}
+  .cd h5 code{margin-left:6px;font:400 10px/1 var(--mono);color:var(--steel-2)}
+  table.rows td{vertical-align:top;font-size:12px}
+  table.rows td.k{width:110px;font:400 11px/1.4 var(--mono);color:var(--steel-2)}
+  table.rows td.op{width:44px;color:var(--steel);white-space:nowrap}
+  table.rows td.d{line-height:1.6}
+  table.rows .ov{color:var(--steel)}
+  table.rows b{color:var(--accent)}
   .tablewrap{overflow:auto;border:1px solid var(--rule-soft);border-radius:5px}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
   th,td{padding:7px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}

@@ -544,8 +544,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   .car-nums dd i{font-style:normal;font-size:11.5px;color:var(--steel);margin-left:2px;font-weight:400}
   .car-stage img{max-height:var(--mh,110px)}
   /* 赛季 / 通行证角标叠在缩略图左上角，不占位、不改变卡片高度 */
-  .car-flags{position:absolute;left:2px;top:6px;z-index:2;display:flex;flex-direction:column;
-    align-items:flex-start;gap:4px;pointer-events:none}
+  /* 标签横置：原来竖排三行会盖住车头，改成一行并贴顶 */
+  .car-flags{position:absolute;left:4px;top:4px;right:4px;z-index:2;display:flex;flex-direction:row;
+    flex-wrap:wrap;align-items:flex-start;gap:4px;pointer-events:none}
   .flag{display:inline-block;padding:3px 7px;border:1px solid var(--rule);border-radius:2px;
     font:600 10.5px/1.25 var(--text);letter-spacing:.02em;white-space:nowrap}
   .flag--cp{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -1753,10 +1754,13 @@ function fillAcqSelect() {
   const el = $("fAcq"), keep = S.acq;
   const cpN = cars.filter(c => c.cp).length;
   const seaN = cars.filter(c => seasonList(c).length).length;
+  /* 赛季列表从数据里算，不能写死：新赛季加车后自动多出「第 8 / 9 赛季」 */
+  const seasons = [...new Set(cars.flatMap(c => c.sea || []))]
+    .filter(n => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
   el.innerHTML = `<option value="">全部获取</option>`
     + `<option value="cp">Carpass车辆 · ${cpN}</option>`
     + `<optgroup label="赛季更新"><option value="series">赛季更新（全部）· ${seaN}</option>`
-    + [1, 2, 3, 4, 5, 6, 7].map(n =>
+    + seasons.map(n =>
         `<option value="s${n}">第 ${n} 赛季 · ${cars.filter(c => (c.sea || []).includes(n)).length}</option>`).join("")
     + `</optgroup>`;
   el.value = keep || "";
