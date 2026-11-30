@@ -789,7 +789,9 @@
   .tire .stk{display:inline-block;margin-left:6px;padding:2px 5px;background:var(--paper-2);color:var(--steel);font-size:10.5px;border-radius:1px}
   .hint{margin-top:12px;font-size:13px;color:var(--steel)}
   .swp{table-layout:fixed}
-  .swp th{text-align:right;padding-left:6px;padding-right:6px}
+  .swp th{text-align:right;padding:8px 6px;line-height:1.3;vertical-align:bottom}
+  .swp th small{display:block;margin-top:3px;font-size:10px;font-weight:500;line-height:1.2;
+    color:var(--steel);letter-spacing:0;white-space:nowrap}
   .swp th:nth-child(1),.swp th:nth-child(2),.swp th:nth-child(3){text-align:left}
   .swp td{padding-left:6px;padding-right:6px}
   .swp td:first-child{text-align:left}
@@ -2602,12 +2604,14 @@ function openCar(id) {
     };
     html += `<section class="sec"><h3><span>可选改装引擎</span><em>${sw.length} 项 · 含原厂</em></h3><div class="tirewrap">
       <table class="tire swp">
-      <colgroup><col style="width:58px"><col style="width:142px"><col><col style="width:64px"><col style="width:70px"><col style="width:78px"><col style="width:70px"></colgroup>
+      <colgroup><col style="width:58px"><col style="width:142px"><col><col style="width:98px"><col style="width:92px"><col style="width:78px"><col style="width:70px"></colgroup>
       <thead><tr><th>等级</th><th class="wrap">引擎</th><th class="wrap">出处</th>
-      <th>马力</th><th>扭矩</th><th>价格</th><th>质量差</th></tr></thead><tbody>
+      <th title="该引擎满改后的台架峰值，不是车辆出厂马力">马力<small>（满改后）</small></th>
+      <th title="该引擎满改后的台架峰值">扭矩<small>（满改后）</small></th>
+      <th>价格</th><th>质量差</th></tr></thead><tbody>
       ${stock.map(row).join("")}${rest.map(row).join("")}
       </tbody></table>
-      <p class="hint">价格单位 CR，质量差为换装后相对原厂的变化（kg）；马力和扭矩为引擎台架值。点引擎名可筛出同款引擎的车。</p></div></section>`;
+      <p class="hint">价格单位 CR，质量差为换装后相对原厂的变化（kg）；马力 / 扭矩为<b>该引擎满改后的台架峰值</b>（不是车辆出厂马力，原厂行指原厂引擎满改后）。点引擎名可筛出同款引擎的车。</p></div></section>`;
   }
 
   /* 宽体套件：除车宽外，前后轮距、轴距、离地高度和可用胎宽也会随车身变化，

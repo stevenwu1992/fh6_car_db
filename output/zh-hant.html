@@ -789,7 +789,9 @@
   .tire .stk{display:inline-block;margin-left:6px;padding:2px 5px;background:var(--paper-2);color:var(--steel);font-size:10.5px;border-radius:1px}
   .hint{margin-top:12px;font-size:13px;color:var(--steel)}
   .swp{table-layout:fixed}
-  .swp th{text-align:right;padding-left:6px;padding-right:6px}
+  .swp th{text-align:right;padding:8px 6px;line-height:1.3;vertical-align:bottom}
+  .swp th small{display:block;margin-top:3px;font-size:10px;font-weight:500;line-height:1.2;
+    color:var(--steel);letter-spacing:0;white-space:nowrap}
   .swp th:nth-child(1),.swp th:nth-child(2),.swp th:nth-child(3){text-align:left}
   .swp td{padding-left:6px;padding-right:6px}
   .swp td:first-child{text-align:left}
@@ -2602,12 +2604,14 @@ function openCar(id) {
     };
     html += `<section class="sec"><h3><span>可選改裝引擎</span><em>${sw.length} 項 · 含原廠</em></h3><div class="tirewrap">
       <table class="tire swp">
-      <colgroup><col style="width:58px"><col style="width:142px"><col><col style="width:64px"><col style="width:70px"><col style="width:78px"><col style="width:70px"></colgroup>
+      <colgroup><col style="width:58px"><col style="width:142px"><col><col style="width:98px"><col style="width:92px"><col style="width:78px"><col style="width:70px"></colgroup>
       <thead><tr><th>等級</th><th class="wrap">引擎</th><th class="wrap">出處</th>
-      <th>馬力</th><th>扭矩</th><th>價格</th><th>質量差</th></tr></thead><tbody>
+      <th title="該引擎滿改後的臺架峯值，不是車輛出廠馬力">馬力<small>（滿改後）</small></th>
+      <th title="該引擎滿改後的臺架峯值">扭矩<small>（滿改後）</small></th>
+      <th>價格</th><th>質量差</th></tr></thead><tbody>
       ${stock.map(row).join("")}${rest.map(row).join("")}
       </tbody></table>
-      <p class="hint">價格單位 CR，質量差爲換裝後相對原廠的變化（kg）；馬力和扭矩爲引擎臺架值。點引擎名可篩出同款引擎的車。</p></div></section>`;
+      <p class="hint">價格單位 CR，質量差爲換裝後相對原廠的變化（kg）；馬力 / 扭矩爲<b>該引擎滿改後的臺架峯值</b>（不是車輛出廠馬力，原廠行指原廠引擎滿改後）。點引擎名可篩出同款引擎的車。</p></div></section>`;
   }
 
   /* 寬體套件：除車寬外，前後輪距、軸距、離地高度和可用胎寬也會隨車身變化，
