@@ -146,7 +146,7 @@ class App:
                                      ("key", "行键", 110), ("op", "操作", 60),
                                      ("chg", "数据变化", 360)],
                                     [230, 190, 110, 60, 360])
-        self.res.add(self.tree_rows.master, text=" 逐车数据变化 ")
+        self.res.add(self.tree_rows.master, text=" 旧车数据变化 ")
 
         logbox = ttk.LabelFrame(tab, text=" 日志 ", padding=6)
         logbox.pack(fill=BOTH, expand=False, pady=(8, 0))
@@ -286,7 +286,10 @@ class App:
         self.tree_rows.delete(*self.tree_rows.get_children())
         names = d.get("names") or {}
         shown = 0
+        new_ids = set(d.get("new_ids") or [])
         for cid, rows in (d.get("car_rows") or {}).items():
+            if cid in new_ids:
+                continue
             for r in rows:
                 if shown >= 3000:
                     break

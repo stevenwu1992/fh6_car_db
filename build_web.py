@@ -848,6 +848,10 @@ def render(payload: dict[str, Any], theme: str, hant: bool = False) -> str:
     html = TEMPLATE.replace("__DATA__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
     html = html.replace("__LANG__", "zh").replace("__THEME__", theme)
     html = html.replace("__DOCSW__", DOCSW_HANT if hant else DOCSW_HANS)
+    meta = payload.get("meta", {})
+    for k, token in (("total", "__TOTAL__"), ("brands", "__BRANDS__"),
+                     ("fields", "__FIELDS__"), ("compounds", "__COMPOUNDS__")):
+        html = html.replace(token, str(meta.get(k, "")))
     if theme == "dark":
         html = html.replace('<html lang="zh-CN" data-type="software">',
                             '<html lang="zh-CN" data-type="software" data-theme="dark">')

@@ -771,7 +771,10 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
             log(f"  缺少缩略图：{thumbs_res['missing']}")
 
     car_diffs = []
+    new_id_set = set(d["new_ids"])
     for cid, rows in d.get("car_rows", {}).items():
+        if cid in new_id_set:      # 新车算「新增」，不算旧车数据变化
+            continue
         car_diffs.append({"id": cid, "name": name_of.get(cid, f"车辆 {cid}"), "rows": rows})
     car_diffs.sort(key=lambda x: (-len(x["rows"]), x["id"]))
 

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>車輛索引 · Forza Horizon 6 車輛數據庫</title>
-<meta name="description" content="Forza Horizon 6 全車輛數據庫：691 臺車、96 個品牌、每車 151 項出廠字段與 41 種輪胎配方，可按品牌瀏覽、排序、並排比對。">
+<meta name="description" content="Forza Horizon 6 全車輛數據庫：705 臺車、96 個品牌、每車 151 項出廠字段與 41 種輪胎配方，可按品牌瀏覽、排序、並排比對。">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="gaming">
 <meta name="theme-color" content="#0B0B0E">
 <meta property="og:title" content="車輛索引 · Forza Horizon 6 車輛數據庫">
-<meta property="og:description" content="691 臺車、151 項字段、41 種輪胎配方，一次看全。">
+<meta property="og:description" content="705 臺車、151 項字段、41 種輪胎配方，一次看全。">
 <meta property="og:image" content="assets/img/hero.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/mark.png">
@@ -1421,7 +1421,7 @@ const DATA = {"cols":["id","year","name","brand","cls","pi","hp","nm","kg","pwr"
 const DEFAULT_LANG = "zh", DEFAULT_THEME = "light";
 const COLS = DATA.cols, ROWS = DATA.rows, FULL = DATA.full, FROWS = DATA.fullRows, GROUPS = DATA.groups;
 const FI = {}; FULL.forEach((f, i) => FI[f.n] = i);
-/* 全庫 691 臺取值完全相同的字段（25 個）：詳情頁默認摺疊 */
+/* 全庫取值完全相同的字段：詳情頁默認摺疊 */
 const UNIFORM = new Set(DATA.uniform || []);
 
 /* 強度分級（來自調校推薦表）：tier[cid] = [[強度序號, 組別序號], ...]，首個是主標籤 */
@@ -1591,8 +1591,8 @@ sortBrands();
 $("facts").innerHTML = [
   ["可駕駛車輛", DATA.meta.total - (DATA.meta.npc || 0)], ["品牌", DATA.meta.brands],
   ["每車字段", DATA.meta.fields],
-  ["改裝引擎", DATA.meta.swapEngines, `原廠 ${DATA.meta.stockEngines} 臺`,
-    `引擎庫 ${DATA.meta.engineTotal} 臺 · 置換組合 ${DATA.meta.swapCombos} 條 · 原廠引擎 ${DATA.meta.stockEngines} 臺`],
+  ["改裝引擎", DATA.meta.swapEngines, `引擎庫 ${DATA.meta.engineTotal} 臺`,
+    `可選置換引擎 ${DATA.meta.swapEngines} 個 · 引擎庫 ${DATA.meta.engineTotal} 臺 · 置換組合 ${DATA.meta.swapCombos} 條 · 原廠引擎 ${DATA.meta.stockEngines} 臺`],
   ["輪胎配方", DATA.meta.compounds]
 ].map(([k, v, sub, tip]) =>
   `<div${tip ? ` title="${tip}"` : ""}><dd class="num">${v}</dd><dt>${k}${sub ? `<em>${sub}</em>` : ""}</dt></div>`
@@ -2575,7 +2575,7 @@ function openCar(id) {
     </div>` : ""}
     <div class="dfind">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input id="dfilter" type="search" placeholder="在這臺車的 151 項字段裏找，例如 下壓力" aria-label="篩選字段">
+      <input id="dfilter" type="search" placeholder="在這臺車的 ${FULL.length} 項字段裏找，例如 下壓力" aria-label="篩選字段">
     </div>
     <label class="duni"><input type="checkbox" id="dUni" class="chk" checked>
       摺疊全庫統一數據 <b>${UNIFORM.size}</b></label>

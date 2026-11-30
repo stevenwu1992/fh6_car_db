@@ -79,17 +79,18 @@ def _rows_html(rows: list[dict[str, Any]]) -> str:
 
 
 def _car_diffs_html(u: dict[str, Any]) -> str:
-    cars = u.get("car_diffs") or []
+    new_ids = {c.get("id") for c in u.get("new_cars") or []}
+    cars = [c for c in (u.get("car_diffs") or []) if c.get("id") not in new_ids]
     if not cars:
         return ""
-    total = u.get("car_rows_total") or sum(len(c.get("rows") or []) for c in cars)
+    total = sum(len(c.get("rows") or []) for c in cars)
     blocks = []
     for c in cars:
         rows = c.get("rows") or []
         blocks.append(f'<details class="cd"><summary><b>{_e(c.get("name"))}</b>'
                       f'<span>#{_e(c.get("id"))} · {len(rows)} 行</span></summary>'
                       f'{_rows_html(rows)}</details>')
-    return (f'<h3>逐车数据变化 <em>{len(cars)} 台 / {total} 行</em></h3>'
+    return (f'<h3>旧车数据变化 <em>{len(cars)} 台 / {total} 行</em></h3>'
             f'<div class="cds">{"".join(blocks)}</div>')
 
 
@@ -101,7 +102,7 @@ def _entry_html(u: dict[str, Any], latest: bool) -> str:
     field_total = u.get("changed_fields", sum(len(c.get("changes") or []) for c in chg))
 
     head = f"""
-    <section class="entry">
+    <section class="entry" id="u-{_e(u.get("id") or "")}">
       <div class="ehead">
         <div>
           <h2>{_e(u.get("version") or "未命名版本")}{'<span class="tag">最新</span>' if latest else ''}</h2>
@@ -198,6 +199,8 @@ TEMPLATE = """<!DOCTYPE html>
   header.top a.back:hover{color:var(--ink)}
   header.top h1{margin:0;font:600 17px/1.2 var(--disp);letter-spacing:-.01em}
   header.top .sp{flex:1}
+  header.top select{padding:7px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--paper);
+    color:var(--ink-2);font:500 12.5px/1 var(--text)}
   header.top button{padding:7px 12px;border:1px solid var(--rule);border-radius:99px;background:none;
     color:var(--ink-2);cursor:pointer;font:500 12.5px/1 var(--text)}
   main{max-width:1040px;margin:0 auto;padding:20px 22px 80px}
@@ -263,6 +266,7 @@ TEMPLATE = """<!DOCTYPE html>
   <a class="back" href="zh-hans.html">← 返回车辆索引</a>
   <h1>数据更新记录</h1>
   <span class="sp"></span>
+  <select id="ver" aria-label="选择版本">__VERS__</select>
   <button id="theme">切换明暗</button>
 </header>
 <main>
@@ -270,6 +274,10 @@ __ENTRIES__
 <footer>记录随每次游戏数据更新自动生成 · 仅列出数据库层面的变化</footer>
 </main>
 <script>
+  document.getElementById("ver").onchange = e => {
+    const id = e.target.value;
+    if (id) document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   document.getElementById("theme").onclick = () => {
     const dark = document.documentElement.dataset.theme === "dark";
     if (dark) delete document.documentElement.dataset.theme;
@@ -289,6 +297,9 @@ def render(entries: list[dict[str, Any]] | None = None) -> str:
         except Exception:
             entries = []
     body = "".join(_entry_html(u, i == 0) for i, u in enumerate(entries))
+    vers = '<option value="">跳到版本…</option>' + "".join(
+        f'<option value="u-{_e(u.get("id"))}">{_e(u.get("version"))} · {_e(u.get("db_time"))}</option>'
+        for u in entries)
     if not body:
         body = '<p class="empty">还没有更新记录。游戏数据更新后，这里会按时间倒序列出新增车辆与每一项数据变化。</p>'
-    return TEMPLATE.replace("__ENTRIES__", body)
+    return TEMPLATE.replace("__VERS__", vers).replace("__ENTRIES__", body)

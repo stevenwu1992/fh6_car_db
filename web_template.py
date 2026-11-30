@@ -15,12 +15,12 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>车辆索引 · Forza Horizon 6 车辆数据库</title>
-<meta name="description" content="Forza Horizon 6 全车辆数据库：691 台车、96 个品牌、每车 151 项出厂字段与 41 种轮胎配方，可按品牌浏览、排序、并排比对。">
+<meta name="description" content="Forza Horizon 6 全车辆数据库：__TOTAL__ 台车、__BRANDS__ 个品牌、每车 __FIELDS__ 项出厂字段与 __COMPOUNDS__ 种轮胎配方，可按品牌浏览、排序、并排比对。">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="gaming">
 <meta name="theme-color" content="#0B0B0E">
 <meta property="og:title" content="车辆索引 · Forza Horizon 6 车辆数据库">
-<meta property="og:description" content="691 台车、151 项字段、41 种轮胎配方，一次看全。">
+<meta property="og:description" content="__TOTAL__ 台车、__FIELDS__ 项字段、__COMPOUNDS__ 种轮胎配方，一次看全。">
 <meta property="og:image" content="assets/img/hero.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/mark.png">
@@ -1388,7 +1388,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <h3>关于本站</h3>
       <p class="about-lead">这是一个由粉丝制作的《Forza Horizon 6》社区数据库网站，旨在帮助玩家探索游戏中的车辆、替换引擎与轮胎数据。</p>
       <dl class="about-list">
-        <div><dt>完整数据</dt><dd>每台车 <b>151 项</b>底层字段，可同时勾选最多 4 台并排比对，差异一目了然。</dd></div>
+        <div><dt>完整数据</dt><dd>每台车 <b>__FIELDS__ 项</b>底层字段，可同时勾选最多 4 台并排比对，差异一目了然。</dd></div>
         <div><dt>获取方式</dt><dd>标注每台车是<b>车展、季节赛、车辆通行证、车房宝物</b>还是幸运转盘获得；Car Pass 车辆额外标出具体<b>上线日期</b>。</dd></div>
         <div><dt>引擎增压</dt><dd>「可选改装引擎」逐条标出该引擎支持的增压升级（单/双/四涡轮、<b>离心机增</b>、<b>正排量机增</b>）与档位；点任意引擎可反查所有能装它的车型。</dd></div>
         <div><dt>悬挂转向</dt><dd>前后悬挂结构含英文原名与中文对照、转向手感配置、最大前轮转角；支持<b>后轮转向</b>的车型单独列出转角比例与介入车速。</dd></div>
@@ -1432,7 +1432,7 @@ const DATA = __DATA__;
 const DEFAULT_LANG = "__LANG__", DEFAULT_THEME = "__THEME__";
 const COLS = DATA.cols, ROWS = DATA.rows, FULL = DATA.full, FROWS = DATA.fullRows, GROUPS = DATA.groups;
 const FI = {}; FULL.forEach((f, i) => FI[f.n] = i);
-/* 全库 691 台取值完全相同的字段（25 个）：详情页默认折叠 */
+/* 全库取值完全相同的字段：详情页默认折叠 */
 const UNIFORM = new Set(DATA.uniform || []);
 
 /* 强度分级（来自调校推荐表）：tier[cid] = [[强度序号, 组别序号], ...]，首个是主标签 */
@@ -1602,8 +1602,8 @@ sortBrands();
 $("facts").innerHTML = [
   ["可驾驶车辆", DATA.meta.total - (DATA.meta.npc || 0)], ["品牌", DATA.meta.brands],
   ["每车字段", DATA.meta.fields],
-  ["改装引擎", DATA.meta.swapEngines, `原厂 ${DATA.meta.stockEngines} 台`,
-    `引擎库 ${DATA.meta.engineTotal} 台 · 置换组合 ${DATA.meta.swapCombos} 条 · 原厂引擎 ${DATA.meta.stockEngines} 台`],
+  ["改装引擎", DATA.meta.swapEngines, `引擎库 ${DATA.meta.engineTotal} 台`,
+    `可选置换引擎 ${DATA.meta.swapEngines} 个 · 引擎库 ${DATA.meta.engineTotal} 台 · 置换组合 ${DATA.meta.swapCombos} 条 · 原厂引擎 ${DATA.meta.stockEngines} 台`],
   ["轮胎配方", DATA.meta.compounds]
 ].map(([k, v, sub, tip]) =>
   `<div${tip ? ` title="${tip}"` : ""}><dd class="num">${v}</dd><dt>${k}${sub ? `<em>${sub}</em>` : ""}</dt></div>`
@@ -2586,7 +2586,7 @@ function openCar(id) {
     </div>` : ""}
     <div class="dfind">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input id="dfilter" type="search" placeholder="在这台车的 151 项字段里找，例如 下压力" aria-label="筛选字段">
+      <input id="dfilter" type="search" placeholder="在这台车的 ${FULL.length} 项字段里找，例如 下压力" aria-label="筛选字段">
     </div>
     <label class="duni"><input type="checkbox" id="dUni" class="chk" checked>
       折叠全库统一数据 <b>${UNIFORM.size}</b></label>
