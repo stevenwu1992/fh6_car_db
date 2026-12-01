@@ -28,7 +28,7 @@
   "cp": 0
  },
  "3261": {
-  "acq": "车房宝物",
+  "acq": "Series history Reward",
   "sea": [
    9
   ],
@@ -94,6 +94,20 @@
   "acq": "系列赛奖励（60 分）",
   "sea": [
    9
+  ],
+  "cp": 0
+ },
+ "1587": {
+  "acq": "Series history Reward",
+  "sea": [
+   1
+  ],
+  "cp": 0
+ },
+ "3191": {
+  "acq": "Series history Reward",
+  "sea": [
+   6
   ],
   "cp": 0
  }

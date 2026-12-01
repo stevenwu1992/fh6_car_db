@@ -220,6 +220,15 @@ def _same(a: Any, b: Any) -> bool:
     return a == b
 
 
+# 官方「Series History」奖励车：数据库没有专门表，只有 OnDiscContent 赛季号；
+# 雷诺 4L 还被塞进 BarnfindCars（其余 12 台谷仓车 OnDisc=0，只有它是 9），
+# 因此这里用名单覆盖，避免被标成「车房宝物」。
+SERIES_HISTORY = {
+    1587: "Series history Reward",   # 1972 Mazda Cosmo 110S Series II
+    3191: "Series history Reward",   # 1973 Lamborghini Espada 400
+    3261: "Series history Reward",   # 1968 Renault 4L Export
+}
+
 REWARD_LABELS = {
     # 官方第 8 / 9 赛季季节赛奖励（数据库只给赛季号，具体奖励档位在这里补）
     4302: "季节赛奖励", 4274: "季节赛奖励", 1460: "季节赛奖励",
@@ -266,6 +275,9 @@ def derive_acquisition(new_db: Path, ids: list[int]) -> tuple[dict[int, dict[str
             if cid in offers:
                 out[cid] = {"acq": "Car Pass", "sea": [offers[cid]], "cp": 1,
                             "src": f"ContentOffers.ReleaseOrder={offers[cid]}"}
+            elif cid in SERIES_HISTORY:
+                out[cid] = {"acq": SERIES_HISTORY[cid], "sea": sea, "cp": 0,
+                            "src": "官方 Series History 名单（覆盖谷仓/奖品表）"}
             elif cid in REWARD_LABELS:
                 out[cid] = {"acq": REWARD_LABELS[cid], "sea": sea, "cp": 0,
                             "src": f"OnDiscContent.ReleaseOrder={ond.get(cid, '?')} + 官方奖励档位"}
@@ -757,8 +769,20 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
         for cid, rec in acq.items():
             if int(cid) in auto_acq:
                 auto_acq[int(cid)].update({k: rec[k] for k in ("acq", "sea", "cp") if k in rec})
-    log(f"  获取方式：Car Pass {sum(1 for v in auto_acq.values() if v['acq']=='Car Pass')} 台，"
-        f"其它 {sum(1 for v in auto_acq.values() if v['acq']!='Car Pass')} 台（第 {season} 赛季）")
+    # 官方 Series History 名单里的老车也要纠正（它们不在本次新增里）
+    con = _connect(new_db)
+    try:
+        for cid, label in SERIES_HISTORY.items():
+            row = con.execute(
+                "SELECT ReleaseOrder FROM OnDiscContent WHERE ContentId=? AND ContentType=1",
+                (cid,)).fetchone()
+            sea = [int(row[0])] if row and row[0] else []
+            auto_acq[cid] = {"acq": label, "sea": sea, "cp": 0,
+                             "src": "官方 Series History 名单（覆盖谷仓/奖品表）"}
+    finally:
+        con.close()
+    new_count = len(d["new_ids"])
+    log(f"  获取方式：新增 {new_count} 台已标注；另纠正 Series History {len(SERIES_HISTORY)} 台")
 
     log("③ 替换站点数据库（保留字典表）…")
     _swap_site_db(new_db, d["new_cars"], log)

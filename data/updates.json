@@ -1,9 +1,9 @@
 [
  {
-  "id": "20261201-041025",
+  "id": "20261201-171508",
   "version": "3.498.592.0",
   "db_time": "2026-12-01 03:00",
-  "published_at": "2026-12-01 04:10:25",
+  "published_at": "2026-12-01 17:15:08",
   "cars_before": 691,
   "cars_after": 705,
   "new_cars": [
@@ -67,7 +67,7 @@
     "cls": "D",
     "pi": 100,
     "media": "REN_4L_68",
-    "acq": "车房宝物",
+    "acq": "Series history Reward",
     "sea": [
      9
     ]

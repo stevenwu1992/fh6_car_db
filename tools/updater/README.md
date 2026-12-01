@@ -62,6 +62,9 @@ py -3 tools\updater\app.py
 
 ## 备注
 
+- 官方 Series History 奖励车（Cosmo 110S、Espada 400、Renault 4L Export）没有专门数据表，
+  工具内置名单覆盖，避免被 `BarnfindCars` 误标成车房宝物。
+
 - 车名来自本机最新安装的 `WindowsApps/Microsoft.ForteBaseGame_*/media/stripped/stringtables`
   （自动识别最新版本目录，也可用 `FH6_GAME_DIR` 指定）。
 - 找不到某个新车的缩略图时不会中断，日志会列出缺少的 ID，可后补。

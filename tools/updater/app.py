@@ -470,5 +470,11 @@ if __name__ == "__main__":
         main()
     except Exception:
         import traceback as _tb
-        _write_crash(_tb.format_exc())
+        text = _tb.format_exc()
+        _write_crash(text)
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, text[-1800:], "FH6 更新工具启动失败", 0x10)
+        except Exception:
+            pass
         raise

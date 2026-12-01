@@ -29,6 +29,10 @@ server/data/
 # 更新工具产出的网站源码备份（本地保留最近 3 个版本）
 backups/
 
+# 更新工具运行日志
+tools/updater/启动日志.txt
+tools/updater/启动错误.log
+
 # ── 部署与工具链 ────────────────────────────────────────
 deploy/
 .edgeone/
