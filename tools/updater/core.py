@@ -19,6 +19,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from map_mobile import patch as patch_map_html  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output"
 SITE_DB = OUT / "FH6_车辆数据库_中文版.sqlite"
@@ -567,11 +570,12 @@ def _map_html(html: str, poi: list, img_name: str) -> str:
                   "const POI = " + json.dumps(poi, ensure_ascii=False, separators=(",", ":")) + ";",
                   html, count=1, flags=re.S)
     html = html.replace('"fh6_map_summer_4096.jpg"', f'"map/{img_name}"')
-    back = ('<a href="zh-hans.html" style="position:fixed;right:14px;top:12px;z-index:9999;'
+    back = ('<a id="backlink" href="zh-hans.html" style="position:fixed;right:14px;top:12px;z-index:9999;'
             'padding:8px 14px;border-radius:99px;background:#111823;color:#e8eef6;'
             'border:1px solid #2a3a4c;text-decoration:none;font:500 13px/1 system-ui,sans-serif">'
             '← 返回车辆索引</a>')
-    return html.replace("</body>", back + "</body>")
+    html = html.replace("</body>", back + "</body>")
+    return patch_map_html(html)
 
 
 def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any] | None:

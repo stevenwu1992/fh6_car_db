@@ -46,6 +46,12 @@ py -3 tools\updater\app.py
   写入 `data/map_poi.json` 快照并统计新增/删除/移动/改分类
 - 「仅同步地图」按钮：游戏库没更新、只更新点位时用，同样会先备份再重建
 
+## 手机端地图
+
+- 地图页自动注入移动端补丁（`map_mobile.py`，幂等）：单指拖动、双指缩放、双击放大、
+  竖屏底图铺满高度、286px 侧栏改成「筛选 / 图例」抽屉
+- 源地图页 `fh6_analysis/out/fh6_map.html` 与站点 `output/map.html` 同步打补丁
+
 ## 备份与回滚
 
 - 每次更新前自动备份，保留最近 **3 个版本**：`backups/site-*.zip`
