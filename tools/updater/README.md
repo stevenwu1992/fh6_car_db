@@ -39,6 +39,13 @@ py -3 tools\updater\app.py
 
 完成后点「打开网站首页」即可本地验收。
 
+## 地图点位
+
+- 「地图数据目录」指向 `fh6_analysis/out`（含 `fh6_map.html`、`poi.json`、`fh6_map_summer_4096.jpg`）
+- 执行更新时会自动同步：替换页面里的 `POI` 数组、底图转 WebP 放入 `output/map/`、
+  写入 `data/map_poi.json` 快照并统计新增/删除/移动/改分类
+- 「仅同步地图」按钮：游戏库没更新、只更新点位时用，同样会先备份再重建
+
 ## 备份与回滚
 
 - 每次更新前自动备份，保留最近 **3 个版本**：`backups/site-*.zip`

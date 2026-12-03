@@ -1034,6 +1034,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero-acts{margin-top:14px}
     .hero-acts .btn{width:100%;justify-content:center;height:44px}
     .hero-acts .btn--ghost{display:none}
+    .hero-acts .btn.mapbtn{display:inline-flex}
     /* 网站说明是声明入口，手机上也要留着；并排比对仍隐藏 */
     .hero-acts #heroAbout{display:inline-flex;width:auto;height:38px;padding:0 16px;margin-top:2px}
     .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px;padding-top:12px}
@@ -1134,6 +1135,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button id="navCompare">并排比对</button>
       <button id="navGlossary">字段说明</button>
       <a href="updates.html">更新记录</a>
+      <a href="map.html">点位地图</a>
       <button id="navAuth" class="nav-auth" aria-haspopup="dialog">登录</button>
     </div>
   </nav>
@@ -1149,6 +1151,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       </a>
       <button class="btn btn--ghost" id="heroCompare">并排比对</button>
       <button class="btn btn--ghost" id="heroAbout">网站说明</button>
+      <a class="btn btn--ghost mapbtn" href="map.html">点位地图</a>
     </div>
     <dl class="facts" id="facts"></dl>
     <p class="hero-build" id="build"></p>

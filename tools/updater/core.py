@@ -27,6 +27,8 @@ DATA_DIR = ROOT / "data"
 UPDATES_JSON = DATA_DIR / "updates.json"
 SITE_META = DATA_DIR / "site.json"
 ACQ_PATCH = DATA_DIR / "acq_patch.json"
+MAP_POI = DATA_DIR / "map_poi.json"
+MAP_DEFAULT = Path(r"C://Users//STWU//WorkBuddy//2026-11-06-17-53-22//fh6_analysis//out")
 BACKUP_DIR = ROOT / "backups"
 BUILD_SCRIPT = ROOT / "build_web.py"
 
@@ -559,6 +561,84 @@ def import_thumbnails(folder: Path, ids: list[int], log: Logger = _log_default) 
     return {"ok": ok, "missing": missing}
 
 
+def _map_html(html: str, poi: list, img_name: str) -> str:
+    """把地图页里的 POI 数组换成最新数据，图片改到 map/ 子目录，并加返回链接。"""
+    html = re.sub(r"const POI = \[.*?\];",
+                  "const POI = " + json.dumps(poi, ensure_ascii=False, separators=(",", ":")) + ";",
+                  html, count=1, flags=re.S)
+    html = html.replace('"fh6_map_summer_4096.jpg"', f'"map/{img_name}"')
+    back = ('<a href="zh-hans.html" style="position:fixed;right:14px;top:12px;z-index:9999;'
+            'padding:8px 14px;border-radius:99px;background:#111823;color:#e8eef6;'
+            'border:1px solid #2a3a4c;text-decoration:none;font:500 13px/1 system-ui,sans-serif">'
+            '← 返回车辆索引</a>')
+    return html.replace("</body>", back + "</body>")
+
+
+def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any] | None:
+    """把地图项目的点位与底图同步到站点 output/map.html。
+
+    返回本次点位变化（新增/删除/移动/改分类）；没有地图目录时返回 None（不阻断更新）。
+    """
+    src = Path(src_dir) if src_dir else MAP_DEFAULT
+    html_path, poi_path = src / "fh6_map.html", src / "poi.json"
+    img_jpg = src / "fh6_map_summer_4096.jpg"
+    if not html_path.exists() or not poi_path.exists():
+        log(f"  地图：未找到 {html_path} 或 poi.json，跳过")
+        return None
+    try:
+        poi = json.loads(poi_path.read_text(encoding="utf-8"))
+        html = html_path.read_text(encoding="utf-8")
+    except Exception as exc:
+        log(f"  地图：读取失败（{exc}），跳过")
+        return None
+
+    dest_dir = OUT / "map"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    img_name = "fh6_map_summer_4096.webp"
+    try:
+        from PIL import Image  # noqa: PLC0415
+        im = Image.open(img_jpg).convert("RGB")
+        im.save(dest_dir / img_name, "WEBP", quality=86, method=6)
+    except Exception:
+        img_name = "fh6_map_summer_4096.jpg"
+        if img_jpg.exists():
+            shutil.copy2(img_jpg, dest_dir / img_name)
+
+    (OUT / "map.html").write_text(_map_html(html, poi, img_name), encoding="utf-8")
+
+    # 点位变化：id + 分类 + 坐标
+    prev = {p[0]: p for p in _read_json(MAP_POI, []) if isinstance(p, list) and p}
+    cur = {p[0]: p for p in poi if isinstance(p, list) and p}
+    added = [k for k in cur if k not in prev]
+    removed = [k for k in prev if k not in cur]
+    moved = [k for k in cur if k in prev and any(
+        abs(float(a) - float(b)) > 0.05 for a, b in zip(cur[k][2:5], prev[k][2:5]))]
+    recat = [k for k in cur if k in prev and cur[k][1] != prev[k][1]]
+    cats: dict[str, int] = {}
+    for p in poi:
+        cats[p[1]] = cats.get(p[1], 0) + 1
+    _write_json(MAP_POI, poi)
+
+    log(f"  地图：{len(poi)} 个点位（新增 {len(added)} / 删除 {len(removed)} / 移动 {len(moved)} / 改类 {len(recat)}）")
+    return {"total": len(poi), "added": added[:60], "removed": removed[:60],
+            "moved": moved[:60], "recat": recat[:60], "cats": cats,
+            "img": img_name, "src": str(src)}
+
+
+def apply_map_only(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any]:
+    """只同步地图并重建页面（游戏数据库没更新时用）。"""
+    make_backup(version="map-only", log=log)
+    info = sync_map(src_dir, log=log)
+    if info is None:
+        raise FileNotFoundError("地图数据目录里缺少 fh6_map.html 或 poi.json")
+    hist = _read_json(UPDATES_JSON, [])
+    if hist:
+        hist[0]["map"] = info
+        _write_json(UPDATES_JSON, hist)
+    run_build(log)
+    return info
+
+
 def _swap_site_db(new_db: Path, entries: list[dict[str, Any]], log: Logger) -> None:
     tmp = SITE_DB.with_name("FH6_车辆数据库_中文版.new.sqlite")
     for suffix in ("", "-wal", "-shm"):
@@ -746,7 +826,8 @@ def _trim_changes(changes: list[dict[str, Any]], max_cars: int = 40, max_fields:
 
 def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
                  version: str, db_time: str, log: Logger = _log_default,
-                 acq: dict[int, dict[str, Any]] | None = None) -> dict[str, Any]:
+                 acq: dict[int, dict[str, Any]] | None = None,
+                 map_dir: Path | None = None) -> dict[str, Any]:
     """执行一次完整更新：备份 → 比对 → 换库 → 缩略图 → 更新记录 → 重建页面。"""
     log("① 备份当前网站 …")
     make_backup(version="", log=log)
@@ -827,11 +908,16 @@ def apply_update(old_db: Path, new_db: Path, thumbs: Path | None,
         patch[str(cid)] = {"acq": rec.get("acq", ""), "sea": rec.get("sea", []), "cp": rec.get("cp", 0)}
     _write_json(DATA_DIR / "acq_patch.json", patch)
 
+    log("⑤ 同步地图点位 …")
+    map_info = sync_map(map_dir, log=log)
+    if map_info:
+        entry["map"] = map_info
+
     append_history(entry)
-    log(f"⑤ 写入更新记录（{len(entry['new_cars'])} 台新车，{entry['changed_total']} 台车数据调整）")
+    log(f"⑥ 写入更新记录（{len(entry['new_cars'])} 台新车，{entry['changed_total']} 台车数据调整）")
     _write_json(SITE_META, {"game_version": version or "", "data_updated": db_time})
 
-    log("⑥ 重建页面 …")
+    log("⑦ 重建页面 …")
     run_build(log)
 
     return {"diff": d, "thumbs": thumbs_res, "entry": entry, "backup": list_backups()[0] if list_backups() else None}

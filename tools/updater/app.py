@@ -48,6 +48,7 @@ class App:
         self.old_db = StringVar()
         self.new_db = StringVar()
         self.thumbs = StringVar()
+        self.map_dir = StringVar(value=str(core.MAP_DEFAULT))
         self.version = StringVar(value="")
         self.db_time = StringVar(value=datetime.now().strftime("%Y-%m-%d %H:%M"))
         self.status = StringVar(value="")
@@ -95,6 +96,7 @@ class App:
         self._row_file(box, "旧数据库", self.old_db, "file")
         self._row_file(box, "新数据库", self.new_db, "file")
         self._row_file(box, "缩略图目录", self.thumbs, "dir")
+        self._row_file(box, "地图数据目录", self.map_dir, "dir")
 
         meta = ttk.Frame(box)
         meta.pack(fill=X, pady=(6, 0))
@@ -111,6 +113,7 @@ class App:
         self.btn_apply = ttk.Button(acts, text="② 执行更新并重建页面", style="Go.TButton",
                                     command=self.on_apply, state="disabled")
         self.btn_apply.pack(side=LEFT, padx=8)
+        ttk.Button(acts, text="仅同步地图", command=self.on_map_only).pack(side=LEFT, padx=(0, 6))
         ttk.Button(acts, text="打开网站首页", command=self.open_site).pack(side=LEFT)
         ttk.Button(acts, text="打开输出目录", command=lambda: self._open(core.OUT)).pack(side=LEFT, padx=6)
         self.lbl_scan = ttk.Label(acts, text="", style="Sub.TLabel")
@@ -392,7 +395,8 @@ class App:
             res = core.apply_update(Path(self.old_db.get()), Path(self.new_db.get()),
                                     Path(self.thumbs.get()) if self.thumbs.get().strip() else None,
                                     version, db_time, log=lambda m: self.q.put(("log", m)),
-                                    acq=getattr(self, "acq_map", None))
+                                    acq=getattr(self, "acq_map", None),
+                                    map_dir=Path(self.map_dir.get()) if self.map_dir.get().strip() else None)
             self.q.put(("apply_done", res))
         self._thread(job)
 
@@ -416,6 +420,19 @@ class App:
             self.q.put(("log", "✓ 备份完成"))
         self._thread(job)
         self.root.after(800, self._refresh_backups)
+
+    def on_map_only(self) -> None:
+        if not messagebox.askyesno("同步地图", "将备份当前网站，同步最新点位与底图并重建页面（不改车辆数据库）。继续？"):
+            return
+        self._busy(True)
+
+        def job():
+            core.apply_map_only(Path(self.map_dir.get()) if self.map_dir.get().strip() else None,
+                                log=lambda m: self.q.put(("log", m)))
+            self.q.put(("apply_done", {"entry": {"version": "仅地图更新", "db_time": "—",
+                                                 "cars_before": "-", "cars_after": "-",
+                                                 "new_cars": [], "thumbs": 0}}))
+        self._thread(job)
 
     def on_rollback(self) -> None:
         sel = self.tree_bk.selection()

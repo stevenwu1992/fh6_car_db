@@ -164,7 +164,23 @@ def _entry_html(u: dict[str, Any], latest: bool) -> str:
                     f'<tbody>{rows}</tbody></table></details>')
 
     cardiffs_html = _car_diffs_html(u)
-    return head + new_html + chg_html + cardiffs_html + tab_html + "</section>"
+    mp = u.get("map") or {}
+    map_html = ""
+    if mp:
+        def chips(ids):
+            return "".join(f'<code class="mp">{_e(i)}</code>' for i in (ids or [])[:40]) or "—"
+        cats = mp.get("cats") or {}
+        cat_txt = " · ".join(f'{_e(k)} {v}' for k, v in sorted(cats.items(), key=lambda kv: -kv[1])[:8])
+        map_html = (f'<h3>地图点位 <em>{mp.get("total", 0)} 个点位</em></h3>'
+                    f'<p class="mapstat">本次变化：新增 <b>{len(mp.get("added") or [])}</b> · '
+                    f'删除 <b>{len(mp.get("removed") or [])}</b> · '
+                    f'移动 <b>{len(mp.get("moved") or [])}</b> · '
+                    f'改分类 <b>{len(mp.get("recat") or [])}</b></p>'
+                    f'<p class="mapstat">分类：{cat_txt}</p>'
+                    + (f'<p class="mapstat">新增点位：{chips(mp.get("added"))}</p>' if mp.get("added") else "")
+                    + (f'<p class="mapstat">删除点位：{chips(mp.get("removed"))}</p>' if mp.get("removed") else "")
+                    + '<p class="hint">点位数据来自游戏世界文件，随地图项目更新自动同步。</p>')
+    return head + new_html + chg_html + cardiffs_html + map_html + tab_html + "</section>"
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -253,6 +269,10 @@ TEMPLATE = """<!DOCTYPE html>
   details.more summary{cursor:pointer;font-size:12.5px;color:var(--steel)}
   details.more table{margin-top:10px}
   .empty{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:40px;text-align:center;color:var(--steel)}
+  .mapstat{margin:6px 0;color:var(--steel);font-size:12.5px;line-height:1.7}
+  .mapstat b{color:var(--ink)}
+  code.mp{display:inline-block;margin:2px 4px 0 0;padding:2px 6px;border-radius:3px;
+    background:var(--paper-2);border:1px solid var(--rule-soft);font:400 10.5px/1.5 var(--mono);color:var(--steel)}
   footer{color:var(--steel-2);font-size:12px;text-align:center;margin-top:10px}
   @media(max-width:720px){
     .stamp{margin-left:0;width:100%}

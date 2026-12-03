@@ -1,9 +1,9 @@
 [
  {
-  "id": "20261201-171508",
+  "id": "20261203-182559",
   "version": "3.498.592.0",
   "db_time": "2026-12-01 03:00",
-  "published_at": "2026-12-01 17:15:08",
+  "published_at": "2026-12-03 18:25:59",
   "cars_before": 691,
   "cars_after": 705,
   "new_cars": [
@@ -8039,6 +8039,40 @@
     ]
    }
   ],
-  "car_rows_total": 103
+  "car_rows_total": 103,
+  "map": {
+   "total": 980,
+   "added": [],
+   "removed": [],
+   "moved": [],
+   "recat": [],
+   "cats": {
+    "OTHER": 28,
+    "BARN": 15,
+    "CHEST": 27,
+    "BOARD": 200,
+    "DRIFT": 80,
+    "ESTATE": 37,
+    "MASCOT": 220,
+    "SPEEDZONE": 120,
+    "SPEEDCAM": 62,
+    "TRAIL": 48,
+    "LANDMARK": 75,
+    "PHOTO": 13,
+    "PHOTO8": 4,
+    "PHOTO9": 4,
+    "A_ARCTICFOX": 2,
+    "A_BLACKCOW": 1,
+    "A_BLACKFOX": 4,
+    "A_BROWNCOW": 3,
+    "A_CRANE": 12,
+    "A_DAIRYCOW": 6,
+    "A_DEER": 8,
+    "A_REDFOX": 5,
+    "A_STAG": 6
+   },
+   "img": "fh6_map_summer_4096.webp",
+   "src": "C:\\Users\\STWU\\WorkBuddy\\2026-11-06-17-53-22\\fh6_analysis\\out"
+  }
  }
 ]
