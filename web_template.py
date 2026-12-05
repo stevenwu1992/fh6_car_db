@@ -1448,26 +1448,46 @@ const UNIFORM = new Set(DATA.uniform || []);
 /* 后台覆盖必须声明在分级取值函数之前：tierOf/tierGroupOf 会在首屏渲染时就读它 */
 const OVR = {};                        // carId -> {race_tier, race_group, drift_tier}
 const TIER = DATA.tier || {};
+const TIER_BASE = JSON.parse(JSON.stringify(TIER));   // 静态分级快照：覆盖刷新时先还原
 const TIER_NAMES = DATA.tierNames || [];
 const TIER_GROUPS = DATA.tierGroups || [];
 const TIER_IMG = ["meta-plus", "meta", "t0-5", "t1", "t1-5", "t2", "t3", "unknown"];
 /* 后台覆盖优先：OVR 里的 race_tier 是名称（Meta+ / T1 …），要换算成 TIER_NAMES 的下标，
    否则卡片徽章、悬浮说明、抽屉里的分级全都还停在构建时烘焙的静态值 */
+/* 后台多组别覆盖：把 race_entries 写回 TIER（与静态表同结构），
+   详情页/卡片/筛选统一从 TIER 取值，天然支持一台车多个组别 */
+function applyTierOverrides() {
+  Object.keys(TIER).forEach(k => delete TIER[k]);
+  Object.keys(TIER_BASE).forEach(k => { TIER[k] = TIER_BASE[k].map(p => p.slice()); });
+  Object.keys(OVR).forEach(cid => {
+    const o = OVR[cid];
+    let es = [];
+    try { es = JSON.parse(o.race_entries || "[]"); } catch {}
+    if (!Array.isArray(es) || !es.length) {
+      if (o.race_tier) es = [[o.race_tier, o.race_group || ""]];
+      else return;
+    }
+    const pairs = [];
+    for (const e of es) {
+      if (!Array.isArray(e) || e.length < 2) continue;
+      const ti = TIER_NAMES.indexOf(e[0]);
+      if (ti < 0) continue;
+      let gi = TIER_GROUPS.indexOf(e[1]);
+      if (gi < 0) { gi = TIER_GROUPS.length; TIER_GROUPS.push(e[1]); }
+      pairs.push([ti, gi]);
+    }
+    if (pairs.length) TIER[cid] = pairs;
+  });
+}
 const tierOf = c => {
-  const o = OVR[String(c.id)];
-  if (o && o.race_tier) {
-    const i = TIER_NAMES.indexOf(o.race_tier);
-    if (i >= 0) return i;
-  }
   const t = TIER[String(c.id)];
   return t && t.length ? t[0][0] : 99;
 };
 const tierGroupOf = c => {
-  const o = OVR[String(c.id)];
-  if (o && o.race_group) return o.race_group;
   const t = TIER[String(c.id)];
   return t && t.length ? TIER_GROUPS[t[0][1]] || "" : "";
 };
+const carGroups = c => (TIER[String(c.id)] || []).map(p => TIER_GROUPS[p[1]]).filter(Boolean);
 const tierName = c => (tierOf(c) < 99 ? TIER_NAMES[tierOf(c)] : "未分级");
 const tierImg = c => (tierOf(c) < 99 ? `assets/tier/${TIER_IMG[tierOf(c)]}.png` : "");
 /* 漂移分级：只有 S–D 五档，徽章是另一套图 */
@@ -1516,10 +1536,10 @@ const S = {q: "", cls: "", tgrp: "", drift: "", drv: "", place: "", brand: "", c
 
 /* 分级（含后台覆盖）取值，供筛选与车鉴分组共用 */
 const effRace = c => {
-  const o = OVR[String(c.id)], t = TIER[String(c.id)];
+  const t = TIER[String(c.id)];
   return {
-    tier: (o && o.race_tier) || (t ? TIER_NAMES[t[0][0]] : ""),
-    group: (o && o.race_group) || (t ? TIER_GROUPS[t[0][1]] : ""),
+    tier: t && t.length ? TIER_NAMES[t[0][0]] : "",
+    group: t && t.length ? TIER_GROUPS[t[0][1]] : "",
   };
 };
 const effDrift = c => (OVR[String(c.id)] || {}).drift_tier || "";
@@ -2209,7 +2229,7 @@ function matches(c) {
   if (S.wide && !c.wide) return false;   // 宽体筛选：只看有可选车身套件的车
   if (S.fav && MY.garage.get(String(c.id)) !== "favorite") return false;  // 只看收藏
   /* 选了具体组别时只按组别筛（车子的原厂等级可能与该组别不同） */
-  if (S.tgrp) { if (effRace(c).group !== S.tgrp) return false; }
+  if (S.tgrp) { if (!carGroups(c).includes(S.tgrp)) return false; }
   else if (S.cls && c.cls !== S.cls) return false;
   if (S.drift && effDrift(c) !== S.drift) return false;
   if (S.ctry && String(c.ctry) !== S.ctry) return false;
@@ -3221,6 +3241,7 @@ async function refreshTiers() {
 
     Object.keys(OVR).forEach(k => delete OVR[k]);
     list.forEach(o => { OVR[String(o.car_id)] = o; });
+    applyTierOverrides();
     window.__ovrAt = Date.now();
     window.__ovrSig = sig;
 
@@ -3374,14 +3395,7 @@ function paintDrift(c) {
   const o = OVR[String(c.id)];
   if (!o) return;
   /* 后台改过的竞速分级优先于静态表 */
-  if (o.race_tier && TIER_NAMES.includes(o.race_tier)) {
-    const first = document.querySelector("#dBody .dtier .dti");
-    const img = TIER_IMG[TIER_NAMES.indexOf(o.race_tier)];
-    if (first) {
-      first.innerHTML = `<img src="assets/tier/${img}.png" alt="">
-        <span><b>竞速强度 ${esc(o.race_tier)}</b>${esc(o.race_group || "")} · 改装等级</span>`;
-    }
-  }
+
   if (!o.drift_tier) return;
   const img = DRIFT_IMG[o.drift_tier];
   if (!img) return;

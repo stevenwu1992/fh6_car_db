@@ -140,7 +140,7 @@ const validDate = v => {
 
 async function listTiers(env) {
   const rows = await env.DB.prepare(
-    "SELECT car_id,race_tier,race_group,drift_tier,updated_at FROM tier_overrides"
+    "SELECT car_id,race_tier,race_group,race_entries,drift_tier,updated_at FROM tier_overrides"
   ).all();
   return json(200, { overrides: rows.results || [], server_time: now() });
 }
@@ -158,25 +158,39 @@ async function putTier(request, env, url) {
 
   // 漂移管理员只能改漂移强度，竞速分级保持原值
   if (role !== "full") {
-    const cur = await env.DB.prepare("SELECT race_tier, race_group FROM tier_overrides WHERE car_id=?").bind(carId).first();
+    const cur = await env.DB.prepare("SELECT race_tier, race_group, race_entries FROM tier_overrides WHERE car_id=?").bind(carId).first();
     await env.DB.prepare(
-      `INSERT INTO tier_overrides(car_id,race_tier,race_group,drift_tier,updated_by,updated_at)
-       VALUES(?,?,?,?,?,?)
+      `INSERT INTO tier_overrides(car_id,race_tier,race_group,race_entries,drift_tier,updated_by,updated_at)
+       VALUES(?,?,?,?,?,?,?)
        ON CONFLICT(car_id) DO UPDATE SET drift_tier=excluded.drift_tier,
          updated_by=excluded.updated_by, updated_at=excluded.updated_at`
-    ).bind(carId, cur?.race_tier ?? null, cur?.race_group ?? null, driftTier, "drift-admin", now()).run();
+    ).bind(carId, cur?.race_tier ?? null, cur?.race_group ?? null, cur?.race_entries ?? null,
+           driftTier, "drift-admin", now()).run();
     return json(200, { ok: true, car_id: carId, role });
   }
 
-  const raceTier = body.race_tier ? String(body.race_tier).slice(0, 12) : null;
-  const raceGroup = body.race_group ? String(body.race_group).slice(0, 24) : null;
+  /* 多组别：race_entries = [["T0.5","S1 800泥地"], ...]；旧字段仍写第一条，兼容老前端 */
+  let entries = null;
+  if (Array.isArray(body.race_entries)) {
+    entries = body.race_entries
+      .filter(e => Array.isArray(e) && e.length >= 2)
+      .map(e => [String(e[0]).slice(0, 12), String(e[1]).slice(0, 24)])
+      .filter(e => e[0] || e[1])
+      .slice(0, 12);
+  }
+  const raceTier = entries && entries.length ? (entries[0][0] || null)
+    : (body.race_tier ? String(body.race_tier).slice(0, 12) : null);
+  const raceGroup = entries && entries.length ? (entries[0][1] || null)
+    : (body.race_group ? String(body.race_group).slice(0, 24) : null);
+  const raceEntries = entries !== null ? JSON.stringify(entries) : null;
 
   await env.DB.prepare(
-    `INSERT INTO tier_overrides(car_id,race_tier,race_group,drift_tier,updated_by,updated_at)
-     VALUES(?,?,?,?,?,?)
+    `INSERT INTO tier_overrides(car_id,race_tier,race_group,race_entries,drift_tier,updated_by,updated_at)
+     VALUES(?,?,?,?,?,?,?)
      ON CONFLICT(car_id) DO UPDATE SET race_tier=excluded.race_tier, race_group=excluded.race_group,
+       race_entries=excluded.race_entries,
        drift_tier=excluded.drift_tier, updated_by=excluded.updated_by, updated_at=excluded.updated_at`
-  ).bind(carId, raceTier, raceGroup, driftTier, "admin", now()).run();
+  ).bind(carId, raceTier, raceGroup, raceEntries, driftTier, "admin", now()).run();
 
   return json(200, { ok: true, car_id: carId, role });
 }

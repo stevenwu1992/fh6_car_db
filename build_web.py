@@ -918,6 +918,13 @@ ADMIN_HTML = """<!DOCTYPE html>
   select{padding:5px 7px;border:1px solid var(--rule);border-radius:4px;font:inherit;background:#fff}
   button.save{padding:5px 12px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;font-size:12.5px}
   button.save:disabled{opacity:.35;cursor:default}
+  .tierbox .trow{display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+  .tierbox select.rt{width:104px}
+  .tierbox select.rg{width:158px}
+  .tierbox .del{border:0;background:none;color:#b3261e;cursor:pointer;font-size:15px;line-height:1;padding:2px 3px}
+  .tierbox .add{margin-top:2px;padding:3px 9px;border:1px dashed var(--rule);background:none;border-radius:4px;
+    cursor:pointer;font-size:12px;color:var(--steel)}
+  .tierbox .add:hover{border-color:var(--ink);color:var(--ink)}
   .cur{color:var(--steel);font-size:12px;white-space:nowrap}
   .ok{color:#0a7f43}
   .msg{padding:10px 2px;color:var(--steel)}
@@ -967,8 +974,8 @@ ADMIN_HTML = """<!DOCTYPE html>
     <div class="bulk-row"><button id="bulkGo">开始导入</button><span id="bulkOut"></span></div>
   </details>
   <div id="msg" class="msg"></div>
-  <table><thead><tr><th style="width:44%">车辆</th><th style="width:15%">竞速强度</th>
-    <th style="width:19%">组别</th><th style="width:11%">漂移强度</th><th></th></tr></thead>
+  <table><thead><tr><th style="width:40%">车辆</th><th colspan="2">竞速强度 · 组别（可同时保存多组）</th>
+    <th style="width:10%">漂移强度</th><th></th></tr></thead>
     <tbody id="rows"></tbody></table>
 
   <section class="tunemgr" id="tuneMgr">
@@ -1048,24 +1055,57 @@ function paint() {
   const list = CARS.filter(c => !q || c.n.toLowerCase().includes(q) || String(c.id).includes(q)).slice(0, 400);
   $("#rows").innerHTML = list.map(c => {
     const o = OVR[c.id] || {};
-    const race = o.race_tier || c.rt || "";
-    const group = o.race_group || c.rg || "";
     const drift = o.drift_tier || "";
+    let entries = [];
+    try { if (o.race_entries) entries = JSON.parse(o.race_entries) || []; } catch {}
+    if (!entries.length) {
+      if (o.race_tier || o.race_group) entries = [[o.race_tier || "", o.race_group || ""]];
+      else if (c.te && c.te.length) entries = c.te;
+      else entries = [["", ""]];
+    }
+    const dis = ROLE === "full" ? "" : 'disabled title="漂移管理员无权限" ';
+    const rows = entries.map(([t, g], i) => `<div class="trow">
+      <select class="rt" ${dis}>${["", ...RACE].map(x => `<option ${x === (t || "") ? "selected" : ""}>${x}</option>`).join("")}</select>
+      <select class="rg" ${dis}>${["", ...GROUPS].map(x => `<option ${x === (g || "") ? "selected" : ""}>${x}</option>`).join("")}</select>
+      <button class="del" title="删除这一组" ${ROLE === "full" ? "" : "hidden"}>×</button>
+    </div>`).join("");
     return `<tr data-id="${c.id}">
       <td><b>${esc(c.n)}</b><br><span class="cur">ID ${c.id} · ${c.cls} ${c.pi} · 现：${esc(c.rt || "未分级")}${c.rg ? " / " + esc(c.rg) : ""}</span></td>
-      <td><select class="rt" ${ROLE === "full" ? "" : 'disabled title="漂移管理员无权限" '}>${["", ...RACE].map(t => `<option ${t === race ? "selected" : ""}>${t}</option>`).join("")}</select></td>
-      <td><select class="rg" ${ROLE === "full" ? "" : 'disabled title="漂移管理员无权限" '}>${["", ...GROUPS].map(t => `<option ${t === group ? "selected" : ""}>${t}</option>`).join("")}</select></td>
+      <td colspan="2" class="tierbox"><div class="rws">${rows}</div>
+        <button class="add" ${ROLE === "full" ? "" : "hidden"}>＋ 组别</button></td>
       <td><select class="dt">${["", ...DRIFT].map(t => `<option ${t === drift ? "selected" : ""}>${t}</option>`).join("")}</select></td>
       <td><button class="save">保存</button></td></tr>`;
   }).join("");
   document.querySelectorAll("#rows tr").forEach(tr => {
+    const box = tr.querySelector(".tierbox");
+    const add = tr.querySelector(".add");
+    if (add) add.onclick = () => {
+      const row = document.createElement("div");
+      row.className = "trow";
+      row.innerHTML = `<select class="rt">${["", ...RACE].map(x => `<option>${x}</option>`).join("")}</select>
+        <select class="rg">${["", ...GROUPS].map(x => `<option>${x}</option>`).join("")}</select>
+        <button class="del" title="删除这一组">×</button>`;
+      box.querySelector(".rws").appendChild(row);
+      bindRow(row);
+    };
+    function bindRow(row) {
+      const del = row.querySelector(".del");
+      if (del) del.onclick = () => {
+        if (box.querySelectorAll(".trow").length > 1) row.remove();
+        else { row.querySelector(".rt").value = ""; row.querySelector(".rg").value = ""; }
+      };
+    }
+    box.querySelectorAll(".trow").forEach(bindRow);
+
     const btn = tr.querySelector(".save");
     btn.onclick = async () => {
       btn.disabled = true; btn.textContent = "…";
+      const entries = [...box.querySelectorAll(".trow")].map(r => [
+        r.querySelector(".rt").value || "", r.querySelector(".rg").value || ""]
+      ).filter(([t, g]) => t || g);
       try {
         await api("/api/tiers/" + tr.dataset.id, { method: "PUT", body: JSON.stringify({
-          race_tier: tr.querySelector(".rt").value || null,
-          race_group: tr.querySelector(".rg").value || null,
+          race_entries: entries,
           drift_tier: tr.querySelector(".dt").value || null }) });
         btn.textContent = "已保存";
         setTimeout(() => { btn.textContent = "保存"; btn.disabled = false; }, 1200);
@@ -1185,6 +1225,7 @@ def write_admin(payload: dict[str, Any]) -> None:
             "cls": r[ci["cls"]], "pi": r[ci["pi"]],
             "rt": names[tier[cid][0][0]] if cid in tier else "",
             "rg": groups[tier[cid][0][1]] if cid in tier else "",
+            "te": [[names[p[0]], groups[p[1]]] for p in tier.get(cid, [])],
         })
     html = (ADMIN_HTML
             .replace("__CARS__", json.dumps(cars_admin, ensure_ascii=False, separators=(",", ":")))

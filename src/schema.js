@@ -32,6 +32,8 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS tier_overrides (
      car_id TEXT PRIMARY KEY, race_tier TEXT, race_group TEXT, drift_tier TEXT,
      updated_by TEXT, updated_at INTEGER NOT NULL)`,
+  // 一台车可同时属于多个组别：race_entries 存 JSON [["T0.5","S1 800泥地"], ...]
+  `ALTER TABLE tier_overrides ADD COLUMN race_entries TEXT`,
   `CREATE TABLE IF NOT EXISTS garage (
      user_id TEXT NOT NULL, car_id TEXT NOT NULL, state TEXT NOT NULL,
      updated_at INTEGER NOT NULL, PRIMARY KEY(user_id, car_id))`,
