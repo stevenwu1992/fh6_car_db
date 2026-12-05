@@ -502,6 +502,7 @@
   .dtier .dti img{height:26px;width:51px;object-fit:contain;display:block}
   .dtier .dti span{font-size:12.5px;color:var(--steel);line-height:1.35}
   .dtier .dti b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+  .dtier .dti.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
   .car-meta{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:12.5px;color:var(--steel);letter-spacing:.02em}
   /* 只作用於色牌本身：數據表裏 <td class="cls"> 同名，若不限定會把整格塗成等級色 */
   span.cls{
@@ -2614,10 +2615,17 @@ function openCar(id) {
       <div><dt>0–60</dt><dd>${Number(c.t60).toFixed(2)}<span>s</span></dd></div>
       <div><dt>極速</dt><dd>${nf(c.tsm)}<span>km/h</span></dd></div>
     </dl>
-    ${tierOf(c) < 99 ? `<div class="dtier">
-      <span class="dti"><img src="${tierImg(c)}" alt=""><span><b>競速強度 ${esc(tierName(c))}</b>${esc(tierGroupOf(c))} · 改裝等級</span></span>
-      ${(TIER[String(c.id)] || []).slice(1).map(([ti, gi]) => `<span class="dti"><img src="assets/tier/${TIER_IMG[ti]}.png" alt=""><span><b>${esc(TIER_NAMES[ti])}</b>${esc(TIER_GROUPS[gi] || "")}</span></span>`).join("")}
-    </div>` : ""}
+    ${(() => {
+      /* 詳情必須列出該車全部組別（不能只顯示當前篩選那條 + slice(1)，
+         否則篩 S1 公路 時 S2 900 的 Meta+ 會整條消失） */
+      const list = TIER[String(c.id)] || [];
+      if (!list.length) return "";
+      const act = S.tgrp ? list.findIndex(p => TIER_GROUPS[p[1]] === S.tgrp) : 0;
+      return `<div class="dtier">` + list.map(([ti, gi], idx) =>
+        `<span class="dti${idx === act ? " active" : ""}"><img src="assets/tier/${TIER_IMG[ti]}.png" alt="">
+          <span>${idx === 0 ? `<b>競速強度 ${esc(TIER_NAMES[ti])}</b>` : `<b>${esc(TIER_NAMES[ti])}</b>`}${esc(TIER_GROUPS[gi] || "")}${idx === 0 ? " · 改裝等級" : ""}</span></span>`
+      ).join("") + `</div>`;
+    })()}
     <div class="dfind">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       <input id="dfilter" type="search" placeholder="在這臺車的 ${FULL.length} 項字段裏找，例如 下壓力" aria-label="篩選字段">
