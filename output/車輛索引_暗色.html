@@ -1465,6 +1465,8 @@ function applyTierOverrides() {
       if (gi < 0) { gi = TIER_GROUPS.length; TIER_GROUPS.push(e[1]); }
       pairs.push([ti, gi]);
     }
+    /* 同組別可能有多條強度：按強度升序，保證「第一組」永遠是最強的那條，篩選取值穩定 */
+    pairs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     if (pairs.length) TIER[cid] = pairs;
   });
 }
