@@ -1479,13 +1479,24 @@ function applyTierOverrides() {
     if (pairs.length) TIER[cid] = pairs;
   });
 }
-const tierOf = c => {
+/* 选中某个组别筛选时，展示/分组要用「该组别对应的那条强度」，
+   否则一台车有多个组别时会一直显示第一条（如 S2 900 公路 显示成 T0.5） */
+const tierEntry = c => {
   const t = TIER[String(c.id)];
-  return t && t.length ? t[0][0] : 99;
+  if (!t || !t.length) return null;
+  if (S.tgrp) {
+    const hit = t.find(p => TIER_GROUPS[p[1]] === S.tgrp);
+    if (hit) return hit;
+  }
+  return t[0];
+};
+const tierOf = c => {
+  const p = tierEntry(c);
+  return p ? p[0] : 99;
 };
 const tierGroupOf = c => {
-  const t = TIER[String(c.id)];
-  return t && t.length ? TIER_GROUPS[t[0][1]] || "" : "";
+  const p = tierEntry(c);
+  return p ? TIER_GROUPS[p[1]] || "" : "";
 };
 const carGroups = c => (TIER[String(c.id)] || []).map(p => TIER_GROUPS[p[1]]).filter(Boolean);
 const tierName = c => (tierOf(c) < 99 ? TIER_NAMES[tierOf(c)] : "未分级");
@@ -1536,10 +1547,10 @@ const S = {q: "", cls: "", tgrp: "", drift: "", drv: "", place: "", brand: "", c
 
 /* 分级（含后台覆盖）取值，供筛选与车鉴分组共用 */
 const effRace = c => {
-  const t = TIER[String(c.id)];
+  const p = tierEntry(c);
   return {
-    tier: t && t.length ? TIER_NAMES[t[0][0]] : "",
-    group: t && t.length ? TIER_GROUPS[t[0][1]] : "",
+    tier: p ? TIER_NAMES[p[0]] : "",
+    group: p ? TIER_GROUPS[p[1]] : "",
   };
 };
 const effDrift = c => (OVR[String(c.id)] || {}).drift_tier || "";
@@ -1707,13 +1718,16 @@ $("driftBtn").onclick = e => {
 };
 $("clsMenu").addEventListener("click", e => {
   const b = e.target.closest("[data-cls]"); if (!b) return;
+  const prevTgrp = S.tgrp;
   S.cls = b.dataset.cls; S.tgrp = b.dataset.grp || "";
   const lbl = S.tgrp || (S.cls ? `${S.cls} 级` : "全部等级");
   $("clsLbl").textContent = lbl;
   const cc = S.cls ? ccOf(S.cls) : "var(--ink)";
   $("clsBtn").style.setProperty("--cc", cc);
   $("clsBtn").classList.toggle("on", !!S.cls);
-  closeDD(); apply();
+  closeDD();
+  if (prevTgrp !== S.tgrp) { renderGallery(); refreshCardBadges(); }
+  else apply();
 });
 $("driftMenu").addEventListener("click", e => {
   const b = e.target.closest("[data-drift]"); if (!b) return;
