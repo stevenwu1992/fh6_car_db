@@ -3441,7 +3441,8 @@ function copyTip(anchor, text) {
 }
 
 async function copyCode(el) {
-  const code = el.dataset.code || "";
+  /* 只複製 9 位數字：老數據裏可能帶空格/其它字符，顯示是 459 957 577，複製必須是 459957577 */
+  const code = String(el.dataset.code || el.textContent || "").replace(/\D/g, "").slice(0, 9);
   try {
     await navigator.clipboard.writeText(code);
   } catch {
