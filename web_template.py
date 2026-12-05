@@ -242,6 +242,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .clsmenu .gh{display:flex;align-items:center;gap:8px;padding:9px 10px 5px;font:600 11px/1 var(--mono);
     letter-spacing:.1em;color:var(--steel-2)}
   .clsmenu .gh::after{content:"";flex:1;height:1px;background:var(--rule-soft)}
+  .clsmenu .gi.orig{font-weight:600}
   .clsmenu .gi{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:0;background:none;
     cursor:pointer;text-align:left;font:500 12.5px/1.2 var(--text);color:var(--ink-2);border-radius:3px}
   .clsmenu .gi:hover{background:var(--paper-2)}
@@ -1669,13 +1670,13 @@ function buildClsMenu() {
   clsClasses.forEach(c => {
     const groups = grpOfCls(c);
     if (!groups.length) {
-      rows.push(`<button class="gi" data-cls="${c}" data-grp="" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
-        <span class="dot"></span>${c} 级 · 全部</button>`);
+      rows.push(`<button class="gi orig" data-cls="${c}" data-grp="" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
+        <span class="dot"></span>${c} 级（原厂等级）</button>`);
       return;
     }
     rows.push(`<div class="gh" style="--cc:${ccOf(c)}">${c} 级</div>`);
-    rows.push(`<button class="gi" data-cls="${c}" data-grp="" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
-      <span class="dot"></span>${c} 级 · 全部</button>`);
+    rows.push(`<button class="gi orig" data-cls="${c}" data-grp="" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
+      <span class="dot"></span>${c} 级（原厂等级）</button>`);
     groups.forEach(g => rows.push(
       `<button class="gi" data-cls="${c}" data-grp="${esc(g)}" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
         <span class="dot"></span>${esc(g)}</button>`));
@@ -1723,7 +1724,7 @@ $("clsMenu").addEventListener("click", e => {
   const b = e.target.closest("[data-cls]"); if (!b) return;
   const prevTgrp = S.tgrp;
   S.cls = b.dataset.cls; S.tgrp = b.dataset.grp || "";
-  const lbl = S.tgrp || (S.cls ? `${S.cls} 级` : "全部等级");
+  const lbl = S.tgrp || (S.cls ? `${S.cls} 级（原厂）` : "全部等级");
   $("clsLbl").textContent = lbl;
   const cc = S.cls ? ccOf(S.cls) : "var(--ink)";
   $("clsBtn").style.setProperty("--cc", cc);
@@ -2308,7 +2309,7 @@ function apply() {
   if (active) {
     const bits = [];
     if (q) bits.push(`“${esc(q)}”`);
-    if (S.tgrp) bits.push(S.tgrp); else if (S.cls) bits.push(`${S.cls} 级`);
+    if (S.tgrp) bits.push(S.tgrp); else if (S.cls) bits.push(`${S.cls} 级（原厂等级）`);
     if (S.drift) bits.push(`漂移 ${S.drift}`);
     if (S.drv) bits.push(`${DRIVE_LABEL[S.drv] || S.drv} ${S.drv}`);
     if (S.place) bits.push(placeCode(+S.place));
