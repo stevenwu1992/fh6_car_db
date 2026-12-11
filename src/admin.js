@@ -195,6 +195,15 @@ async function putTier(request, env, url) {
   return json(200, { ok: true, car_id: carId, role });
 }
 
+async function listContacts(request, env) {
+  const role = await adminValid(request, env);
+  if (role !== "full") return json(403, { error: "需要完整管理员权限" });
+  const rows = await env.DB.prepare(
+    "SELECT id,name,contact,message,created_at FROM contacts ORDER BY created_at DESC LIMIT 300"
+  ).all();
+  return json(200, { items: rows.results || [] });
+}
+
 /* ---------- 登录 ---------- */
 async function login(request, env, url) {
   if (badOrigin(request, url)) return json(403, { error: "来源不被允许" });
@@ -345,6 +354,8 @@ export async function routeAdmin(request, env, url) {
 
   if (p === "/api/tiers" && m === "GET") return listTiers(env);
   if (p.startsWith("/api/tiers/") && m === "PUT") return putTier(request, env, url);
+
+  if (p === "/api/admin/contacts" && m === "GET") return listContacts(request, env);
 
   if (p === "/api/admin/tunes" && m === "GET") {
     if (!await adminValid(request, env)) return json(403, { error: "需要管理员权限" });

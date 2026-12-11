@@ -51,6 +51,9 @@ const DDL = [
   `CREATE INDEX IF NOT EXISTS idx_tunes_car ON tunes(car_id, created_at DESC)`,
   // 老库补列（游戏内调校发布时间）：新库上会报 duplicate column，交给容错分支忽略
   `ALTER TABLE tunes ADD COLUMN game_date TEXT NOT NULL DEFAULT ''`,
+  `CREATE TABLE IF NOT EXISTS contacts (
+     id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, contact TEXT NOT NULL,
+     message TEXT NOT NULL, created_at INTEGER NOT NULL, ip_hash TEXT, ua TEXT)`,
   `CREATE TABLE IF NOT EXISTS tune_likes (
      tune_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at INTEGER NOT NULL,
      PRIMARY KEY(tune_id, user_id))`,

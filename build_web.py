@@ -223,9 +223,14 @@ def build_payload() -> dict[str, Any]:
             order.append((gi, pi, f))
     order.sort()
 
+    CN_FIX = {
+        "BodyAeroForwardDownforceFront": "原厂车身 前部空力数值",
+        "BodyAeroForwardDownforceRear": "原厂车身 后部空力数值",
+    }
     full_schema = []
     for gi, _, f in order:
         cn, unit, desc = meta_cols.get(f, (f, "", ""))
+        cn = CN_FIX.get(f, cn)
         if f in ANGVEL_FIELDS:
             unit = "rpm"
         us = unit.split("（")[0].strip() if unit else ""
@@ -942,6 +947,9 @@ ADMIN_HTML = """<!DOCTYPE html>
   .tunemgr .bar{display:flex;gap:8px;margin-bottom:12px}
   .tunemgr .bar input{flex:1;padding:9px 12px;border:1px solid var(--rule);border-radius:4px;font:inherit}
   .tunemgr .bar button{padding:9px 16px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+  .fbwrap{max-height:460px;overflow:auto;border:1px solid var(--rule);border-radius:4px}
+  .fbmsg{white-space:pre-wrap;word-break:break-word;max-width:520px}
+  .fbmeta{color:var(--steel);font-size:12px;white-space:nowrap}
   .titem{border:1px solid var(--rule);border-radius:6px;padding:12px;margin-bottom:10px}
   .titem .hd{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--steel);margin-bottom:9px}
   .titem .hd b{color:var(--ink);font-size:13.5px}
@@ -977,6 +985,14 @@ ADMIN_HTML = """<!DOCTYPE html>
   <table><thead><tr><th style="width:40%">车辆</th><th colspan="2">竞速强度 · 组别（可同时保存多组）</th>
     <th style="width:10%">漂移强度</th><th></th></tr></thead>
     <tbody id="rows"></tbody></table>
+
+  <section class="tunemgr" id="fbMgr">
+    <h2>问题反馈</h2>
+    <div id="fbMsg" class="msg">加载中…</div>
+    <div class="fbwrap"><table><thead><tr><th style="width:150px">时间</th>
+      <th style="width:120px">称呼</th><th style="width:180px">联系方式</th><th>内容</th></tr></thead>
+      <tbody id="fbRows"></tbody></table></div>
+  </section>
 
   <section class="tunemgr" id="tuneMgr">
     <h2>调校管理</h2>
@@ -1017,7 +1033,25 @@ async function boot() {
   try { const r = await api("/api/tiers"); r.overrides.forEach(o => OVR[o.car_id] = o); } catch {}
   paint();
   loadTunes();
+  loadFeedback();
 }
+async function loadFeedback() {
+  const msg = $("#fbMsg"), body = $("#fbRows");
+  try {
+    const r = await api("/api/admin/contacts");
+    const items = r.items || [];
+    msg.textContent = items.length ? `最近 ${items.length} 条反馈` : "暂无反馈";
+    body.innerHTML = items.map(x => `<tr>
+      <td class="fbmeta">${esc(new Date((x.created_at || 0) * 1000).toLocaleString("zh-CN", { hour12: false }))}</td>
+      <td>${esc(x.name || "—")}</td>
+      <td class="fbmeta">${esc(x.contact || "—")}</td>
+      <td class="fbmsg">${esc(x.message || "")}</td></tr>`).join("")
+      || `<tr><td colspan="4" class="msg">暂无反馈</td></tr>`;
+  } catch (e) {
+    msg.textContent = e.status === 403 ? "需要管理员权限" : "反馈加载失败";
+  }
+}
+
 function showGate(msg) {
   $("#app").hidden = true; $("#signout").hidden = true; $("#gate").hidden = false;
   $("#who").textContent = "未登录";
@@ -1246,6 +1280,29 @@ def write_updates_page() -> None:
     print(f"[OK] updates.html  {out.stat().st_size / 1024:.0f} KB")
 
 
+def write_engines_page(payload: dict[str, Any]) -> None:
+    """独立引擎目录：按引擎聚合原厂/改装车辆，点击跳回首页筛选。"""
+    from engines_page import render
+
+    swaps = payload.get("swaps", {}) or {}
+    agg: dict[str, dict[str, Any]] = {}
+    for cid, rows in swaps.items():
+        for r in rows:
+            eid = str(r[8] if len(r) > 8 else "")
+            if not eid or eid == "None":
+                continue
+            rec = agg.setdefault(eid, {"id": eid, "name": r[1] or "", "stock": set(), "swap": set()})
+            if r[1]:
+                rec["name"] = r[1]
+            (rec["stock"] if r[5] else rec["swap"]).add(int(cid))
+    engines = [{"id": k, "name": v["name"], "stock": len(v["stock"]), "swap": len(v["swap"])}
+               for k, v in agg.items()]
+    engines.sort(key=lambda e: (-(e["stock"] + e["swap"]), e["name"] or ""))
+    out = OUT.parent / "engines.html"
+    out.write_text(render(engines), encoding="utf-8")
+    print(f"[OK] engines.html  {out.stat().st_size / 1024:.0f} KB · {len(engines)} 个引擎")
+
+
 def main() -> int:
     if not DB.exists():
         raise SystemExit(f"找不到数据库：{DB}")
@@ -1261,6 +1318,7 @@ def main() -> int:
 
     write_admin(payload)
     write_updates_page()
+    write_engines_page(payload)
 
     # ── 繁體版：分类名换成 CHT 原文，其余文案整体转繁 ──
     hant = copy.deepcopy(payload)

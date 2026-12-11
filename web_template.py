@@ -142,6 +142,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   }
   .hero-lead{margin-top:14px;font-size:clamp(15px,1.15vw,17px);line-height:1.6;color:rgba(255,255,255,.82);max-width:24em;text-shadow:0 1px 16px rgba(0,0,0,.45)}
   .hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .hero-acts .btn.engbtn{display:none}   /* 桌面走导航，移动端才在头图露出 */
   .facts{
     display:flex;flex-wrap:wrap;gap:0;margin-top:40px;
     border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-width:760px;
@@ -1036,7 +1037,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero-acts{margin-top:14px}
     .hero-acts .btn{width:100%;justify-content:center;height:44px}
     .hero-acts .btn--ghost{display:none}
-    .hero-acts .btn.mapbtn{display:inline-flex}
+    .hero-acts .btn.mapbtn,.hero-acts .btn.engbtn{display:inline-flex}
     /* 网站说明是声明入口，手机上也要留着；并排比对仍隐藏 */
     .hero-acts #heroAbout{display:inline-flex;width:auto;height:38px;padding:0 16px;margin-top:2px}
     .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px;padding-top:12px}
@@ -1138,6 +1139,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button id="navGlossary">字段说明</button>
       <a href="updates.html">更新记录</a>
       <a href="map.html">点位地图</a>
+      <a href="engines.html">引擎目录</a>
       <button id="navAuth" class="nav-auth" aria-haspopup="dialog">登录</button>
     </div>
   </nav>
@@ -1154,6 +1156,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button class="btn btn--ghost" id="heroCompare">并排比对</button>
       <button class="btn btn--ghost" id="heroAbout">网站说明</button>
       <a class="btn btn--ghost mapbtn" href="map.html">点位地图</a>
+      <a class="btn btn--ghost engbtn" href="engines.html">引擎目录</a>
     </div>
     <dl class="facts" id="facts"></dl>
     <p class="hero-build" id="build"></p>
@@ -3649,6 +3652,25 @@ async function loadTunes(c) {
 }
 
 bootAuth();
+
+/* 引擎目录深链：zh-hans.html?eng=<EngineID> → 直接筛出原厂/可换装该引擎的车 */
+(function () {
+  const eid = new URLSearchParams(location.search).get("eng");
+  if (!eid) return;
+  let name = "";
+  Object.values(DATA.swaps || {}).some(rows => {
+    const hit = rows.find(r => String(r[8]) === eid);
+    if (hit) { name = hit[1] || ""; return true; }
+    return false;
+  });
+  if (!name) return;
+  S.eng = eid; S.engName = name;
+  apply();
+  setTimeout(() => {
+    const el = document.getElementById("catalogue");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 260);
+})();
 
 </script>
 </body>
