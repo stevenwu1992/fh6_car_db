@@ -20,44 +20,44 @@
 "tw": "磐梯吾妻天際線"
 },
 "POI·bandai_azuma_snow_corridor": {
+"en": "Tateyama Kurobe Alpine Route",
+"zh": "立山黑部阿尔卑斯山脉路线",
+"tw": "立山黑部阿爾卑斯山路線"
+},
+"POI·cedar_lane": {
 "en": "Cedar Avenue",
 "zh": "杉树大道",
 "tw": "雪松大道"
 },
-"POI·cedar_lane": {
+"POI·cherry_fields": {
 "en": "Shibazakura Lawn Cherry Fields",
 "zh": "芝樱草地樱花园",
 "tw": "芝櫻公園草地櫻桃園"
 },
-"POI·cherry_fields": {
-"en": "Tokyo Railway Station",
-"zh": "东京火车站",
-"tw": "東京車站"
-},
 "POI·daikoku_parking_lot": {
-"en": "Oyashirazu Cliff Tunnels",
-"zh": "亲不知悬崖隧道",
-"tw": "親不知懸崖隧道"
-},
-"POI·docks": {
 "en": "Daikoku Parking Area",
 "zh": "大黑停车区",
 "tw": "大黑停車場區"
 },
-"POI·drift_circuit": {
+"POI·docks": {
 "en": "Tokyo City Docks",
 "zh": "东京码头",
 "tw": "東京港"
 },
-"POI·edogawa_baseball_stadium": {
+"POI·drift_circuit": {
 "en": "Shimanoyama Drift Circuit",
 "zh": "霜山漂移赛道",
 "tw": "島之山甩尾賽道"
 },
-"POI·festival_site": {
+"POI·edogawa_baseball_stadium": {
 "en": "Edogawa Baseball Stadium",
 "zh": "江户川棒球场",
 "tw": "江戶川棒球場"
+},
+"POI·festival_site": {
+"en": "Horizon Festival Site",
+"zh": "地平线嘉年华场地",
+"tw": "Horizon 嘉年華現場"
 },
 "POI·festival_site_parking_lot": {
 "en": "Horizon Festival Site",
@@ -75,19 +75,19 @@
 "tw": "明治神宮外苑銀杏大道"
 },
 "POI·golf_course": {
+"en": "Naruo Golf Course",
+"zh": "鸣尾高尔夫球场",
+"tw": "鳴尾高爾夫球場"
+},
+"POI·hakone_nanamagari": {
 "en": "Hakone Nanamagari",
 "zh": "箱根七曲",
 "tw": "箱根七曲"
 },
-"POI·hakone_nanamagari": {
+"POI·hirosaki_castle": {
 "en": "Hirosaki Castle",
 "zh": "弘前城",
 "tw": "弘前城"
-},
-"POI·hirosaki_castle": {
-"en": "Narai-Juku",
-"zh": "奈良井宿",
-"tw": "奈良井宿"
 },
 "POI·hotel_area_06": {
 "en": "Hotel Thunderbird",
@@ -175,19 +175,19 @@
 "tw": "南阿波雙重路"
 },
 "POI·mountain_circuit": {
+"en": "Hokubu Circuit",
+"zh": "北部环道赛",
+"tw": "北部環道"
+},
+"POI·mt_haruna": {
 "en": "Mt. Haruna",
 "zh": "榛名山",
 "tw": "榛名山"
 },
-"POI·mt_haruna": {
-"en": "Temple of Nachi Falls",
-"zh": "那智瀑布神社",
-"tw": "那智瀑布寺"
-},
 "POI·narai_juku_hot_springs": {
-"en": "Naruo Golf Course",
-"zh": "鸣尾高尔夫球场",
-"tw": "鳴尾高爾夫球場"
+"en": "Narai-Juku",
+"zh": "奈良井宿",
+"tw": "奈良井宿"
 },
 "POI·norikura_skyline": {
 "en": "Norikura Skyline",
@@ -195,24 +195,24 @@
 "tw": "乘鞍天際公路"
 },
 "POI·okishinaimura": {
-"en": "Soni Circuit",
-"zh": "曾尔环道赛",
-"tw": "曾爾環道"
-},
-"POI·okuibuki_parking_lot": {
 "en": "Okishinaimura",
 "zh": "兴志内村",
 "tw": "興志內村"
 },
-"POI·osaka_tunnels": {
+"POI·okuibuki_parking_lot": {
 "en": "Okuibuki Parking Area",
 "zh": "奥伊吹停车区",
 "tw": "奧伊吹停車區"
 },
-"POI·oyashirazu_cliff_tunnels": {
+"POI·osaka_tunnels": {
 "en": "Osaka Tunnels",
 "zh": "大阪隧道",
 "tw": "大阪隧道"
+},
+"POI·oyashirazu_cliff_tunnels": {
+"en": "Oyashirazu Cliff Tunnels",
+"zh": "亲不知悬崖隧道",
+"tw": "親不知懸崖隧道"
 },
 "POI·plains_settlement": {
 "en": "Sawamura",
@@ -255,14 +255,14 @@
 "tw": "海床公路"
 },
 "POI·seaside_circuit": {
-"en": "Hokubu Circuit",
-"zh": "北部环道赛",
-"tw": "北部環道"
-},
-"POI·seaside_offroad_circuit": {
 "en": "Sekibe Circuit",
 "zh": "石部环道",
 "tw": "石部環道"
+},
+"POI·seaside_offroad_circuit": {
+"en": "Soni Circuit",
+"zh": "曾尔环道赛",
+"tw": "曾爾環道"
 },
 "POI·seaside_park": {
 "en": "Seaside Park",
@@ -270,79 +270,79 @@
 "tw": "海濱公園"
 },
 "POI·sekibe_kaijo_bridge": {
-"en": "Seaweed Farm",
-"zh": "海藻农场",
-"tw": "海藻栽種場"
-},
-"POI·shibuya_crossing": {
 "en": "Sekibe Kaijo Bridge Road",
 "zh": "石部海上桥公路",
 "tw": "石部海上橋"
 },
-"POI·shikisai_no_oka": {
+"POI·shibuya_crossing": {
 "en": "Shibuya Crossing",
 "zh": "涩谷十字路口",
 "tw": "澀谷路口"
 },
-"POI·shinjuku_national_garden": {
+"POI·shikisai_no_oka": {
 "en": "Shikisai-no-oka",
 "zh": "四季彩之丘",
 "tw": "四季彩之丘"
 },
-"POI·shirakawa_go": {
+"POI·shinjuku_national_garden": {
 "en": "Shinjuku Gyoen National Garden",
 "zh": "新宿御苑国民公园",
 "tw": "新宿御苑"
 },
-"POI·ski_resort": {
+"POI·shirakawa_go": {
 "en": "Shirakawa-go",
 "zh": "白川乡",
 "tw": "白川鄉"
 },
-"POI·snow_monster_forest": {
+"POI·ski_resort": {
 "en": "Sotoyama Ski Resort",
 "zh": "外山滑雪场",
 "tw": "外山滑雪度假村"
 },
-"POI·soni_highlands": {
+"POI·snow_monster_forest": {
 "en": "Snow Monster Forest",
 "zh": "雪怪森林",
 "tw": "雪怪森林"
 },
-"POI·spaceport": {
-"en": "Tateyama Kurobe Alpine Route",
-"zh": "立山黑部阿尔卑斯山脉路线",
-"tw": "立山黑部阿爾卑斯山路線"
-},
-"POI·stadium": {
+"POI·soni_highlands": {
 "en": "Soni Highlands",
 "zh": "曾尔高地",
 "tw": "曾爾高原"
 },
-"POI·sunflower_farm": {
+"POI·spaceport": {
 "en": "Irokawa Space Center",
 "zh": "色川航天中心",
 "tw": "色川宇宙中心"
 },
-"POI·tatsumi_parking_lot": {
+"POI·stadium": {
 "en": "Horizon Stadium",
 "zh": "地平线体育场",
 "tw": "Horizon 體育場"
 },
-"POI·tea_farm": {
+"POI·sunflower_farm": {
 "en": "Hokuryu Sunflower Farm",
 "zh": "北龙町向日葵农场",
 "tw": "北龍町向日葵農場"
 },
-"POI·temple_of_nachi_falls": {
+"POI·tatsumi_parking_lot": {
 "en": "Tatsumi Parking Area",
 "zh": "辰巳停车区",
 "tw": "辰巳停車區"
 },
-"POI·tokyo_railway_station": {
+"POI·tea_farm": {
 "en": "Tea Farm",
 "zh": "茶园",
 "tw": "茶園"
+},
+"POI·temple_of_nachi_falls": {
+"en": "Temple of Nachi Falls",
+"zh": "那智瀑布神社",
+"tw": "那智瀑布寺"
+},
+"POI·tokyo_railway_station": {
+"en": "Tokyo Railway Station",
+"zh": "东京火车站",
+"tw": "東京車站"
 },
 "POI·tokyo_tower": {
 "en": "Tokyo Tower",

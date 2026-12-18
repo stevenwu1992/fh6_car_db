@@ -576,6 +576,8 @@ def _map_html(html: str, poi: list, img_name: str) -> str:
             '← 返回车辆索引</a>')
     names = _read_json(DATA_DIR / "map_names.json", {})
     html = html.replace("__MAP_NAMES__", json.dumps(names, ensure_ascii=False))
+    icons = _read_json(DATA_DIR / "map_icons.json", {})
+    html = html.replace("__MAP_ICONS__", json.dumps(icons, ensure_ascii=False))
     html = html.replace("</body>", back + "</body>")
     return patch_map_html(html)
 
