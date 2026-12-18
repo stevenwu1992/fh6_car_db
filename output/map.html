@@ -241,8 +241,8 @@ function nameOf(p){
   return p[0];
 }
 /* 测速区间 / 漂移区间 / 测速相机：同一编号的左右/起终点合并成一个中点 */
-const ZONE_RE = /^(SPEEDCAMERAZONE|DRIFTZONEMARKER|SPEEDCAMERA)_(\d+)/;
-const ZONE_CATS = new Set(["SPEEDZONE","DRIFT","SPEEDCAM"]);
+const ZONE_RE = /^(SPEEDCAMERAZONE|DRIFTZONEMARKER|SPEEDCAMERA|TRAILBLAZER)_(\d+)/;
+const ZONE_CATS = new Set(["SPEEDZONE","DRIFT","SPEEDCAM","TRAIL"]);
 const MAP_POI = (() => {
   const acc = new Map(), out = [];
   for (const p of POI) {
@@ -289,7 +289,7 @@ function draw(){
     if (BASE_ICON[cat]) {
       const im = iconFor(id, cat);
       if (im && im.complete && im.naturalWidth) {
-        const sz = 26 / k;
+        const sz = (cat === "LANDMARK" ? 38 : 32) / k;
         ctx.save();
         ctx.globalAlpha = 0.92;
         ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=6/k; ctx.shadowOffsetY=1.5/k;

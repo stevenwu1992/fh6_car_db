@@ -938,9 +938,17 @@ TEMPLATE = r"""<!DOCTYPE html>
   .cmp table{width:max-content;min-width:0}
   .cmp thead th{position:sticky;top:0;z-index:4;background:var(--paper);text-align:center;padding:16px 14px 12px;
     border-bottom:1px solid var(--ink);cursor:default;vertical-align:bottom;
-    width:280px;min-width:280px;max-width:280px}
+    width:520px;min-width:520px;max-width:520px}
   .cmp thead th:first-child{text-align:left;width:170px;min-width:170px;max-width:170px}
-  .cmp tbody td{max-width:280px;white-space:normal;word-break:break-word}
+  .cmp tbody td{max-width:520px;white-space:normal;word-break:break-word}
+  .cmp .cmp-sub{display:block;width:100%;max-width:492px;font-size:10.5px;margin:0}
+  .cmp .csr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px 0;
+    border-bottom:1px solid var(--rule-soft);line-height:1.35}
+  .cmp .csr>span{text-align:right;overflow-wrap:anywhere;color:var(--ink-2)}
+  .cmp .csr>span:first-child{text-align:left}
+  .cmp .csr.ch>span{color:var(--steel);font-weight:500}
+  .cmp tbody tr:hover td .cmp-sub td{background:transparent}
+  .cmp tbody tr:hover td .cmp-sub td.f{background:none}
   .cmp .tline{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:2px 0}
   .cmp .tline img{height:22px;width:auto;flex:none}
   .cmp .eline{display:block;margin:3px 0;line-height:1.45}
@@ -2992,17 +3000,23 @@ $("dBody").addEventListener("click", e => {
    主动驾驶模式），比对表补一组固定行放在最前。num 行参与「更优」下划线高亮。 */
 const twOf = c => (DATA.tireW || {})[String(c.id)] || {};
 const spOf = c => (DATA.susp || {})[String(c.id)];
+function subTable(head, rows) {
+  return `<div class="cmp-sub"><div class="csr ch">${head.map(h => `<span>${h}</span>`).join("")}</div>` +
+    rows.map(r => `<div class="csr">${r.map(v => `<span>${v}</span>`).join("")}</div>`).join("") + `</div>`;
+}
+
 function aeroLines(a) {
   if (!a) return "—";
   const rows = [];
   if (a.s) rows.push(["原厂", a.s]);
   (a.k || []).forEach(r => rows.push(["Lv " + r[0], r]));
   if (!rows.length) return "—";
-  return rows.map(([lv, r]) => {
-    const df = r[7] !== r[8] ? `${nf(r[7])} → ${nf(r[8])}` : nf(r[8]);
-    const dr = r[5] !== r[6] ? `${nf(r[5])} → ${nf(r[6])}` : nf(r[6]);
-    return `<span class="eline"><b>${esc(lv)}</b> <i>下压力 ${df} · 阻力 ${dr}</i><em>风阻 ×${nf(r[3])} · ${r[2] > 0 ? "+" : ""}${r[2]} kg${r[1] ? ` · ${nf(r[1])} CR` : ""}</em></span>`;
-  }).join("");
+  return subTable(["套件","价格","质量","风阻缩放","稳定性","下压力","阻力","零攻角"], rows.map(([lv, r]) => {
+      const df = r[7] !== r[8] ? `${nf(r[7])} → ${nf(r[8])}` : nf(r[8]);
+      const dr = r[5] !== r[6] ? `${nf(r[5])} → ${nf(r[6])}` : nf(r[6]);
+      return [esc(lv), r[1] ? nf(r[1]) : "—", r[2] ? (r[2] > 0 ? "+" : "") + r[2] : "—",
+        `×${nf(r[3])}`, nf(r[4]), df, dr, `${nf(r[9])}°`];
+    }));
 }
 
 const CMP_EXTRA = [
@@ -3015,16 +3029,17 @@ const CMP_EXTRA = [
   { n: "引擎列表", html: c => {
       const rows = SWAPS[String(c.id)] || [];
       if (!rows.length) return "—";
-      const seen = new Set();
-      const lines = [];
+      const seen = new Set(), trs = [];
       for (const r of rows) {
         const key = String(r[8]) + "|" + r[1];
         if (seen.has(key)) continue; seen.add(key);
         const donor = byId.get(+r[2]);
-        const tag = r[5] ? "原厂" : `${nf(r[3])} CR · ${r[4] > 0 ? "+" : ""}${r[4]} kg${donor ? ` · 来自 ${esc(nm(donor))}` : ""}`;
-        lines.push(`<span class="eline"><b>${esc(r[1])}</b> <i>${nf(r[6])} hp / ${nf(r[7])} Nm</i><em>${tag}</em></span>`);
+        trs.push([r[5] ? "原厂" : "Lv " + r[0], esc(r[1]),
+          r[5] ? "原厂引擎" : esc(donor ? nm(donor) : "—"),
+          nf(r[6]), nf(r[7]), r[5] ? "—" : nf(r[3]),
+          r[5] ? "—" : (r[4] > 0 ? "+" : "") + r[4]]);
       }
-      return lines.join("");
+      return subTable(["等级","引擎","出处","马力","扭矩","价格","质量差"], trs);
     } },
   { n: "前铲套件", num: c => (((DATA.aeroF || {})[String(c.id)] || {}).k || []).length, unit: "档", max: true },
   { n: "前铲套件参数", html: c => aeroLines((DATA.aeroF || {})[String(c.id)]) },
@@ -3043,10 +3058,13 @@ const CMP_EXTRA = [
       return (st && aspHTML(st[8])) || "—";
     } },
   { n: "宽体套件", html: c => {
-      const wd = (DATA.wide || {})[String(c.id)] || [];
-      if (!wd.length) return "—";
-      const mx = Math.max(...wd.map(r => Number(r[2]) || 0));
-      return `${wd.length} 套${mx > 0 ? ` <i>最宽 +${mx} cm</i>` : ""}`;
+      const w = (DATA.wideFull || {})[String(c.id)];
+      if (!w) return "—";
+      const rows = [];
+      if (w.s) rows.push(["原厂", "—", w.s[0], w.s[4], w.s[5], w.s[8], w.s[9]]);
+      (w.k || []).forEach(r => rows.push(["#" + r[0], nf(r[1]), r[3], r[7], r[8], r[11], r[12]]));
+      return subTable(["套件","价格","车宽","前轮距","后轮距","最大前胎","最大后胎"],
+        rows.map(r => r.map(v => esc(v))));
     } },
   { n: "改装最大前胎宽", num: c => twOf(c).sf, unit: "mm", max: true },
   { n: "改装最大后胎宽", num: c => twOf(c).sr, unit: "mm", max: true },
