@@ -166,10 +166,18 @@ def parse_acq(raw: str) -> tuple[str, list[int], int]:
 
 # 比对时「越大越好 / 越小越好」的字段（只标注有共识的性能项，避免误导）
 # 注意：这里必须用 Data_Car 的真实字段名，用列表页的短键（hp/pi…）会匹配不上
-BETTER_MAX = {"SimPeakPower", "SimPeakTorque", "PI", "SimLatGees60MPH", "SimTopSpeed",
+BETTER_MAX = {"SimPeakPower", "SimPeakTorque", "PI", "SimLatGees60MPH", "SimLatGees120MPH",
+              "SimTopSpeed", "TopSpeed-mph", "SimSpeedQuarterMile", "QuarterMileSpeed-mph",
               "HandlingRating", "SpeedRating", "AccelerationRating", "BrakingRating",
-              "LaunchRating", "OffroadRating", "MaxUpgradeWizardPerfRating"}
-BETTER_MIN = {"SimTimeTo60MPH", "SimBrakeDistance100MPH", "CurbWeight"}
+              "LaunchRating", "OffroadRating", "MaxUpgradeWizardPerfRating",
+              "BodyAeroForwardDownforceFront", "BodyAeroForwardDownforceRear",
+              "FrontDownforceClampKG", "RearDownforceClampKG",
+              "FrontTireWidthMM", "RearTireWidthMM"}
+BETTER_MIN = {"SimTimeTo60MPH", "SimTimeTo100MPH", "SimTimeQuarterMile", "SimBrakeDistance60MPH",
+              "SimBrakeDistance100MPH", "CurbWeight", "QuarterMileTime-sec",
+              "Time:0-60-sec", "Time:0-100-sec",
+              "BodyAeroLongitudinalDrag", "BodyAeroVerticalDrag",
+              "BodyAeroLateralDragFront", "BodyAeroLateralDragRear"}
 
 # 比对「简要模式」展示的字段
 CMP_BRIEF = ["Id", "Year", "ClassID", "PI", "SimPeakPower", "SimPeakTorque", "CurbWeight",

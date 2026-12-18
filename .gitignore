@@ -46,3 +46,6 @@ deploy/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 地图原始素材（只保留裁切后的 output/assets/map-icons）
+Horizon_Map/

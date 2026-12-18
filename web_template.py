@@ -938,7 +938,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .cmp table{min-width:640px}
   .cmp thead th{position:sticky;top:0;z-index:4;background:var(--paper);text-align:left;padding:16px 14px 12px;border-bottom:1px solid var(--ink);cursor:default;vertical-align:bottom}
   .cmp thead th .cmp-thumb{display:block;width:150px;max-width:100%;height:74px;object-fit:contain;
-    margin:0 0 8px;background:var(--paper-2);border-radius:3px}
+    margin:0 0 8px;background:transparent}
   .cmp thead th b{display:block;font:600 16px/1.25 var(--disp);color:var(--ink)}
   .cmp thead th em{display:block;margin-top:5px;font-style:normal;font-size:12px;color:var(--steel)}
   .cmp tbody td{height:auto;padding:10px 14px;text-align:right;font-size:14.5px;border-bottom:1px solid var(--rule-soft);color:var(--ink-2);vertical-align:top}
@@ -2984,6 +2984,25 @@ $("dBody").addEventListener("click", e => {
 const twOf = c => (DATA.tireW || {})[String(c.id)] || {};
 const spOf = c => (DATA.susp || {})[String(c.id)];
 const CMP_EXTRA = [
+  { n: "竞速强度分级", html: c => {
+      const t = TIER[String(c.id)] || [];
+      return t.length ? t.map(([ti, gi]) => `${esc(TIER_NAMES[ti])} <i>${esc(TIER_GROUPS[gi] || "")}</i>`).join(" · ") : "—";
+    } },
+  { n: "可选改装引擎", num: c => (SWAPS[String(c.id)] || []).length, unit: "个", max: true },
+  { n: "引擎列表", html: c => {
+      const names = [...new Set((SWAPS[String(c.id)] || []).map(r => r[1]).filter(Boolean))];
+      return names.length ? `${esc(names.slice(0, 4).join("、"))}${names.length > 4 ? ` <i>等 ${names.length} 种</i>` : ""}` : "—";
+    } },
+  { n: "前铲套件", num: c => (((DATA.aeroF || {})[String(c.id)] || {}).k || []).length, unit: "档", max: true },
+  { n: "尾翼套件", num: c => (((DATA.aero || {})[String(c.id)] || {}).k || []).length, unit: "档", max: true },
+  { n: "前部下压力（50%）", num: c => { const s = ((DATA.aeroF || {})[String(c.id)] || {}).s; return s ? (s[7] + s[8]) / 2 : 0; }, max: true },
+  { n: "后部下压力（50%）", num: c => { const s = ((DATA.aero || {})[String(c.id)] || {}).s; return s ? (s[7] + s[8]) / 2 : 0; }, max: true },
+  { n: "宽体最大加宽", num: c => { const wd = (DATA.wide || {})[String(c.id)] || []; return wd.length ? Math.max(...wd.map(r => Number(r[2]) || 0)) : 0; }, unit: "cm", max: true },
+  { n: "可选轮胎配方", num: c => Number(c.ntire) || 0, unit: "种", max: true },
+  { n: "登场系列", html: c => {
+      const gs = (DATA.games || {})[String(c.id)] || [];
+      return gs.length ? gs.map(g => `<i>${esc(g.toUpperCase())}</i>`).join(" ") : "—";
+    } },
   { n: "原厂引擎增压", html: c => {
       const st = (SWAPS[String(c.id)] || []).find(r => r[5]);
       return (st && aspHTML(st[8])) || "—";
@@ -3041,9 +3060,14 @@ function openCompare() {
   CMP_EXTRA.forEach(r => {
     const nums = r.num ? list.map(c => Number(r.num(c)) || 0) : null;
     let win = -1;
-    if (nums && r.max) {
-      const mx = Math.max(...nums);
-      if (mx > 0 && mx !== Math.min(...nums)) win = nums.indexOf(mx);
+    if (nums && (r.max || r.min)) {
+      if (r.max) {
+        const mx = Math.max(...nums);
+        if (mx > 0 && mx !== Math.min(...nums)) win = nums.indexOf(mx);
+      } else {
+        const mn = Math.min(...nums);
+        if (mn > 0 && mn !== Math.max(...nums)) win = nums.indexOf(mn);
+      }
     }
     exRows += `<tr><td class="f">${esc(r.n)}</td>` + list.map((c, i) =>
       `<td class="${i === win ? "win" : ""}"><span>${
