@@ -510,6 +510,12 @@ TEMPLATE = r"""<!DOCTYPE html>
   #tbl .tcell .tierb{flex:0 0 auto}
   #tbl .tcell .tierb img{height:21px;width:41px}
   #tbl .tcell i{display:block;font-style:normal;font-size:12.5px;line-height:1.2;font-weight:600;color:var(--ink-2);white-space:nowrap}
+  .dseries{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0}
+  .dseries .lbl{font-size:11.5px;color:var(--steel);letter-spacing:.04em;margin-right:2px}
+  .gpill{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 6px;
+    border-radius:3px;font:700 10px/1 var(--mono);letter-spacing:.02em;color:#fff}
+  .gpill.g-fh{background:#ff5a1f}
+  .gpill.g-fm{background:#1f6fe0}
   .dtier{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
   .dtier .dti{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--rule);border-radius:var(--r)}
   .dtier .dti img{height:26px;width:51px;object-fit:contain;display:block}
@@ -931,6 +937,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   .cmp-b{overflow:auto;flex:1;padding:0 34px 60px}
   .cmp table{min-width:640px}
   .cmp thead th{position:sticky;top:0;z-index:4;background:var(--paper);text-align:left;padding:16px 14px 12px;border-bottom:1px solid var(--ink);cursor:default;vertical-align:bottom}
+  .cmp thead th .cmp-thumb{display:block;width:150px;max-width:100%;height:74px;object-fit:contain;
+    margin:0 0 8px;background:var(--paper-2);border-radius:3px}
   .cmp thead th b{display:block;font:600 16px/1.25 var(--disp);color:var(--ink)}
   .cmp thead th em{display:block;margin-top:5px;font-style:normal;font-size:12px;color:var(--steel)}
   .cmp tbody td{height:auto;padding:10px 14px;text-align:right;font-size:14.5px;border-bottom:1px solid var(--rule-soft);color:var(--ink-2);vertical-align:top}
@@ -1402,7 +1410,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <h3>关于本站</h3>
       <p class="about-lead">这是一个由粉丝制作的《Forza Horizon 6》社区数据库网站，旨在帮助玩家探索游戏中的车辆、替换引擎与轮胎数据。</p>
       <dl class="about-list">
-        <div><dt>完整数据</dt><dd>每台车 <b>__FIELDS__ 项</b>底层字段，可同时勾选最多 4 台并排比对，差异一目了然。</dd></div>
+        <div><dt>完整数据</dt><dd>每台车 <b>__FIELDS__ 项</b>底层字段，可同时勾选最多 6 台并排比对，差异一目了然。</dd></div>
         <div><dt>获取方式</dt><dd>标注每台车是<b>车展、季节赛、车辆通行证、车房宝物</b>还是幸运转盘获得；Car Pass 车辆额外标出具体<b>上线日期</b>。</dd></div>
         <div><dt>引擎增压</dt><dd>「可选改装引擎」逐条标出该引擎支持的增压升级（单/双/四涡轮、<b>离心机增</b>、<b>正排量机增</b>）与档位；点任意引擎可反查所有能装它的车型。</dd></div>
         <div><dt>悬挂转向</dt><dd>前后悬挂结构含英文原名与中文对照、转向手感配置、最大前轮转角；支持<b>后轮转向</b>的车型单独列出转角比例与介入车速。</dd></div>
@@ -2418,7 +2426,7 @@ syncWideN();
 /* ── 选择与比对 ───────────────────────────────────── */
 function toggleSel(id, on) {
   if (on === undefined) on = !S.sel.has(id);
-  if (on && S.sel.size >= 4) { flashBar(); return; }
+  if (on && S.sel.size >= 6) { flashBar(); return; }
   if (on) S.sel.add(id); else S.sel.delete(id);
   const card = cardOf.get(id);
   if (card) {
@@ -2640,6 +2648,17 @@ function openCar(id) {
         `<span class="dti${idx === act ? " active" : ""}"><img src="assets/tier/${TIER_IMG[ti]}.png" alt="">
           <span>${idx === 0 ? `<b>竞速强度 ${esc(TIER_NAMES[ti])}</b>` : `<b>${esc(TIER_NAMES[ti])}</b>`}${esc(TIER_GROUPS[gi] || "")}${idx === 0 ? " · 改装等级" : ""}</span></span>`
       ).join("") + `</div>`;
+    })()}
+    ${(() => {
+      const gs = (DATA.games || {})[String(c.id)] || [];
+      const ORDER = ["fh","fh2","fh3","fh4","fh5","fh6","fm","fm2","fm3","fm4","fm5","fm6","fm7","fm23","fh2ff","fm6a","fc","fs"];
+      const LABEL = {fh:"FH1",fh2:"FH2",fh3:"FH3",fh4:"FH4",fh5:"FH5",fh6:"FH6",
+        fm:"FM1",fm2:"FM2",fm3:"FM3",fm4:"FM4",fm5:"FM5",fm6:"FM6",fm7:"FM7",fm23:"FM23",
+        fh2ff:"FH2 FF",fm6a:"FM6 Apex",fc:"FC",fs:"FS"};
+      const list = gs.slice().sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+      if (!list.length) return "";
+      return `<div class="dseries"><span class="lbl">登场系列</span>` + list.map(g =>
+        `<span class="gpill ${String(g).startsWith("fh") ? "g-fh" : "g-fm"}" title="${esc(LABEL[g] || g)}">${esc(LABEL[g] || g)}</span>`).join("") + `</div>`;
     })()}
     <div class="dfind">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -3015,7 +3034,7 @@ function openCompare() {
   const list = ids.map(id => cars.find(c => c.id === id)).filter(Boolean);
   $("cmpInfo").textContent = `已选 ${list.length} 台 · 全量字段 · 下划线标出这一项更优的车`;
   document.querySelector("#cmpTbl thead").innerHTML = `<tr><th>字段</th>${list.map(c => {
-    return `<th><b>${esc(nm(c))}</b><em>${c.year} · ${c.cls} 级 · PI ${c.pi}</em></th>`;
+    return `<th><img class="cmp-thumb" src="assets/car/${c.id}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>${esc(nm(c))}</b><em>${c.year} · ${c.cls} 级 · PI ${c.pi}</em></th>`;
   }).join("")}</tr>`;
 
   let exRows = `<tr class="gth"><td colspan="${list.length + 1}">改装与底盘</td></tr>`;

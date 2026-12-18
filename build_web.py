@@ -827,6 +827,7 @@ def build_payload() -> dict[str, Any]:
         "aero": aero,      # carId -> 尾翼 {s: 原厂, k: [[等级, 价格, 质量, 风阻缩放, 稳定性, 风阻0/1, 下压力0/1, 零攻角], ...]}
         "aeroF": aero_front,  # carId -> 前铲，结构同上
         "uniform": uniform,  # 全库取值完全一致的字段名（详情页默认折叠）
+        "games": _read_json(DATA_DIR / "car_games.json", {}),  # carId -> 登场过的系列（fh2/fh6/fm23…）
         "tier": tier_pairs,  # carId -> [[强度序号, 组别序号], ...]（首个为主标签）
         "tierRows": tier_rows,  # carId -> [[强度, 组别, 驱动, 难度, 轮胎, 定位, 备注], ...]
         "tierNames": TIER_NAMES,
