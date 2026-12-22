@@ -30,7 +30,7 @@ body.nav-open #backlink{display:none}
   .hud .scale{display:none}
   #backlink{top:auto !important;bottom:14px;right:12px;left:auto;padding:6px 10px;font-size:12px;
     height:auto;z-index:20 !important;opacity:.92}
-  .card{left:10px;right:10px;bottom:70px;max-width:none}
+  .card{left:10px;right:10px;top:auto;bottom:70px;width:auto;max-width:none;max-height:calc(100% - 135px);overflow-y:auto}
 }
 """
 
@@ -42,7 +42,6 @@ JS = r"""
 
   var cv = document.getElementById('cv');
   var stage = document.getElementById('stage');
-  var aside = document.querySelector('aside');
   if (!cv || !stage) return;
 
   /* 侧栏抽屉 */
@@ -64,11 +63,6 @@ JS = r"""
     setTimeout(function () { if (typeof resize === 'function') resize(); }, 240);
   });
   mask.addEventListener('click', closeNav);
-  if (aside) {
-    aside.addEventListener('click', function (e) {
-      if (e.target.closest('.grp')) setTimeout(closeNav, 120);
-    });
-  }
 
   function pt(t) {
     var r = cv.getBoundingClientRect();

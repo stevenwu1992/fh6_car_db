@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from map_mobile import patch as patch_map_html  # noqa: E402
+from map_events import merge_poi as merge_event_poi, render as render_map_html  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output"
@@ -40,6 +40,8 @@ CODE_FILES = [
     "build.py", "build_web.py", "web_template.py", "dictionary.py",
     "build_assets.py", "tables.py", "strtable.py", "field_names.py",
     "physics_dict.py", "updates_page.py",
+    "tools/import_map_events.py", "tools/updater/map_events.py",
+    "tools/updater/map_template.html", "tools/updater/map_mobile.py",
 ]
 CLASS_ORDER = {0: "D", 1: "C", 2: "B", 3: "A", 4: "S1", 5: "S2", 6: "R", 7: "X"}
 
@@ -565,21 +567,8 @@ def import_thumbnails(folder: Path, ids: list[int], log: Logger = _log_default) 
 
 
 def _map_html(html: str, poi: list, img_name: str) -> str:
-    """把地图页里的 POI 数组换成最新数据，图片改到 map/ 子目录，并加返回链接。"""
-    html = re.sub(r"const POI = \[.*?\];",
-                  "const POI = " + json.dumps(poi, ensure_ascii=False, separators=(",", ":")) + ";",
-                  html, count=1, flags=re.S)
-    html = html.replace('"fh6_map_summer_4096.jpg"', f'"map/{img_name}"')
-    back = ('<a id="backlink" href="zh-hans.html" style="position:fixed;right:14px;top:12px;z-index:9999;'
-            'padding:8px 14px;border-radius:99px;background:#111823;color:#e8eef6;'
-            'border:1px solid #2a3a4c;text-decoration:none;font:500 13px/1 system-ui,sans-serif">'
-            '← 返回车辆索引</a>')
-    names = _read_json(DATA_DIR / "map_names.json", {})
-    html = html.replace("__MAP_NAMES__", json.dumps(names, ensure_ascii=False))
-    icons = _read_json(DATA_DIR / "map_icons.json", {})
-    html = html.replace("__MAP_ICONS__", json.dumps(icons, ensure_ascii=False))
-    html = html.replace("</body>", back + "</body>")
-    return patch_map_html(html)
+    """保留旧调用接口，使用站内模板，避免同步上游地图时丢失赛事功能。"""
+    return render_map_html(poi, img_name)
 
 
 def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any] | None:
@@ -599,6 +588,9 @@ def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any]
     except Exception as exc:
         log(f"  地图：读取失败（{exc}），跳过")
         return None
+
+    # 校准点位独立维护；覆盖旧端点/房产记录，重复同步也不会增添副本。
+    poi = merge_event_poi(poi)
 
     dest_dir = OUT / "map"
     dest_dir.mkdir(parents=True, exist_ok=True)
@@ -620,7 +612,8 @@ def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any]
     added = [k for k in cur if k not in prev]
     removed = [k for k in prev if k not in cur]
     moved = [k for k in cur if k in prev and any(
-        abs(float(a) - float(b)) > 0.05 for a, b in zip(cur[k][2:5], prev[k][2:5]))]
+        (a != b if a is None or b is None else abs(float(a) - float(b)) > 0.05)
+        for a, b in zip(cur[k][2:5], prev[k][2:5]))]
     recat = [k for k in cur if k in prev and cur[k][1] != prev[k][1]]
     cats: dict[str, int] = {}
     for p in poi:
@@ -702,7 +695,9 @@ def make_backup(version: str = "", log: Logger = _log_default) -> Path:
             zf.write(p, f"output/{p.name}")
         if SITE_DB.exists():
             zf.write(SITE_DB, f"output/{SITE_DB.name}")
-        for p in (UPDATES_JSON, SITE_META, ACQ_PATCH):
+        for p in (UPDATES_JSON, SITE_META, ACQ_PATCH, MAP_POI,
+                  DATA_DIR / "map_events.json", DATA_DIR / "map_names.json",
+                  DATA_DIR / "map_icons.json"):
             if p.exists():
                 zf.write(p, f"data/{p.name}")
     prune_backups(keep=3)

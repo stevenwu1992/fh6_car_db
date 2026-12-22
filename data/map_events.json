@@ -1,0 +1,4003 @@
+{
+ "schema_version": 2,
+ "source": {
+  "name": "ForzaGarage",
+  "url": "https://forzagarage.com/map/",
+  "data_url": "https://forzagarage.com/map/pois.json",
+  "retrieved_at": "2026-12-22T13:17:34+00:00",
+  "coordinates": "Game world X/Z; source does not supply Y",
+  "localization": "Installed game CHS.zip / CHT.zip / EN.zip; exact shared string keys",
+  "coverage": "Events listed by this third-party source; not a claim that every in-game activity is covered"
+ },
+ "replace_native_categories": [
+  "SPEEDCAM",
+  "SPEEDZONE",
+  "DRIFT",
+  "TRAIL",
+  "ESTATE"
+ ],
+ "replace_native_ids": [
+  "POI·festival_site",
+  "POI·festival_site_parking_lot",
+  "POI·legend_island_festival_site"
+ ],
+ "native_name_corrections": {
+  "POI·mountain_circuit": {
+   "names": {
+    "zh": "曾尔环道赛",
+    "tw": "曾爾環道",
+    "en": "Soni Circuit"
+   },
+   "locale_table": "Landmarks",
+   "locale_key": "IDS_Area_Discovered_offroad_circuit"
+  },
+  "POI·seaside_circuit": {
+   "names": {
+    "zh": "北部环道赛",
+    "tw": "北部環道",
+    "en": "Hokubu Circuit"
+   },
+   "locale_table": "Landmarks",
+   "locale_key": "IDS_Area_Discovered_seaside_circuit"
+  },
+  "POI·seaside_offroad_circuit": {
+   "names": {
+    "zh": "石部环道",
+    "tw": "石部環道",
+    "en": "Sekibe Circuit"
+   },
+   "locale_table": "Landmarks",
+   "locale_key": "IDS_Area_Discovered_seaside_offroad_circuit"
+  }
+ },
+ "categories": {
+  "ROAD_CIRCUIT": {
+   "zh": "公路竞速赛 · 环道赛",
+   "tw": "公路競速賽 · 環道賽",
+   "en": "Road Racing · Circuit Race",
+   "label": "公路竞速赛 · 环道赛",
+   "icon": "race_road_circuit",
+   "color": "#169bfa",
+   "r": 6,
+   "section": "race"
+  },
+  "ROAD_SPRINT": {
+   "zh": "公路竞速赛 · 冲刺赛",
+   "tw": "公路競速賽 · 衝刺賽",
+   "en": "Road Racing · Sprint Race",
+   "label": "公路竞速赛 · 冲刺赛",
+   "icon": "race_road_sprint",
+   "color": "#169bfa",
+   "r": 6,
+   "section": "race"
+  },
+  "ROAD_FINALE": {
+   "zh": "公路竞速赛 · 决赛",
+   "tw": "公路競速賽 · 決賽",
+   "en": "Road Racing · Finale",
+   "label": "公路竞速赛 · 决赛",
+   "icon": "race_goliath",
+   "color": "#169bfa",
+   "r": 6,
+   "section": "race"
+  },
+  "DIRT_CIRCUIT": {
+   "zh": "泥地竞速赛 · 攀爬赛",
+   "tw": "泥地競速賽 · 攀爬賽",
+   "en": "Dirt Racing · Scramble",
+   "label": "泥地竞速赛 · 攀爬赛",
+   "icon": "race_dirt_circuit",
+   "color": "#ff811c",
+   "r": 6,
+   "section": "race"
+  },
+  "DIRT_TRAIL": {
+   "zh": "泥地竞速赛 · 径道赛",
+   "tw": "泥地競速賽 · 徑走賽",
+   "en": "Dirt Racing · Trail Race",
+   "label": "泥地竞速赛 · 径道赛",
+   "icon": "race_dirt_trail",
+   "color": "#ff811c",
+   "r": 6,
+   "section": "race"
+  },
+  "DIRT_FINALE": {
+   "zh": "泥地竞速赛 · 决赛",
+   "tw": "泥地競速賽 · 決賽",
+   "en": "Dirt Racing · Finale",
+   "label": "泥地竞速赛 · 决赛",
+   "icon": "race_gauntlet",
+   "color": "#ff811c",
+   "r": 6,
+   "section": "race"
+  },
+  "CC_CIRCUIT": {
+   "zh": "越野赛 · 环道赛",
+   "tw": "越野賽 · 環道賽",
+   "en": "Cross Country · Circuit Race",
+   "label": "越野赛 · 环道赛",
+   "icon": "race_cc_circuit",
+   "color": "#4bd668",
+   "r": 6,
+   "section": "race"
+  },
+  "CC_SPRINT": {
+   "zh": "越野赛 · 冲刺赛",
+   "tw": "越野賽 · 衝刺賽",
+   "en": "Cross Country · Sprint Race",
+   "label": "越野赛 · 冲刺赛",
+   "icon": "race_cc_sprint",
+   "color": "#4bd668",
+   "r": 6,
+   "section": "race"
+  },
+  "CC_FINALE": {
+   "zh": "越野赛 · 决赛",
+   "tw": "越野賽 · 決賽",
+   "en": "Cross Country · Finale",
+   "label": "越野赛 · 决赛",
+   "icon": "race_titan",
+   "color": "#4bd668",
+   "r": 6,
+   "section": "race"
+  },
+  "STREET_RACE": {
+   "zh": "街头竞速赛",
+   "tw": "街頭競速賽",
+   "en": "Street Racing",
+   "label": "街头竞速赛",
+   "icon": "race_street",
+   "color": "#d342dc",
+   "r": 6,
+   "section": "race"
+  },
+  "TOUGE_RACE": {
+   "zh": "山道赛",
+   "tw": "山道賽",
+   "en": "Touge",
+   "label": "山道赛",
+   "icon": "race_touge",
+   "color": "#e6b645",
+   "r": 6,
+   "section": "race"
+  },
+  "DRAG_RACE": {
+   "zh": "直线竞速赛",
+   "tw": "直線加速賽",
+   "en": "Drag Racing",
+   "label": "直线竞速赛",
+   "icon": "race_drag",
+   "color": "#f0b52c",
+   "r": 6,
+   "section": "race"
+  },
+  "TIME_ATTACK": {
+   "zh": "计时赛",
+   "tw": "計時賽",
+   "en": "Time Attack",
+   "label": "计时赛",
+   "icon": "event_time_attack",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "race"
+  },
+  "DANGER_SIGN": {
+   "zh": "危险标志",
+   "tw": "危險標誌",
+   "en": "Danger Signs",
+   "label": "危险标志",
+   "icon": "event_danger_sign",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "STORY_EVENT": {
+   "zh": "故事",
+   "tw": "故事",
+   "en": "Stories",
+   "label": "故事",
+   "icon": "event_story",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "activity"
+  },
+  "JOB_EVENT": {
+   "zh": "打工任务",
+   "tw": "打工任務",
+   "en": "Jobs",
+   "label": "打工任务",
+   "icon": "event_job",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "activity"
+  },
+  "SHOWCASE_EVENT": {
+   "zh": "腕带赛事",
+   "tw": "手環賽事",
+   "en": "Wristband Events",
+   "label": "腕带赛事",
+   "icon": "event_showcase",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "activity"
+  },
+  "CAR_MEET": {
+   "zh": "车友会",
+   "tw": "車聚",
+   "en": "Car Meets",
+   "label": "车友会",
+   "icon": "event_car_meet",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "activity"
+  },
+  "DRAG_MEET": {
+   "zh": "直线车友赛",
+   "tw": "直線會面賽",
+   "en": "Drag Meets",
+   "label": "直线车友赛",
+   "icon": "event_drag_meet",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "activity"
+  },
+  "SPEEDCAM": {
+   "zh": "测速照相",
+   "tw": "測速照相",
+   "en": "Speed Traps",
+   "label": "测速照相",
+   "icon": "event_speed_trap",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "SPEEDZONE": {
+   "zh": "测速区间",
+   "tw": "測速區間",
+   "en": "Speed Zones",
+   "label": "测速区间",
+   "icon": "event_speed_zone",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "DRIFT": {
+   "zh": "漂移区域",
+   "tw": "甩尾區域",
+   "en": "Drift Zones",
+   "label": "漂移区域",
+   "icon": "event_drift_zone",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "TRAIL": {
+   "zh": "拓荒者门起点大门",
+   "tw": "拓荒者門起點",
+   "en": "Trailblazer Start Gate",
+   "label": "拓荒者门起点大门",
+   "icon": "event_trail_start",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "FESTIVAL_SITE": {
+   "zh": "嘉年华场地",
+   "tw": "嘉年華場地",
+   "en": "Festival Sites",
+   "label": "嘉年华场地",
+   "icon": "event_festival_main",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "PLAYER_HOUSE": {
+   "zh": "房屋与地产",
+   "tw": "房屋與莊園",
+   "en": "Houses & The Estate",
+   "label": "房屋与地产",
+   "icon": "event_player_house",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  },
+  "TRAIL_FINISH": {
+   "zh": "拓荒者门 · 终点",
+   "tw": "拓荒者門 · 終點",
+   "en": "Trailblazer Finish Gate",
+   "label": "拓荒者门 · 终点",
+   "icon": "event_trail_finish",
+   "color": "#58c3cf",
+   "r": 6,
+   "section": "native"
+  }
+ },
+ "points": [
+  {
+   "id": "EVENT_MAP_MapPin_CarMeets_SubTitle_Festival",
+   "category": "CAR_MEET",
+   "x": -2006.4,
+   "z": -883.2,
+   "names": {
+    "zh": "地平线嘉年华",
+    "tw": "Horizon 嘉年華",
+    "en": "Horizon Festival"
+   },
+   "locale_table": "Map",
+   "locale_key": "IDS_MapPin_CarMeets_SubTitle_Festival",
+   "source_name": "Horizon Festival",
+   "source_category": "Car Meet"
+  },
+  {
+   "id": "EVENT_MAP_MapPin_CarMeets_SubTitle_Okuibuki",
+   "category": "CAR_MEET",
+   "x": 1078.3,
+   "z": 6314.6,
+   "names": {
+    "zh": "奥伊吹",
+    "tw": "奧伊吹",
+    "en": "Okuibuki"
+   },
+   "locale_table": "Map",
+   "locale_key": "IDS_MapPin_CarMeets_SubTitle_Okuibuki",
+   "source_name": "Okuibuki",
+   "source_category": "Car Meet"
+  },
+  {
+   "id": "EVENT_MAP_MapPin_CarMeets_SubTitle_Daikoku",
+   "category": "CAR_MEET",
+   "x": -376.1,
+   "z": -6532.6,
+   "names": {
+    "zh": "大黑停车区",
+    "tw": "大黑停車場區",
+    "en": "Daikoku Parking Area"
+   },
+   "locale_table": "Map",
+   "locale_key": "IDS_MapPin_CarMeets_SubTitle_Daikoku",
+   "source_name": "Daikoku Parking Area",
+   "source_category": "Car Meet"
+  },
+  {
+   "id": "EVENT_DRAGEVENT_DisplayName_ac71c0d521ae4af2b1dd86f2a852712c",
+   "category": "DRAG_MEET",
+   "x": -1888.3,
+   "z": -195.0,
+   "names": {
+    "zh": "嘉年华公里",
+    "tw": "嘉年華一公里",
+    "en": "Festival Kilometer"
+   },
+   "locale_table": "DragEvent",
+   "locale_key": "IDS_DisplayName_ac71c0d521ae4af2b1dd86f2a852712c",
+   "source_name": "Festival Kilometre",
+   "source_category": "Drag Meet"
+  },
+  {
+   "id": "EVENT_DRAGEVENT_DisplayName_17d6c446785844afba84de14f940cbd4",
+   "category": "DRAG_MEET",
+   "x": -1044.2,
+   "z": -8725.7,
+   "names": {
+    "zh": "色川四分之一英里",
+    "tw": "色川零四加速賽",
+    "en": "Irokawa Quarter Mile"
+   },
+   "locale_table": "DragEvent",
+   "locale_key": "IDS_DisplayName_17d6c446785844afba84de14f940cbd4",
+   "source_name": "Irokawa Quarter Mile",
+   "source_category": "Drag Meet"
+  },
+  {
+   "id": "EVENT_DRAGEVENT_DisplayName_aaa782244b7f46feaa2b0b495fe925d8",
+   "category": "DRAG_MEET",
+   "x": 2947.3,
+   "z": -679.5,
+   "names": {
+    "zh": "伊东半英里",
+    "tw": "伊東零八加速賽",
+    "en": "Ito Half Mile"
+   },
+   "locale_table": "DragEvent",
+   "locale_key": "IDS_DisplayName_aaa782244b7f46feaa2b0b495fe925d8",
+   "source_name": "Ito Half-Mile",
+   "source_category": "Drag Meet"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_7c85a6d218234f41bb66f8e1dc03ba21",
+   "category": "PLAYER_HOUSE",
+   "x": -2024.3,
+   "z": -3111.7,
+   "names": {
+    "zh": "阿美的房屋",
+    "tw": "芽依的家",
+    "en": "Mei's House"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_7c85a6d218234f41bb66f8e1dc03ba21",
+   "source_name": "Mei's House",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_8aa4aebc315645248133398022eda63b",
+   "category": "PLAYER_HOUSE",
+   "x": -2532.2,
+   "z": 2929.1,
+   "names": {
+    "zh": "屋敷房屋",
+    "tw": "宅邸",
+    "en": "Yashiki House"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_8aa4aebc315645248133398022eda63b",
+   "source_name": "Yashiki House",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_2138e814b65044b9a3fa922498d09eaa",
+   "category": "PLAYER_HOUSE",
+   "x": 5776.8,
+   "z": 1374.4,
+   "names": {
+    "zh": "民宅房屋",
+    "tw": "民宅",
+    "en": "Minka House"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_2138e814b65044b9a3fa922498d09eaa",
+   "source_name": "Minka House",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_19ae6a1148254207aa60ad6b61fb689d",
+   "category": "PLAYER_HOUSE",
+   "x": 2768.2,
+   "z": 7940.8,
+   "names": {
+    "zh": "白山小屋",
+    "tw": "白山小屋",
+    "en": "Hakusan Mountain Lodge"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_19ae6a1148254207aa60ad6b61fb689d",
+   "source_name": "Hakusan Mountain Lodge",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_d71e8ee0fc964c0393c005c23fac67b0",
+   "category": "PLAYER_HOUSE",
+   "x": -2667.3,
+   "z": -5828.8,
+   "names": {
+    "zh": "东京房屋",
+    "tw": "東京房屋",
+    "en": "Tokyo House"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_d71e8ee0fc964c0393c005c23fac67b0",
+   "source_name": "Tokyo House",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_66d8dfda20304a35a6273ff58ccf7d32",
+   "category": "PLAYER_HOUSE",
+   "x": -2841.1,
+   "z": 648.9,
+   "names": {
+    "zh": "富士云海房屋",
+    "tw": "富士雲海之家",
+    "en": "Fuji Unkai House"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_66d8dfda20304a35a6273ff58ccf7d32",
+   "source_name": "Fuji Unkai House",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_463ad4cfc370496aa122f0be74b01875",
+   "category": "PLAYER_HOUSE",
+   "x": 850.2,
+   "z": -4767.8,
+   "names": {
+    "zh": "78 号仓库",
+    "tw": "78 號倉庫",
+    "en": "Soko 78"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_463ad4cfc370496aa122f0be74b01875",
+   "source_name": "Soko 78",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_PLAYERHOUSE_DisplayName_2bda666f79764702a0f48877e05c588a",
+   "category": "PLAYER_HOUSE",
+   "x": -3773.4,
+   "z": -2948.9,
+   "names": {
+    "zh": "观景房屋",
+    "tw": "景觀屋",
+    "en": "Vision House"
+   },
+   "locale_table": "PlayerHouse",
+   "locale_key": "IDS_DisplayName_2bda666f79764702a0f48877e05c588a",
+   "source_name": "Vision House",
+   "source_category": "Player House"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_ac2773d209484bde8af5176f4f8d25a6",
+   "category": "STORY_EVENT",
+   "x": 39.2,
+   "z": 5610.2,
+   "names": {
+    "zh": "外山和高城一日游",
+    "tw": "外山和高城一日遊",
+    "en": "Sotoyama and Takashiro Day Trip"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_ac2773d209484bde8af5176f4f8d25a6",
+   "source_name": "Sotoyama and Takashiro Day Trip",
+   "source_category": "Day Trip"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_f44d59266ca94374a317a46ab816a8f3",
+   "category": "STORY_EVENT",
+   "x": 6107.6,
+   "z": 811.6,
+   "names": {
+    "zh": "伊东一日游",
+    "tw": "伊東一日遊",
+    "en": "Ito Day Trip"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_f44d59266ca94374a317a46ab816a8f3",
+   "source_name": "Ito Day Trip",
+   "source_category": "Day Trip"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_04dedb9e887d485a9b5632c76b6fc934",
+   "category": "STORY_EVENT",
+   "x": 1283.4,
+   "z": 518.1,
+   "names": {
+    "zh": "北部和南野一日游",
+    "tw": "北部和南野一日遊",
+    "en": "Hokubu and Minamino Day Trip"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_04dedb9e887d485a9b5632c76b6fc934",
+   "source_name": "Hokubu and Minamino Day Trip",
+   "source_category": "Day Trip"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_eb21c403ed1e4a259fb0b03981d996bb",
+   "category": "STORY_EVENT",
+   "x": -3897.3,
+   "z": -1355.0,
+   "names": {
+    "zh": "霜山一日游",
+    "tw": "島之山一日遊",
+    "en": "Shimanoyama Day Trip"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_eb21c403ed1e4a259fb0b03981d996bb",
+   "source_name": "Shimanoyama Day Trip",
+   "source_category": "Day Trip"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_f80ed35f128a49339913c15657ebcae1",
+   "category": "STORY_EVENT",
+   "x": -868.9,
+   "z": -3841.4,
+   "names": {
+    "zh": "东京一日游",
+    "tw": "東京市一日遊",
+    "en": "Tokyo City Day Trip"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_f80ed35f128a49339913c15657ebcae1",
+   "source_name": "Tokyo City Day Trip",
+   "source_category": "Day Trip"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_b0a96b3fff9d426d94b7c45d7534fd13",
+   "category": "STORY_EVENT",
+   "x": -5185.8,
+   "z": -5700.5,
+   "names": {
+    "zh": "南岸一日游",
+    "tw": "南岸一日遊",
+    "en": "Nangan Day Trip"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_b0a96b3fff9d426d94b7c45d7534fd13",
+   "source_name": "Nangan Day Trip",
+   "source_category": "Day Trip"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_5642c57d2f50435d8b761b04bf5e40a4",
+   "category": "STORY_EVENT",
+   "x": -425.6,
+   "z": -6446.9,
+   "names": {
+    "zh": "日本漂移俱乐部",
+    "tw": "日本甩尾俱樂部",
+    "en": "Drift Club Japan"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_5642c57d2f50435d8b761b04bf5e40a4",
+   "source_name": "Drift Club Japan",
+   "source_category": "Drift Club Japan"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_6e02a51c313a45d4af7e16dc396d4a78",
+   "category": "STORY_EVENT",
+   "x": 5907.5,
+   "z": 1260.6,
+   "names": {
+    "zh": "《摩托车与汽车》杂志",
+    "tw": "Moto Auto 小誌",
+    "en": "Moto Auto Zine"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_6e02a51c313a45d4af7e16dc396d4a78",
+   "source_name": "Moto Auto Zine",
+   "source_category": "Moto Auto Zine"
+  },
+  {
+   "id": "EVENT_HORIZONSTORYDATA_StoryTitle_b5811a93f20a4bd7aa12acd44bccf19b",
+   "category": "STORY_EVENT",
+   "x": -61.1,
+   "z": -2997.5,
+   "names": {
+    "zh": "悠仁汽修厂",
+    "tw": "悠仁汽車工坊",
+    "en": "Yuji's Auto"
+   },
+   "locale_table": "HorizonStoryData",
+   "locale_key": "IDS_StoryTitle_b5811a93f20a4bd7aa12acd44bccf19b",
+   "source_name": "Yuji's Auto",
+   "source_category": "Yuji's Auto"
+  },
+  {
+   "id": "EVENT_PROGRESSIONTHREADS_DisplayName_8ec92f91aeba4227b76fa8d7bff606f4",
+   "category": "JOB_EVENT",
+   "x": -1991.3,
+   "z": -4871.8,
+   "names": {
+    "zh": "东京送餐",
+    "tw": "東京市外送",
+    "en": "Tokyo City Food Delivery"
+   },
+   "locale_table": "ProgressionThreads",
+   "locale_key": "IDS_DisplayName_8ec92f91aeba4227b76fa8d7bff606f4",
+   "source_name": "Tokyo City Food Delivery",
+   "source_category": "Food Delivery Job"
+  },
+  {
+   "id": "EVENT_LANDMARKS_Area_Discovered_festival_site",
+   "category": "FESTIVAL_SITE",
+   "x": -2232.1,
+   "z": -965.6,
+   "names": {
+    "zh": "地平线嘉年华场地",
+    "tw": "Horizon 嘉年華現場",
+    "en": "Horizon Festival Site"
+   },
+   "locale_table": "Landmarks",
+   "locale_key": "IDS_Area_Discovered_festival_site",
+   "source_name": "Horizon Festival Site",
+   "source_category": "Festival Site",
+   "icon": "event_festival_main"
+  },
+  {
+   "id": "EVENT_LANDMARKS_Area_Discovered_legend_island_festival_site",
+   "category": "FESTIVAL_SITE",
+   "x": 4236.2,
+   "z": -5335.2,
+   "names": {
+    "zh": "地平线传奇岛嘉年华场地",
+    "tw": "Horizon 傳奇島嘉年華場地",
+    "en": "Horizon Legend Island Festival Site"
+   },
+   "locale_table": "Landmarks",
+   "locale_key": "IDS_Area_Discovered_legend_island_festival_site",
+   "source_name": "Legend Island Festival Site",
+   "source_category": "Festival Site",
+   "icon": "event_festival_legend"
+  },
+  {
+   "id": "EVENT_MAP_MapPin_InitialDrive_Title",
+   "category": "SHOWCASE_EVENT",
+   "x": -637.0,
+   "z": 5021.7,
+   "names": {
+    "zh": "序章",
+    "tw": "序章",
+    "en": "Prologue"
+   },
+   "locale_table": "Map",
+   "locale_key": "IDS_MapPin_InitialDrive_Title",
+   "source_name": "Prologue",
+   "source_category": "Horizon Event",
+   "icon": "event_prologue"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_dc7bc7483042481f8b3452602cddfca6",
+   "category": "SHOWCASE_EVENT",
+   "x": 1928.1,
+   "z": 2160.1,
+   "names": {
+    "zh": "地平线邀请赛",
+    "tw": "Horizon 邀請賽",
+    "en": "Horizon Invitational"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_dc7bc7483042481f8b3452602cddfca6",
+   "source_name": "Horizon Invitational",
+   "source_category": "Horizon Event",
+   "icon": "event_invitational"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_4b8268073d574442ad4553bc8828cb97",
+   "category": "SHOWCASE_EVENT",
+   "x": 1396.9,
+   "z": -5730.9,
+   "names": {
+    "zh": "码头压力赛",
+    "tw": "碼頭壓力",
+    "en": "Pier Pressure"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_4b8268073d574442ad4553bc8828cb97",
+   "source_name": "Pier Pressure",
+   "source_category": "Horizon Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_63a79aae21aa498d890c8ef13f4a57e0",
+   "category": "SHOWCASE_EVENT",
+   "x": -3953.1,
+   "z": -2437.7,
+   "names": {
+    "zh": "机甲爽翻天",
+    "tw": "機甲歡樂日",
+    "en": "Mech My Day"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_63a79aae21aa498d890c8ef13f4a57e0",
+   "source_name": "Mech My Day",
+   "source_category": "Horizon Event",
+   "icon": "event_mech"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_1fed9eea91234513b1e00390de025234",
+   "category": "SHOWCASE_EVENT",
+   "x": 1201.6,
+   "z": 8474.0,
+   "names": {
+    "zh": "越野滑雪",
+    "tw": "偏離滑雪道",
+    "en": "Off Piste"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_1fed9eea91234513b1e00390de025234",
+   "source_name": "Off Piste",
+   "source_category": "Horizon Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_97abf9d887524b719982a10d0c40f14d",
+   "category": "SHOWCASE_EVENT",
+   "x": 2764.6,
+   "z": -1447.8,
+   "names": {
+    "zh": "飞行俱乐部",
+    "tw": "飛行俱樂部",
+    "en": "Flight Club"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_97abf9d887524b719982a10d0c40f14d",
+   "source_name": "Flight Club",
+   "source_category": "Horizon Event",
+   "icon": "event_planes"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_c6e6757ab4774416baf532077bb2175f",
+   "category": "SHOWCASE_EVENT",
+   "x": -1690.2,
+   "z": -8881.6,
+   "names": {
+    "zh": "起跑控制",
+    "tw": "發射控制",
+    "en": "Launch Control"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_c6e6757ab4774416baf532077bb2175f",
+   "source_name": "Launch Control",
+   "source_category": "Horizon Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_8ccb6d86de94471ba4552cafa2d590d1",
+   "category": "SHOWCASE_EVENT",
+   "x": 3057.0,
+   "z": -947.2,
+   "names": {
+    "zh": "地平线传奇赛",
+    "tw": "Horizon 傳奇人物",
+    "en": "Horizon Legend"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_8ccb6d86de94471ba4552cafa2d590d1",
+   "source_name": "Horizon Legend",
+   "source_category": "Horizon Event",
+   "icon": "event_legend"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_e78b77ba86704f4c8f0fbd4e0927aa00",
+   "category": "DANGER_SIGN",
+   "x": -1883.4,
+   "z": -1454.4,
+   "names": {
+    "zh": "嘉年华飞跃",
+    "tw": "嘉年華飛躍",
+    "en": "Festival Leap"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_e78b77ba86704f4c8f0fbd4e0927aa00",
+   "source_name": "Festival Leap",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_55ef9baa041445f2b8ba0f998aaa1d39",
+   "category": "DANGER_SIGN",
+   "x": -4322.4,
+   "z": -2552.2,
+   "names": {
+    "zh": "富士山景观",
+    "tw": "富士山景",
+    "en": "Mt. Fuji View"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_55ef9baa041445f2b8ba0f998aaa1d39",
+   "source_name": "Mt. Fuji View",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_0e49ed2df05e4d279dbe79a791cc09c7",
+   "category": "DANGER_SIGN",
+   "x": 1178.3,
+   "z": -2476.0,
+   "names": {
+    "zh": "过山车飞跃",
+    "tw": "雲霄飛車飛躍",
+    "en": "Rollercoaster Leap"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_0e49ed2df05e4d279dbe79a791cc09c7",
+   "source_name": "Rollercoaster Leap",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_eb959be24a5146269d1372e85bfb109e",
+   "category": "DANGER_SIGN",
+   "x": -6208.7,
+   "z": -1937.8,
+   "names": {
+    "zh": "体育场飞越",
+    "tw": "體育場飛躍",
+    "en": "Stadium Jump"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_eb959be24a5146269d1372e85bfb109e",
+   "source_name": "Stadium Jump",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_2df350f30b6b48f8a7a682dcfa5c2b36",
+   "category": "DANGER_SIGN",
+   "x": -3062.2,
+   "z": 566.4,
+   "names": {
+    "zh": "高速公路飞越",
+    "tw": "高速公路跳躍",
+    "en": "Highway Jump"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_2df350f30b6b48f8a7a682dcfa5c2b36",
+   "source_name": "Highway Jump",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_d2892fd059474241b78a687e00bf47e1",
+   "category": "DANGER_SIGN",
+   "x": 383.0,
+   "z": 6382.3,
+   "names": {
+    "zh": "崖顶尖峰",
+    "tw": "崖頂尖峰",
+    "en": "Clifftop Crest"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_d2892fd059474241b78a687e00bf47e1",
+   "source_name": "Clifftop Crest",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_30b466d3e5a1455581b94ce3b25780d7",
+   "category": "DANGER_SIGN",
+   "x": 919.9,
+   "z": 8475.4,
+   "names": {
+    "zh": "高山高地",
+    "tw": "阿爾卑斯山高峰",
+    "en": "Alpine Heights"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_30b466d3e5a1455581b94ce3b25780d7",
+   "source_name": "Alpine Heights",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_4456eb68e6c74e7ba8396581b1b424a4",
+   "category": "DANGER_SIGN",
+   "x": 3146.2,
+   "z": 4457.4,
+   "names": {
+    "zh": "高地",
+    "tw": "高地",
+    "en": "Highlands"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_4456eb68e6c74e7ba8396581b1b424a4",
+   "source_name": "Highlands",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_78d3acfd078d4d4a91bd765a899ec05e",
+   "category": "DANGER_SIGN",
+   "x": 1975.6,
+   "z": 3122.7,
+   "names": {
+    "zh": "环道飞跃",
+    "tw": "環道飛躍",
+    "en": "Circuit Leap"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_78d3acfd078d4d4a91bd765a899ec05e",
+   "source_name": "Circuit Leap",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_98e9ff15ca094c2984f35931c88e603b",
+   "category": "DANGER_SIGN",
+   "x": 3048.7,
+   "z": -387.6,
+   "names": {
+    "zh": "机场起飞",
+    "tw": "機場起飛",
+    "en": "Airfield Takeoff"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_98e9ff15ca094c2984f35931c88e603b",
+   "source_name": "Airfield Take-Off",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_11f6dd53ccfb479eb25a233bf84e4297",
+   "category": "DANGER_SIGN",
+   "x": 2628.7,
+   "z": -5415.6,
+   "names": {
+    "zh": "海滨高地",
+    "tw": "海濱高地",
+    "en": "Seaside Heights"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_11f6dd53ccfb479eb25a233bf84e4297",
+   "source_name": "Seaside Heights",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_d2673f9d55ef4d57ba7da591a09eff57",
+   "category": "DANGER_SIGN",
+   "x": 1669.3,
+   "z": -4189.4,
+   "names": {
+    "zh": "稻田发射",
+    "tw": "稻田衝刺",
+    "en": "Tanbo Launch"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_d2673f9d55ef4d57ba7da591a09eff57",
+   "source_name": "Tanbo Launch",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_902ed8377ef747289b834cedce44d7d9",
+   "category": "DANGER_SIGN",
+   "x": 281.6,
+   "z": 32.3,
+   "names": {
+    "zh": "白川乡 ",
+    "tw": "白川鄉 ",
+    "en": "Shirakawa-go "
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_902ed8377ef747289b834cedce44d7d9",
+   "source_name": "Shirakawa-go",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_7502adfc317142648bcf97e2680d65aa",
+   "category": "DANGER_SIGN",
+   "x": 4972.3,
+   "z": 2679.3,
+   "names": {
+    "zh": "蔚蓝俯冲",
+    "tw": "直入蔚藍",
+    "en": "Azure Dive"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_7502adfc317142648bcf97e2680d65aa",
+   "source_name": "Azure Drive",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_454f294d15fb49678a70208008d959ba",
+   "category": "DANGER_SIGN",
+   "x": 1586.7,
+   "z": 4466.5,
+   "names": {
+    "zh": "农田瀑布",
+    "tw": "農田大飛越",
+    "en": "Farmland Falls"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_454f294d15fb49678a70208008d959ba",
+   "source_name": "Farmland Falls",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_c7a581a34a4f428281fc7dfd81b38dc7",
+   "category": "DANGER_SIGN",
+   "x": -1621.7,
+   "z": -8939.4,
+   "names": {
+    "zh": "色川发射",
+    "tw": "色川衝刺",
+    "en": "Irokawa Launch"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_c7a581a34a4f428281fc7dfd81b38dc7",
+   "source_name": "Irokawa Launch",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_a73ec6aada3243b884295d8aaca0655a",
+   "category": "DANGER_SIGN",
+   "x": -3556.5,
+   "z": -5882.1,
+   "names": {
+    "zh": "南岸高地",
+    "tw": "南岸高峰",
+    "en": "Nangan Heights"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_a73ec6aada3243b884295d8aaca0655a",
+   "source_name": "Nangan Heights",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_9c64dd5c73924d3a8ed2561ec5da31de",
+   "category": "DANGER_SIGN",
+   "x": -3771.8,
+   "z": -3792.7,
+   "names": {
+    "zh": "东京观景台",
+    "tw": "東京市瞭望台",
+    "en": "Tokyo City Lookout"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_9c64dd5c73924d3a8ed2561ec5da31de",
+   "source_name": "Tokyo City Lookout",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_56536074451a497eba95c0cbdf379bf9",
+   "category": "DANGER_SIGN",
+   "x": 349.4,
+   "z": -5345.8,
+   "names": {
+    "zh": "东京码头边",
+    "tw": "東京市港邊",
+    "en": "Tokyo City Dockside"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_56536074451a497eba95c0cbdf379bf9",
+   "source_name": "Tokyo City Dockside",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DANGERSIGN_AmbientGameplayId_95672acc5be64b9bab668ef61a3aace6",
+   "category": "DANGER_SIGN",
+   "x": -244.8,
+   "z": 2360.2,
+   "names": {
+    "zh": "铁路桥",
+    "tw": "鐵路大橋",
+    "en": "Railway Bridge"
+   },
+   "locale_table": "DangerSign",
+   "locale_key": "IDS_AmbientGameplayId_95672acc5be64b9bab668ef61a3aace6",
+   "source_name": "Railway Bridge",
+   "source_category": "Danger Sign"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_68ee659858b644b8973dfee898bb1e5f",
+   "category": "DRIFT",
+   "x": -5341.6,
+   "z": -2676.2,
+   "names": {
+    "zh": "磐梯吾妻天际线公路",
+    "tw": "磐梯吾妻天際線",
+    "en": "Bandai Azuma Skyline"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_68ee659858b644b8973dfee898bb1e5f",
+   "source_name": "Bandai Azuma Skyline",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_0ca7e97795f94623877ff23b1aa04d53",
+   "category": "DRIFT",
+   "x": -873.5,
+   "z": -4397.1,
+   "names": {
+    "zh": "市内竞速",
+    "tw": "市內競速",
+    "en": "Inner City Run"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_0ca7e97795f94623877ff23b1aa04d53",
+   "source_name": "Inner City Run",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_2ec8679bd1f7464baeab7633b0e2fc7f",
+   "category": "DRIFT",
+   "x": -4669.6,
+   "z": -6000.5,
+   "names": {
+    "zh": "河津七泷螺旋桥",
+    "tw": "河津七瀑布迴旋式高架橋",
+    "en": "Kawazu Nanadaru Loop Bridge"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_2ec8679bd1f7464baeab7633b0e2fc7f",
+   "source_name": "Kawazu Nandaru Loop Bridge",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_1b30656864574c5496ff74478d379114",
+   "category": "DRIFT",
+   "x": -5651.0,
+   "z": -816.5,
+   "names": {
+    "zh": "红色道路",
+    "tw": "赤紅公路",
+    "en": "Red Road"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_1b30656864574c5496ff74478d379114",
+   "source_name": "Red Road",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_6f0fadcb520c46ee98248e46c040b0a0",
+   "category": "DRIFT",
+   "x": -487.4,
+   "z": 1530.2,
+   "names": {
+    "zh": "南野马蹄弯",
+    "tw": "南野馬蹄彎",
+    "en": "Minamino Horseshoe"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_6f0fadcb520c46ee98248e46c040b0a0",
+   "source_name": "Minamino Horseshoe",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_dc464a4a044245538af2af4208a7890d",
+   "category": "DRIFT",
+   "x": 2392.6,
+   "z": 7953.3,
+   "names": {
+    "zh": "糠平弯道",
+    "tw": "糠平彎道",
+    "en": "Nukabira Turn"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_dc464a4a044245538af2af4208a7890d",
+   "source_name": "Nukabira Turn",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_b95b074adb9f424ebdfa05a6e2b0ce65",
+   "category": "DRIFT",
+   "x": 2099.8,
+   "z": 7076.3,
+   "names": {
+    "zh": "白色道岔",
+    "tw": "白之字路",
+    "en": "Shiro Switch"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_b95b074adb9f424ebdfa05a6e2b0ce65",
+   "source_name": "Shiro Switch",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_f23979b8e1b7433fa1288619035e444d",
+   "category": "DRIFT",
+   "x": -633.5,
+   "z": 5571.4,
+   "names": {
+    "zh": "雷鸟",
+    "tw": "雷鳥",
+    "en": "Thunderbird"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_f23979b8e1b7433fa1288619035e444d",
+   "source_name": "Thunderbird",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_ec5cf8a76b0b494bbccff951b8f104cd",
+   "category": "DRIFT",
+   "x": 1759.3,
+   "z": 3791.0,
+   "names": {
+    "zh": "雪松林",
+    "tw": "雪松樹林",
+    "en": "Cedar Grove"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_ec5cf8a76b0b494bbccff951b8f104cd",
+   "source_name": "Cedar Grove",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_e04853e9706e4d12a7f863daee192874",
+   "category": "DRIFT",
+   "x": -2627.1,
+   "z": -7866.8,
+   "names": {
+    "zh": "箱根七曲",
+    "tw": "箱根七曲",
+    "en": "Hakone Nanamagari"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_e04853e9706e4d12a7f863daee192874",
+   "source_name": "Hakone Nanamagari",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_124d7f1bd62e4cc3bea0a05d827be3b3",
+   "category": "DRIFT",
+   "x": 1850.6,
+   "z": -5103.5,
+   "names": {
+    "zh": "滨海径道赛",
+    "tw": "海濱徑走賽",
+    "en": "Seaside Trail"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_124d7f1bd62e4cc3bea0a05d827be3b3",
+   "source_name": "Seaside Trail",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_eee4c6fab5a745a6a897452140194e1d",
+   "category": "DRIFT",
+   "x": 1473.2,
+   "z": 918.1,
+   "names": {
+    "zh": "白川弯路",
+    "tw": "白川彎路",
+    "en": "Shirakawa Curves"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_eee4c6fab5a745a6a897452140194e1d",
+   "source_name": "Shirakawa Curves",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_de026a91185248798f585584003d0281",
+   "category": "DRIFT",
+   "x": 5588.7,
+   "z": 2378.2,
+   "names": {
+    "zh": "涡轮径道赛",
+    "tw": "風力發電廠徑走賽",
+    "en": "Turbine Trail"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_de026a91185248798f585584003d0281",
+   "source_name": "Turbine Trail",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_1a5c96a962524b89aa0bd934459a5d27",
+   "category": "DRIFT",
+   "x": 4196.5,
+   "z": 4488.2,
+   "names": {
+    "zh": "榛名山",
+    "tw": "榛名山",
+    "en": "Mt. Haruna"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_1a5c96a962524b89aa0bd934459a5d27",
+   "source_name": "Mt. Haruna",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_f2c9ed1641d74c0b9e56f28b9486500a",
+   "category": "DRIFT",
+   "x": -3865.1,
+   "z": -4768.9,
+   "names": {
+    "zh": "发夹弯",
+    "tw": "髮夾彎",
+    "en": "Hairpin"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_f2c9ed1641d74c0b9e56f28b9486500a",
+   "source_name": "Hairpin",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_8e934007835c4f849c1617073e9290ee",
+   "category": "DRIFT",
+   "x": -650.1,
+   "z": -876.6,
+   "names": {
+    "zh": "河流竞速",
+    "tw": "河畔競速",
+    "en": "River Run"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_8e934007835c4f849c1617073e9290ee",
+   "source_name": "River Run",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_c067f5025f2342629f8e740e827e5515",
+   "category": "DRIFT",
+   "x": 2412.9,
+   "z": -1587.6,
+   "names": {
+    "zh": "小太刀路段",
+    "tw": "小太刀賽道",
+    "en": "Kodachi Run"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_c067f5025f2342629f8e740e827e5515",
+   "source_name": "Kodachi Run",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_18296c4cceff4b3dbcf741789b2a8716",
+   "category": "DRIFT",
+   "x": 782.2,
+   "z": -5822.1,
+   "names": {
+    "zh": "东京码头",
+    "tw": "東京港",
+    "en": "Tokyo City Docks"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_18296c4cceff4b3dbcf741789b2a8716",
+   "source_name": "Tokyo City Docks",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_7c79d669fa7c404da58ba72fd24c8f0a",
+   "category": "DRIFT",
+   "x": 4413.5,
+   "z": -338.5,
+   "names": {
+    "zh": "向日葵田",
+    "tw": "向日葵田",
+    "en": "Sunflower Fields"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_7c79d669fa7c404da58ba72fd24c8f0a",
+   "source_name": "Sunflower Fields",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_DRIFTZONE_AmbientGameplayId_b8658cd7e0664979a9041331195113c9",
+   "category": "DRIFT",
+   "x": 4513.6,
+   "z": -3372.8,
+   "names": {
+    "zh": "夫妇岩弯道",
+    "tw": "夫婦岩彎道",
+    "en": "Meoto Iwa Turn"
+   },
+   "locale_table": "DriftZone",
+   "locale_key": "IDS_AmbientGameplayId_b8658cd7e0664979a9041331195113c9",
+   "source_name": "Meoto Iwa Turn",
+   "source_category": "Drift Zone"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa212",
+   "category": "SPEEDCAM",
+   "x": 774.0,
+   "z": -2749.4,
+   "names": {
+    "zh": "河流岔口",
+    "tw": "河流分支處",
+    "en": "River Split"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa212",
+   "source_name": "River Split",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc721",
+   "category": "SPEEDCAM",
+   "x": -4664.9,
+   "z": -3274.8,
+   "names": {
+    "zh": "湖畔山谷",
+    "tw": "湖畔山谷",
+    "en": "Lakeside Valley"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc721",
+   "source_name": "Lakeside Valley",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa217",
+   "category": "SPEEDCAM",
+   "x": -1381.0,
+   "z": -6394.4,
+   "names": {
+    "zh": "彩虹路段",
+    "tw": "彩虹競逐",
+    "en": "Rainbow Run"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa217",
+   "source_name": "Rainbow Run",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc722",
+   "category": "SPEEDCAM",
+   "x": 1905.2,
+   "z": -3903.2,
+   "names": {
+    "zh": "伊东直道",
+    "tw": "伊東直線道",
+    "en": "Ito Straight"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc722",
+   "source_name": "Ito Straight",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa213",
+   "category": "SPEEDCAM",
+   "x": -1859.3,
+   "z": -3473.5,
+   "names": {
+    "zh": "东京上坡",
+    "tw": "東京市通路",
+    "en": "Tokyo City Run-Up"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa213",
+   "source_name": "Tokyo City Run-Up",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa210",
+   "category": "SPEEDCAM",
+   "x": -2810.3,
+   "z": -1035.9,
+   "names": {
+    "zh": "嘉年华路线",
+    "tw": "嘉年華路線",
+    "en": "Festival Line"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa210",
+   "source_name": "Festival Line",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc715",
+   "category": "SPEEDCAM",
+   "x": -454.2,
+   "z": 3178.4,
+   "names": {
+    "zh": "鲜花路段",
+    "tw": "花田賽道",
+    "en": "Flower Run"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc715",
+   "source_name": "Flower Run",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa206",
+   "category": "SPEEDCAM",
+   "x": 195.7,
+   "z": 4236.5,
+   "names": {
+    "zh": "交汇点",
+    "tw": "跨界",
+    "en": "Crossover"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa206",
+   "source_name": "Crossover",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc713",
+   "category": "SPEEDCAM",
+   "x": 2908.6,
+   "z": 6159.7,
+   "names": {
+    "zh": "弘前城",
+    "tw": "弘前城",
+    "en": "Hirosaki Castle"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc713",
+   "source_name": "Hirosaki Castle",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc714",
+   "category": "SPEEDCAM",
+   "x": 4005.4,
+   "z": 4822.0,
+   "names": {
+    "zh": "高地公路",
+    "tw": "高地公路",
+    "en": "Highland Road"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc714",
+   "source_name": "Highland Road",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa204",
+   "category": "SPEEDCAM",
+   "x": 900.2,
+   "z": 6138.8,
+   "names": {
+    "zh": "高城大桥",
+    "tw": "高城大橋",
+    "en": "Takashiro Bridge"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa204",
+   "source_name": "Takashiro Bridge",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc716",
+   "category": "SPEEDCAM",
+   "x": 3415.5,
+   "z": 2268.9,
+   "names": {
+    "zh": "伊良部大桥",
+    "tw": "伊良部大橋",
+    "en": "Irabuohashi Bridge"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc716",
+   "source_name": "Irabu Ohashi Bridge",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa208",
+   "category": "SPEEDCAM",
+   "x": 1312.5,
+   "z": 297.4,
+   "names": {
+    "zh": "白川乡直道",
+    "tw": "白川鄉直線道",
+    "en": "Shirakawa-go Straight"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa208",
+   "source_name": "Shirakawa-go Straight",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa216",
+   "category": "SPEEDCAM",
+   "x": -632.6,
+   "z": -5255.7,
+   "names": {
+    "zh": "秋叶原直道",
+    "tw": "秋葉原直線道",
+    "en": "Akihabara Straight"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa216",
+   "source_name": "Akihabara Straight",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc726",
+   "category": "SPEEDCAM",
+   "x": -2070.3,
+   "z": -8220.4,
+   "names": {
+    "zh": "南岸弯道",
+    "tw": "南岸彎道",
+    "en": "Nangan Turn"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc726",
+   "source_name": "Nangan Turn",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc724",
+   "category": "SPEEDCAM",
+   "x": -5111.0,
+   "z": -4600.3,
+   "names": {
+    "zh": "湖景",
+    "tw": "湖畔景色",
+    "en": "Lake View"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc724",
+   "source_name": "Lake Viewing",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa209",
+   "category": "SPEEDCAM",
+   "x": 2588.9,
+   "z": -1678.2,
+   "names": {
+    "zh": "机场跑道",
+    "tw": "機場跑道",
+    "en": "Airfield Runway"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa209",
+   "source_name": "Airfield Runway",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc717",
+   "category": "SPEEDCAM",
+   "x": 5950.9,
+   "z": 748.5,
+   "names": {
+    "zh": "伊根海滩",
+    "tw": "伊根海灘",
+    "en": "Ine Beach"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc717",
+   "source_name": "Ine Beach",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa207",
+   "category": "SPEEDCAM",
+   "x": 805.3,
+   "z": 2488.7,
+   "names": {
+    "zh": "竹林山顶",
+    "tw": "竹林山頂",
+    "en": "Bamboo Hilltop"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa207",
+   "source_name": "Bamboo Hilltop",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa205",
+   "category": "SPEEDCAM",
+   "x": 2116.8,
+   "z": 5058.7,
+   "names": {
+    "zh": "农田",
+    "tw": "農田",
+    "en": "Cropfields"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa205",
+   "source_name": "Crop Fields",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc725",
+   "category": "SPEEDCAM",
+   "x": -65.5,
+   "z": -6610.0,
+   "names": {
+    "zh": "大黑停车区",
+    "tw": "大黑停車場區",
+    "en": "Daikoku Parking Area"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc725",
+   "source_name": "Daikoku Parking Area",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa218",
+   "category": "SPEEDCAM",
+   "x": -456.2,
+   "z": -8015.8,
+   "names": {
+    "zh": "净土滨树林",
+    "tw": "淨土之濱樹林",
+    "en": "Jodogahama Grove"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa218",
+   "source_name": "Jodogahama Grove",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa215",
+   "category": "SPEEDCAM",
+   "x": -3667.4,
+   "z": -5201.3,
+   "names": {
+    "zh": "伊豆天际线公路",
+    "tw": "伊豆天際公路",
+    "en": "Izu Skyline"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa215",
+   "source_name": "Izu Skyline",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa211",
+   "category": "SPEEDCAM",
+   "x": -7924.7,
+   "z": -2125.0,
+   "names": {
+    "zh": "体育场小道",
+    "tw": "體育場小路",
+    "en": "Stadium Backroad"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa211",
+   "source_name": "Stadium Back Road",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc719",
+   "category": "SPEEDCAM",
+   "x": -5241.6,
+   "z": 187.7,
+   "names": {
+    "zh": "主路",
+    "tw": "主幹道",
+    "en": "Main Street"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc719",
+   "source_name": "Main Street",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc718",
+   "category": "SPEEDCAM",
+   "x": -1233.3,
+   "z": -607.5,
+   "names": {
+    "zh": "河畔",
+    "tw": "河畔",
+    "en": "Riverside"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc718",
+   "source_name": "Riverside",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc720",
+   "category": "SPEEDCAM",
+   "x": -628.7,
+   "z": -2144.2,
+   "names": {
+    "zh": "雪松林地",
+    "tw": "雪松林區",
+    "en": "Cedar Woodland"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc720",
+   "source_name": "Cedar Woodland",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc723",
+   "category": "SPEEDCAM",
+   "x": -1451.8,
+   "z": -4728.8,
+   "names": {
+    "zh": "涩谷十字路口",
+    "tw": "澀谷路口",
+    "en": "Shibuya Crossing"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc723",
+   "source_name": "Shibuya Crossing",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_b9a4186914cc45cc885d712163ffc712",
+   "category": "SPEEDCAM",
+   "x": -881.0,
+   "z": 6991.2,
+   "names": {
+    "zh": "雪堤",
+    "tw": "雪堤",
+    "en": "Snowbank"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_b9a4186914cc45cc885d712163ffc712",
+   "source_name": "Snowbank",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDTRAP_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa214",
+   "category": "SPEEDCAM",
+   "x": 4152.0,
+   "z": -5257.2,
+   "names": {
+    "zh": "岛路",
+    "tw": "小島道路",
+    "en": "Island Road"
+   },
+   "locale_table": "SpeedTrap",
+   "locale_key": "IDS_AmbientGameplayId_38d05a09c482423da281ca4e9a0fa214",
+   "source_name": "Island Road",
+   "source_category": "Speed Trap"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_2ef177dcf0ac4c9d825216a58d4e0dd0",
+   "category": "SPEEDZONE",
+   "x": 4410.1,
+   "z": 370.8,
+   "names": {
+    "zh": "高速公路景观",
+    "tw": "高速公路景色",
+    "en": "Highway View"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_2ef177dcf0ac4c9d825216a58d4e0dd0",
+   "source_name": "Highway View",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_e12eb062f31540858df3f19e133bef8e",
+   "category": "SPEEDZONE",
+   "x": -2108.8,
+   "z": -1470.6,
+   "names": {
+    "zh": "嘉年华环线",
+    "tw": "嘉年華環道",
+    "en": "Festival Loop"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_e12eb062f31540858df3f19e133bef8e",
+   "source_name": "Festival Loop",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_e4a6c84bd8f54cf4b5364a821e1ca6c3",
+   "category": "SPEEDZONE",
+   "x": -4184.0,
+   "z": -637.2,
+   "names": {
+    "zh": "电缆塔",
+    "tw": "高壓電塔",
+    "en": "Pylons"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_e4a6c84bd8f54cf4b5364a821e1ca6c3",
+   "source_name": "Pylons",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_9977f21ca675474abec447cada086336",
+   "category": "SPEEDZONE",
+   "x": 3291.3,
+   "z": 39.6,
+   "names": {
+    "zh": "弥彦山弯路",
+    "tw": "彌彥山彎路",
+    "en": "Yahikoyama Curve"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_9977f21ca675474abec447cada086336",
+   "source_name": "Yahikoyama Curve",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_a30801fdf2bd4e75bb5567acb20881ab",
+   "category": "SPEEDZONE",
+   "x": -7076.5,
+   "z": -3712.8,
+   "names": {
+    "zh": "富士芝樱公园",
+    "tw": "富士芝櫻公園",
+    "en": "Fuji Shibazakura"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_a30801fdf2bd4e75bb5567acb20881ab",
+   "source_name": "Fuji Shibazakura",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_ea3b7a42903347b8b8896df2ec76fbca",
+   "category": "SPEEDZONE",
+   "x": -6544.6,
+   "z": -212.4,
+   "names": {
+    "zh": "山口",
+    "tw": "山道",
+    "en": "Mountain Pass"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_ea3b7a42903347b8b8896df2ec76fbca",
+   "source_name": "Mountain Pass",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_d241310ace094812a5cfa2795280d952",
+   "category": "SPEEDZONE",
+   "x": -1249.4,
+   "z": 2887.3,
+   "names": {
+    "zh": "高速道路",
+    "tw": "高速公路",
+    "en": "Kōzokudōro"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_d241310ace094812a5cfa2795280d952",
+   "source_name": "Kōzokudō",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_dfac8f80732347818e87f805f936e6ff",
+   "category": "SPEEDZONE",
+   "x": -1006.8,
+   "z": 4681.9,
+   "names": {
+    "zh": "佛寺上坡",
+    "tw": "寺廟通路",
+    "en": "Temple Run-Up"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_dfac8f80732347818e87f805f936e6ff",
+   "source_name": "Temple Run-Up",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_06e336ad4d8c4ed1ba3cdc59a1c873ee",
+   "category": "SPEEDZONE",
+   "x": -293.7,
+   "z": 7211.6,
+   "names": {
+    "zh": "雪坡",
+    "tw": "雪道斜坡",
+    "en": "Snow Slopes"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_06e336ad4d8c4ed1ba3cdc59a1c873ee",
+   "source_name": "Snow Slopes",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_b2b74f2c6a704d1c99ae385843fb814b",
+   "category": "SPEEDZONE",
+   "x": 1685.8,
+   "z": 7781.7,
+   "names": {
+    "zh": "立山黑部阿尔卑斯山脉路线",
+    "tw": "立山黑部阿爾卑斯山路線",
+    "en": "Tateyama Kurobe Alpine Route"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_b2b74f2c6a704d1c99ae385843fb814b",
+   "source_name": "Tateyama Kurobe Alpine Route",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_6968e7f1d06247ecada3cc0531b442d8",
+   "category": "SPEEDZONE",
+   "x": 4045.8,
+   "z": 5779.9,
+   "names": {
+    "zh": "弘前弯道",
+    "tw": "弘前彎路",
+    "en": "Hirosaki Tangle"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_6968e7f1d06247ecada3cc0531b442d8",
+   "source_name": "Hirosaki Tangle",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_957354a546f840c2a3c1509ccbcf942d",
+   "category": "SPEEDZONE",
+   "x": 2194.4,
+   "z": 5382.4,
+   "names": {
+    "zh": "茶园",
+    "tw": "茶園",
+    "en": "Tea Farm"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_957354a546f840c2a3c1509ccbcf942d",
+   "source_name": "Tea Farm",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_dad913a246c741508c4de32a04f4fc61",
+   "category": "SPEEDZONE",
+   "x": 4284.6,
+   "z": 3355.3,
+   "names": {
+    "zh": "兴志内村",
+    "tw": "興志內村",
+    "en": "Okishinaimura"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_dad913a246c741508c4de32a04f4fc61",
+   "source_name": "Okishinaimura",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_30b923fe9de6415f83cb2f0227a6e7a7",
+   "category": "SPEEDZONE",
+   "x": -1829.7,
+   "z": 575.4,
+   "names": {
+    "zh": "山路小径",
+    "tw": "山道徑走賽",
+    "en": "Yama Trail"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_30b923fe9de6415f83cb2f0227a6e7a7",
+   "source_name": "Yama Trail",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_7a74d3dd49d947f1a44c9e2f6a698d2f",
+   "category": "SPEEDZONE",
+   "x": 1525.5,
+   "z": -814.2,
+   "names": {
+    "zh": "农田弯路",
+    "tw": "農田彎路",
+    "en": "Farmland Curve"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_7a74d3dd49d947f1a44c9e2f6a698d2f",
+   "source_name": "Farmland Curve",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_23bab2e453e24f9696687cd2bcc60937",
+   "category": "SPEEDZONE",
+   "x": 192.8,
+   "z": -5417.9,
+   "names": {
+    "zh": "海洋高速公路",
+    "tw": "海景高速公路",
+    "en": "Ocean Highway"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_23bab2e453e24f9696687cd2bcc60937",
+   "source_name": "Ocean Highway",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_7c5f62749fb243979bb7aa0e844d1e83",
+   "category": "SPEEDZONE",
+   "x": 2473.7,
+   "z": -5639.3,
+   "names": {
+    "zh": "海滨公园",
+    "tw": "海濱公園",
+    "en": "Seaside Park"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_7c5f62749fb243979bb7aa0e844d1e83",
+   "source_name": "Seaside Park",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_7d3dc7d5faed4fe88316fda2e943bf41",
+   "category": "SPEEDZONE",
+   "x": -367.8,
+   "z": -1650.7,
+   "names": {
+    "zh": "花道",
+    "tw": "花道",
+    "en": "Hanado"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_7d3dc7d5faed4fe88316fda2e943bf41",
+   "source_name": "Hanado",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_d980676066cc4402b427442f61fbce8e",
+   "category": "SPEEDZONE",
+   "x": 2705.8,
+   "z": 648.2,
+   "names": {
+    "zh": "岚山竞速",
+    "tw": "嵐山競速",
+    "en": "Arashiyama Run"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_d980676066cc4402b427442f61fbce8e",
+   "source_name": "Arashiyama Run",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_34f814abb92a4684a20a4f613a554277",
+   "category": "SPEEDZONE",
+   "x": -231.5,
+   "z": 84.9,
+   "names": {
+    "zh": "南野弯道",
+    "tw": "南野彎路",
+    "en": "Minamino Curve"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_34f814abb92a4684a20a4f613a554277",
+   "source_name": "Minamino Curve",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_b340713fd984404487a7bca6ad3239fa",
+   "category": "SPEEDZONE",
+   "x": 1583.3,
+   "z": 2745.8,
+   "names": {
+    "zh": "高大树木",
+    "tw": "高木",
+    "en": "Tall Trees"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_b340713fd984404487a7bca6ad3239fa",
+   "source_name": "Tall Trees",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_48dc54e7588041768fa19aac52806e69",
+   "category": "SPEEDZONE",
+   "x": 2084.8,
+   "z": 4404.1,
+   "names": {
+    "zh": "深林",
+    "tw": "深入森林",
+    "en": "Deep Forest"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_48dc54e7588041768fa19aac52806e69",
+   "source_name": "Deep Forest",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_a5567d3d11f64cd79eeda4602bcfbbfe",
+   "category": "SPEEDZONE",
+   "x": -2699.6,
+   "z": -7876.5,
+   "names": {
+    "zh": "箱根弯道",
+    "tw": "箱根彎道",
+    "en": "Hakone Turns"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_a5567d3d11f64cd79eeda4602bcfbbfe",
+   "source_name": "Hakone Turns",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_829e3e2404a645139ff23d0f0d42f4da",
+   "category": "SPEEDZONE",
+   "x": -3402.2,
+   "z": -3563.2,
+   "names": {
+    "zh": "六见弯路",
+    "tw": "松見彎路",
+    "en": "Matsumi Curve"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_829e3e2404a645139ff23d0f0d42f4da",
+   "source_name": "Matsumi Curve",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_80a90c0d1a5847968fde93bf20e77c1f",
+   "category": "SPEEDZONE",
+   "x": 3520.8,
+   "z": -1765.1,
+   "names": {
+    "zh": "机场树林",
+    "tw": "機場樹林",
+    "en": "Airfield Grove"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_80a90c0d1a5847968fde93bf20e77c1f",
+   "source_name": "Airfield Grove",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_85f0ec3fec064534a4a72724d6633efd",
+   "category": "SPEEDZONE",
+   "x": 3381.6,
+   "z": -2822.0,
+   "names": {
+    "zh": "森林直道",
+    "tw": "森林直線道",
+    "en": "Forest Straight"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_85f0ec3fec064534a4a72724d6633efd",
+   "source_name": "Forest Straight",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_051393db8d704defb7cc39e2fccaec39",
+   "category": "SPEEDZONE",
+   "x": -691.0,
+   "z": -5592.1,
+   "names": {
+    "zh": "城市风光",
+    "tw": "城市風光",
+    "en": "City Sights"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_051393db8d704defb7cc39e2fccaec39",
+   "source_name": "City Sights",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_08c7017f4f224e5680010399e12cd415",
+   "category": "SPEEDZONE",
+   "x": -1181.7,
+   "z": -4317.1,
+   "names": {
+    "zh": "地下隧道",
+    "tw": "地下隧道",
+    "en": "Underground Tunnel"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_08c7017f4f224e5680010399e12cd415",
+   "source_name": "Underground Tunnel",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_96cff4fc207b437a88e96c0477c61832",
+   "category": "SPEEDZONE",
+   "x": 5593.7,
+   "z": 1932.0,
+   "names": {
+    "zh": "伊根后街",
+    "tw": "伊根後街",
+    "en": "Ine Backstreet"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_96cff4fc207b437a88e96c0477c61832",
+   "source_name": "Ine Backstreet",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_SPEEDZONE_AmbientGameplayId_a6d36604d6ed45ebbd341892b9402a79",
+   "category": "SPEEDZONE",
+   "x": 5242.3,
+   "z": -5665.5,
+   "names": {
+    "zh": "海岸崖边",
+    "tw": "海岸崖邊",
+    "en": "Coastal Cliffside"
+   },
+   "locale_table": "SpeedZone",
+   "locale_key": "IDS_AmbientGameplayId_a6d36604d6ed45ebbd341892b9402a79",
+   "source_name": "Coastal Cliffside",
+   "source_category": "Speed Zone"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389818_START",
+   "category": "TRAIL",
+   "x": -4164.9,
+   "z": -3402.3,
+   "names": {
+    "zh": "桥下通道",
+    "tw": "橋下穿越道",
+    "en": "Bridge Underpasses"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389818",
+   "source_name": "Bridge Underpasses",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389815_START",
+   "category": "TRAIL",
+   "x": -5555.3,
+   "z": -1763.0,
+   "names": {
+    "zh": "小太刀下坡",
+    "tw": "小太刀下坡",
+    "en": "Kodachi Descent"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389815",
+   "source_name": "Kodachi Descent",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184041aac8a9393c389812_START",
+   "category": "TRAIL",
+   "x": -640.1,
+   "z": 6795.7,
+   "names": {
+    "zh": "那智瀑布",
+    "tw": "那智瀑布",
+    "en": "Nachi Falls"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184041aac8a9393c389812",
+   "source_name": "Nachi Falls",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389811_START",
+   "category": "TRAIL",
+   "x": 3766.7,
+   "z": 7015.7,
+   "names": {
+    "zh": "山区下坡",
+    "tw": "山區下坡",
+    "en": "Mountain Descent"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389811",
+   "source_name": "Mountain Descent",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389814_START",
+   "category": "TRAIL",
+   "x": 2879.5,
+   "z": 3404.3,
+   "names": {
+    "zh": "穿林近道",
+    "tw": "森林近路",
+    "en": "Forest Cut-Through"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389814",
+   "source_name": "Forest Cut-Through",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_ddb3619010dd4d019bf683342410b6f4_START",
+   "category": "TRAIL",
+   "x": -3249.3,
+   "z": -6939.0,
+   "names": {
+    "zh": "海岸下坡",
+    "tw": "海岸下坡",
+    "en": "Coastal Descent"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_ddb3619010dd4d019bf683342410b6f4",
+   "source_name": "Coastal Descent",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389817_START",
+   "category": "TRAIL",
+   "x": 3453.7,
+   "z": -1187.2,
+   "names": {
+    "zh": "索道路段",
+    "tw": "纜車競速",
+    "en": "Ropeway Run"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389817",
+   "source_name": "Ropeway Run",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389816_START",
+   "category": "TRAIL",
+   "x": -2647.9,
+   "z": -298.5,
+   "names": {
+    "zh": "下坂",
+    "tw": "下坂",
+    "en": "Kudarizaka"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389816",
+   "source_name": "Kudarizaka",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389819_START",
+   "category": "TRAIL",
+   "x": 824.6,
+   "z": -1691.3,
+   "names": {
+    "zh": "势均力敌",
+    "tw": "勢均力敵",
+    "en": "On Par"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389819",
+   "source_name": "On Par",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389813_START",
+   "category": "TRAIL",
+   "x": 3391.1,
+   "z": -3743.9,
+   "names": {
+    "zh": "石部海上桥",
+    "tw": "石部海上橋",
+    "en": "Sekibe Kaijo"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389813",
+   "source_name": "Sekibe Kaijo",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389810_START",
+   "category": "TRAIL",
+   "x": 483.8,
+   "z": 7135.8,
+   "names": {
+    "zh": "地平线街道",
+    "tw": "Horizon 街道",
+    "en": "Horizon Kaido"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389810",
+   "source_name": "Horizon Kaido",
+   "source_category": "Trailblazer Start Gate"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_f14ca561705e46c9bef7a3ae58e85abd",
+   "category": "CC_SPRINT",
+   "x": 3566.7,
+   "z": -361.4,
+   "names": {
+    "zh": "风力发电场越野赛",
+    "tw": "風力發電廠越野賽",
+    "en": "Wind Farm Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_f14ca561705e46c9bef7a3ae58e85abd",
+   "source_name": "Wind Farm Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_6ddf4a5353a942519b780aa877fade94",
+   "category": "CC_SPRINT",
+   "x": -2532.1,
+   "z": -1030.2,
+   "names": {
+    "zh": "大佛寺越野赛",
+    "tw": "寺廟越野賽",
+    "en": "Temple Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_6ddf4a5353a942519b780aa877fade94",
+   "source_name": "Temple Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_853bf68902ea47cf9d16ba37d868603d",
+   "category": "CC_CIRCUIT",
+   "x": -7519.4,
+   "z": -2536.1,
+   "names": {
+    "zh": "体育场越野环道赛",
+    "tw": "體育場越野環道",
+    "en": "Stadium Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_853bf68902ea47cf9d16ba37d868603d",
+   "source_name": "Stadium Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_d09eb76ec6f7446db79f78a13b054423",
+   "category": "CC_CIRCUIT",
+   "x": 449.8,
+   "z": -5259.8,
+   "names": {
+    "zh": "城市码头越野环道赛",
+    "tw": "市港口越野環道",
+    "en": "City Docks Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_d09eb76ec6f7446db79f78a13b054423",
+   "source_name": "City Docks Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_a0c3ee64debd430382c63a5bc519f40e",
+   "category": "CC_SPRINT",
+   "x": 2376.3,
+   "z": -4253.2,
+   "names": {
+    "zh": "新宿御苑越野赛",
+    "tw": "新宿御苑越野賽",
+    "en": "Shinjuku Gyoen Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_a0c3ee64debd430382c63a5bc519f40e",
+   "source_name": "Shinjuku Gyoen Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_e551ced8fc7d4cb98112fb33c2ec7e34",
+   "category": "CC_SPRINT",
+   "x": -4898.1,
+   "z": -1229.0,
+   "names": {
+    "zh": "霜山越野赛",
+    "tw": "島之山越野賽",
+    "en": "Shimanoyama Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_e551ced8fc7d4cb98112fb33c2ec7e34",
+   "source_name": "Shimanoyama Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_0606ac39f4c74c8a90048ddfa0e66347",
+   "category": "CC_CIRCUIT",
+   "x": -1435.4,
+   "z": 2473.8,
+   "names": {
+    "zh": "冈城越野环道赛",
+    "tw": "山丘越野環道",
+    "en": "Oka Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_0606ac39f4c74c8a90048ddfa0e66347",
+   "source_name": "Oka Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_dd59030db6db45d48112883f5f63861a",
+   "category": "CC_CIRCUIT",
+   "x": -817.5,
+   "z": 7191.5,
+   "names": {
+    "zh": "雪林越野环道赛",
+    "tw": "雪林越野環道",
+    "en": "Snow Forest Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_dd59030db6db45d48112883f5f63861a",
+   "source_name": "Snow Forest Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_698d7065d59c40b5bb905c64b3a8ddd0",
+   "category": "CC_SPRINT",
+   "x": 2004.2,
+   "z": 6802.4,
+   "names": {
+    "zh": "高城越野赛",
+    "tw": "高城越野賽",
+    "en": "Takashiro Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_698d7065d59c40b5bb905c64b3a8ddd0",
+   "source_name": "Takashiro Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_613bb3eeceb641868afedfcc154f4775",
+   "category": "CC_SPRINT",
+   "x": 2398.0,
+   "z": 4927.6,
+   "names": {
+    "zh": "曾尔高地越野赛",
+    "tw": "曾爾高原越野賽",
+    "en": "Soni Highlands Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_613bb3eeceb641868afedfcc154f4775",
+   "source_name": "Soni Highlands Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_51a7694493d1455f9b2790cb6de90d75",
+   "category": "CC_CIRCUIT",
+   "x": 1062.2,
+   "z": -773.8,
+   "names": {
+    "zh": "鸣尾越野环道赛",
+    "tw": "鳴尾越野環道",
+    "en": "Naruo Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_51a7694493d1455f9b2790cb6de90d75",
+   "source_name": "Naruo Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_8a192ed512084176b0436ec6d6d50a78",
+   "category": "CC_CIRCUIT",
+   "x": -1265.1,
+   "z": -8896.3,
+   "names": {
+    "zh": "南岸越野环道赛",
+    "tw": "南岸越野環道",
+    "en": "Nangan Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_8a192ed512084176b0436ec6d6d50a78",
+   "source_name": "Nangan Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_813c2135837349c68fe1f2612063d101",
+   "category": "CC_SPRINT",
+   "x": -4516.5,
+   "z": -6051.9,
+   "names": {
+    "zh": "伊豆越野赛",
+    "tw": "伊豆越野賽",
+    "en": "Izu Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_813c2135837349c68fe1f2612063d101",
+   "source_name": "Izu Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_75bd34537f864332a77c3e46127d145b",
+   "category": "CC_SPRINT",
+   "x": 3856.4,
+   "z": -805.1,
+   "names": {
+    "zh": "弥彦山越野赛",
+    "tw": "彌彥山越野賽",
+    "en": "Yahikoyama Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_75bd34537f864332a77c3e46127d145b",
+   "source_name": "Yahikoyama Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_f7328c394d0940ab96988d2ea686defd",
+   "category": "CC_CIRCUIT",
+   "x": -2152.5,
+   "z": -4746.7,
+   "names": {
+    "zh": "江户川越野环道赛",
+    "tw": "江戶川越野環道",
+    "en": "Edogawa Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_f7328c394d0940ab96988d2ea686defd",
+   "source_name": "Edogawa Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_b0245ff6e1934d86bdf71921814ea7e0",
+   "category": "CC_SPRINT",
+   "x": 1125.2,
+   "z": 8717.2,
+   "names": {
+    "zh": "瑠璃光寺越野赛",
+    "tw": "瑠璃光寺越野賽",
+    "en": "Ruriko-ji Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_b0245ff6e1934d86bdf71921814ea7e0",
+   "source_name": "Ruriko-ji Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_ee67a4f3a38d41179a3c8e1086bf30a5",
+   "category": "CC_SPRINT",
+   "x": 2028.8,
+   "z": 7581.4,
+   "names": {
+    "zh": "立山高山越野赛",
+    "tw": "立山阿爾卑斯山越野賽",
+    "en": "Tateyama Alpine Cross Country"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_ee67a4f3a38d41179a3c8e1086bf30a5",
+   "source_name": "Tateyama Alpine Cross-Country",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_d85efda9d9af4f5a97ab16a8e85aba91",
+   "category": "CC_CIRCUIT",
+   "x": 4695.7,
+   "z": -5291.7,
+   "names": {
+    "zh": "传奇岛越野环道赛",
+    "tw": "傳奇島越野環道",
+    "en": "Legend Island Cross Country Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_d85efda9d9af4f5a97ab16a8e85aba91",
+   "source_name": "Legend Island Cross-Country Circuit",
+   "source_category": "Cross-Country Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_044e4a114d2c48b9b7ed6c774b96547f",
+   "category": "CC_FINALE",
+   "x": -1777.4,
+   "z": -1222.5,
+   "names": {
+    "zh": "巨人对决赛",
+    "tw": "巨人對決",
+    "en": "The Titan"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_044e4a114d2c48b9b7ed6c774b96547f",
+   "source_name": "The Titan",
+   "source_category": "Cross-Country Event",
+   "icon": "race_titan"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_9ff3673790b5436586a602730d4f9d11",
+   "category": "DIRT_TRAIL",
+   "x": 919.5,
+   "z": -1123.2,
+   "names": {
+    "zh": "机场径道赛",
+    "tw": "機場徑走賽",
+    "en": "Airfield Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_9ff3673790b5436586a602730d4f9d11",
+   "source_name": "Airfield Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_6bbbe023275343339355f6d7aa689c14",
+   "category": "DIRT_CIRCUIT",
+   "x": -4072.6,
+   "z": -4713.5,
+   "names": {
+    "zh": "鲷鱼烧攀爬赛",
+    "tw": "鯛魚燒攀爬賽",
+    "en": "Taiyaki Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_6bbbe023275343339355f6d7aa689c14",
+   "source_name": "Taiyaki Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_244fa272176d4f72ac17b4b4f18ecdab",
+   "category": "DIRT_CIRCUIT",
+   "x": 2455.7,
+   "z": -4912.9,
+   "names": {
+    "zh": "石部攀爬赛",
+    "tw": "石部攀爬賽",
+    "en": "Sekibe Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_244fa272176d4f72ac17b4b4f18ecdab",
+   "source_name": "Sekibe Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_dd4b8e0d6fcb409189bfd7d5fbeadf9b",
+   "category": "DIRT_TRAIL",
+   "x": -2842.4,
+   "z": -3590.6,
+   "names": {
+    "zh": "金阁寺径道赛",
+    "tw": "金閣寺徑走賽",
+    "en": "Kinkaku-ji Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_dd4b8e0d6fcb409189bfd7d5fbeadf9b",
+   "source_name": "Kinkaku-ji Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_885847350dda4df9ba48c4cb41bcabe1",
+   "category": "DIRT_CIRCUIT",
+   "x": -2179.1,
+   "z": -1179.5,
+   "names": {
+    "zh": "地平线攀爬赛",
+    "tw": "地平線攀爬賽",
+    "en": "Chiheisen Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_885847350dda4df9ba48c4cb41bcabe1",
+   "source_name": "Chiheisen Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_152f70b362d7463a863fcad597806fe2",
+   "category": "DIRT_CIRCUIT",
+   "x": -7127.7,
+   "z": -1865.7,
+   "names": {
+    "zh": "地平线体育场攀爬赛",
+    "tw": "Horizon 體育場攀爬賽",
+    "en": "Horizon Stadium Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_152f70b362d7463a863fcad597806fe2",
+   "source_name": "Horizon Stadium Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_6d243ff9308a45ca8409b899415ceee0",
+   "category": "DIRT_TRAIL",
+   "x": -584.3,
+   "z": 4967.8,
+   "names": {
+    "zh": "瀑布径道赛",
+    "tw": "瀑布徑走賽",
+    "en": "Waterfall Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_6d243ff9308a45ca8409b899415ceee0",
+   "source_name": "Waterfall Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_46a7fd65cf66401081dba4af789180f8",
+   "category": "DIRT_CIRCUIT",
+   "x": -814.8,
+   "z": 7571.9,
+   "names": {
+    "zh": "外山攀爬赛",
+    "tw": "外山攀爬賽",
+    "en": "Sotoyama Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_46a7fd65cf66401081dba4af789180f8",
+   "source_name": "Sotoyama Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_828d63aa3142469e800408e03e92ac00",
+   "category": "DIRT_CIRCUIT",
+   "x": 2708.0,
+   "z": 6395.9,
+   "names": {
+    "zh": "弘前攀爬赛",
+    "tw": "弘前攀爬賽",
+    "en": "Hirosaki Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_828d63aa3142469e800408e03e92ac00",
+   "source_name": "Hirosaki Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_e68bf1f8aaf84906a76a81c427612110",
+   "category": "DIRT_TRAIL",
+   "x": 1149.1,
+   "z": 5078.6,
+   "names": {
+    "zh": "高城径道赛",
+    "tw": "高城徑走賽",
+    "en": "Takashiro Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_e68bf1f8aaf84906a76a81c427612110",
+   "source_name": "Takashiro Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_7b1cae7b948243a2b657ca6640f098dc",
+   "category": "DIRT_TRAIL",
+   "x": 2362.5,
+   "z": 3177.7,
+   "names": {
+    "zh": "北部径道赛",
+    "tw": "北部徑走賽",
+    "en": "Hokubu Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_7b1cae7b948243a2b657ca6640f098dc",
+   "source_name": "Hokubu Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_cd7c7c709e994f3d9bb6ebd42f052622",
+   "category": "DIRT_CIRCUIT",
+   "x": -4954.9,
+   "z": -5553.3,
+   "names": {
+    "zh": "河津七泷攀爬赛",
+    "tw": "河津七瀑布攀爬賽",
+    "en": "Kawazu Nanadaru Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_cd7c7c709e994f3d9bb6ebd42f052622",
+   "source_name": "Kawazu Nandaru Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_7b27c6264d694ae3825460bf8ac2f424",
+   "category": "DIRT_CIRCUIT",
+   "x": 2816.4,
+   "z": -197.1,
+   "names": {
+    "zh": "竹林攀爬赛",
+    "tw": "竹林攀爬賽",
+    "en": "Bamboo Forest Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_7b27c6264d694ae3825460bf8ac2f424",
+   "source_name": "Bamboo Forest Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_ce54f8475d914d0987c8b21df4105b6a",
+   "category": "DIRT_CIRCUIT",
+   "x": 5595.3,
+   "z": 1105.9,
+   "names": {
+    "zh": "伊根攀爬赛",
+    "tw": "伊根攀爬賽",
+    "en": "Ine Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_ce54f8475d914d0987c8b21df4105b6a",
+   "source_name": "Ine Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_3ab7e3c77bb14b648ac4bc90ab400220",
+   "category": "DIRT_CIRCUIT",
+   "x": 987.2,
+   "z": 2338.4,
+   "names": {
+    "zh": "向日葵攀爬赛",
+    "tw": "向日葵攀爬賽",
+    "en": "Sunflower Scramble"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_3ab7e3c77bb14b648ac4bc90ab400220",
+   "source_name": "Sunflower Scramble",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_cc5e235122a240489f5e665e74935498",
+   "category": "DIRT_TRAIL",
+   "x": -4221.8,
+   "z": -3118.1,
+   "names": {
+    "zh": "樱花园径道赛",
+    "tw": "櫻桃園徑走賽",
+    "en": "Cherry Field Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_cc5e235122a240489f5e665e74935498",
+   "source_name": "Cherry Field Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_e6d42a46fa0d4c0baf870ea787b69f80",
+   "category": "DIRT_TRAIL",
+   "x": 2950.1,
+   "z": -4063.9,
+   "names": {
+    "zh": "亲不知径道赛",
+    "tw": "親不知徑走賽",
+    "en": "Oyashirazu Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_e6d42a46fa0d4c0baf870ea787b69f80",
+   "source_name": "Oyashirazu Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_fd134598536e4df59868cdc26315115f",
+   "category": "DIRT_TRAIL",
+   "x": 5892.9,
+   "z": 1810.9,
+   "names": {
+    "zh": "伊东径道赛",
+    "tw": "伊東徑走賽",
+    "en": "Ito Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_fd134598536e4df59868cdc26315115f",
+   "source_name": "Ito Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_83c33b7142ed4394a5cfa7b65c2cf17a",
+   "category": "DIRT_TRAIL",
+   "x": 3109.3,
+   "z": 6357.7,
+   "names": {
+    "zh": "糠平径道赛",
+    "tw": "糠平徑走賽",
+    "en": "Nukabira Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_83c33b7142ed4394a5cfa7b65c2cf17a",
+   "source_name": "Nukabira Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_3d997ee1e9b0447583f2f12bb429bf1f",
+   "category": "DIRT_TRAIL",
+   "x": 4204.2,
+   "z": -5586.7,
+   "names": {
+    "zh": "传奇岛径道赛",
+    "tw": "傳奇島徑走賽",
+    "en": "Legend Island Trail"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_3d997ee1e9b0447583f2f12bb429bf1f",
+   "source_name": "Legend Island Trail",
+   "source_category": "Dirt Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_97009217ed134ec79fbbead2f12c7c7c",
+   "category": "DIRT_FINALE",
+   "x": 1885.6,
+   "z": 6075.9,
+   "names": {
+    "zh": "苦行赛",
+    "tw": "苦行賽道",
+    "en": "The Gauntlet"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_97009217ed134ec79fbbead2f12c7c7c",
+   "source_name": "The Gauntlet",
+   "source_category": "Dirt Racing Event",
+   "icon": "race_gauntlet"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_c987ff388d124a3d874d1f379308015e",
+   "category": "DRAG_RACE",
+   "x": -1951.0,
+   "z": -306.2,
+   "names": {
+    "zh": "地平线嘉年华直线加速赛道",
+    "tw": "Horizon 嘉年華直線加速賽",
+    "en": "Horizon Festival Drag Strip"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_c987ff388d124a3d874d1f379308015e",
+   "source_name": "Horizon Festival Drag Strip",
+   "source_category": "Drag Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_ebaecbb56afb4888acb7eab26a958d51",
+   "category": "DRAG_RACE",
+   "x": -969.6,
+   "z": -8624.7,
+   "names": {
+    "zh": "色川航天中心直线加速赛道",
+    "tw": "色川宇宙中心直線加速賽",
+    "en": "Irokawa Space Center Drag Strip"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_ebaecbb56afb4888acb7eab26a958d51",
+   "source_name": "Irokawa Space Centre Drag Strip",
+   "source_category": "Drag Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_2d0349605e4744708b29e37082037cde",
+   "category": "DRAG_RACE",
+   "x": 2976.2,
+   "z": -585.7,
+   "names": {
+    "zh": "伊东机场直线加速赛",
+    "tw": "伊東機場直線加速賽",
+    "en": "Ito Airfield Drag Strip"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_2d0349605e4744708b29e37082037cde",
+   "source_name": "Ito Airfield Drag Strip",
+   "source_category": "Drag Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_d95d70866a804ce6a729ed6a80599bf1",
+   "category": "ROAD_CIRCUIT",
+   "x": 1372.5,
+   "z": 439.2,
+   "names": {
+    "zh": "白川环道赛",
+    "tw": "白川環道",
+    "en": "Shirakawa Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_d95d70866a804ce6a729ed6a80599bf1",
+   "source_name": "Shirakawa Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_ac5b98d865b046ef83071f048671b247",
+   "category": "ROAD_CIRCUIT",
+   "x": 54.8,
+   "z": -6021.4,
+   "names": {
+    "zh": "大黑环道赛",
+    "tw": "大黑環道",
+    "en": "Daikoku Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_ac5b98d865b046ef83071f048671b247",
+   "source_name": "Daikoku Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_aeba3ec518a14a44a51233a75b259441",
+   "category": "ROAD_SPRINT",
+   "x": 189.3,
+   "z": -3738.3,
+   "names": {
+    "zh": "东京铁道冲刺赛",
+    "tw": "東京鐵道衝刺賽",
+    "en": "Tokyo Railway Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_aeba3ec518a14a44a51233a75b259441",
+   "source_name": "Tokyo Railway Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_d7dd3f53187d417b8d4d64d729f838b9",
+   "category": "ROAD_SPRINT",
+   "x": -2125.8,
+   "z": -2396.7,
+   "names": {
+    "zh": "嘉年华冲刺赛",
+    "tw": "嘉年華衝刺賽",
+    "en": "Festival Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_d7dd3f53187d417b8d4d64d729f838b9",
+   "source_name": "Festival Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_b60b936f1ad24a54a58dd9ca49e16452",
+   "category": "ROAD_CIRCUIT",
+   "x": -1891.8,
+   "z": 1435.7,
+   "names": {
+    "zh": "霜山环道赛",
+    "tw": "島之山環道",
+    "en": "Shimanoyama Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_b60b936f1ad24a54a58dd9ca49e16452",
+   "source_name": "Shimanoyama Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_f66b588462e94ad890734feee232f5f6",
+   "category": "ROAD_CIRCUIT",
+   "x": -1369.1,
+   "z": -8524.4,
+   "names": {
+    "zh": "色川环道赛",
+    "tw": "色川環道",
+    "en": "Irokawa Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_f66b588462e94ad890734feee232f5f6",
+   "source_name": "Irokawa Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_9fb1db134b494f3da3836062142c503b",
+   "category": "ROAD_CIRCUIT",
+   "x": -5517.2,
+   "z": 55.6,
+   "names": {
+    "zh": "奈良井宿环道赛",
+    "tw": "奈良井宿環道",
+    "en": "Narai-Juku Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_9fb1db134b494f3da3836062142c503b",
+   "source_name": "Narai-Juku Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_5ac2a75520254939889e4590fea6f62f",
+   "category": "ROAD_SPRINT",
+   "x": -5.6,
+   "z": 4126.9,
+   "names": {
+    "zh": "四季彩冲刺赛",
+    "tw": "四季彩衝刺賽",
+    "en": "Shikisai Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_5ac2a75520254939889e4590fea6f62f",
+   "source_name": "Shikisai Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_9bf8c443546b441bb0d0bc0b410d89f1",
+   "category": "ROAD_SPRINT",
+   "x": 3589.6,
+   "z": 6872.1,
+   "names": {
+    "zh": "维纳斯冲刺赛",
+    "tw": "維納斯衝刺賽",
+    "en": "Venus Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_9bf8c443546b441bb0d0bc0b410d89f1",
+   "source_name": "Venus Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_6a95c7ede672469b9c7d69f96c5f1eef",
+   "category": "ROAD_SPRINT",
+   "x": -3257.9,
+   "z": -7828.5,
+   "names": {
+    "zh": "海岸线冲刺赛",
+    "tw": "海岸線衝刺賽",
+    "en": "Coastline Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_6a95c7ede672469b9c7d69f96c5f1eef",
+   "source_name": "Coastline Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_53d91a983cb54dcf8b50a68f6ef48f38",
+   "category": "ROAD_CIRCUIT",
+   "x": -749.8,
+   "z": -5040.7,
+   "names": {
+    "zh": "电器街环道赛",
+    "tw": "電器街環道",
+    "en": "Electric Town Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_53d91a983cb54dcf8b50a68f6ef48f38",
+   "source_name": "Electric Town Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_0be105ef9c69477b96213bb6d4b3ddbe",
+   "category": "ROAD_SPRINT",
+   "x": 1711.3,
+   "z": -4473.8,
+   "names": {
+    "zh": "萨埵冲刺赛",
+    "tw": "薩埵衝刺賽",
+    "en": "Satta Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_0be105ef9c69477b96213bb6d4b3ddbe",
+   "source_name": "Satta Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_f7faebe3ef93425d83bf65eb8df098dc",
+   "category": "ROAD_CIRCUIT",
+   "x": -1711.5,
+   "z": -4430.6,
+   "names": {
+    "zh": "高速公路环道赛",
+    "tw": "高速公路環道",
+    "en": "Highway Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_f7faebe3ef93425d83bf65eb8df098dc",
+   "source_name": "Highway Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_6c404b5674a6422087aef34beb38cfd9",
+   "category": "ROAD_SPRINT",
+   "x": 4368.7,
+   "z": -2320.9,
+   "names": {
+    "zh": "伊东冲刺赛",
+    "tw": "伊東衝刺賽",
+    "en": "Ito Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_6c404b5674a6422087aef34beb38cfd9",
+   "source_name": "Ito Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_3f75c2bc34264532b8c85528918e62d7",
+   "category": "ROAD_CIRCUIT",
+   "x": 3076.2,
+   "z": 2580.2,
+   "names": {
+    "zh": "北部环道赛",
+    "tw": "北部環道",
+    "en": "Hokubu Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_3f75c2bc34264532b8c85528918e62d7",
+   "source_name": "Hokubu Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_73eb2d4cb36f4ac6a648dc1ab23f4818",
+   "category": "ROAD_SPRINT",
+   "x": -6344.4,
+   "z": -3749.4,
+   "names": {
+    "zh": "霜山冲刺赛",
+    "tw": "島之山衝刺賽",
+    "en": "Shimanoyama Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_73eb2d4cb36f4ac6a648dc1ab23f4818",
+   "source_name": "Shimanoyama Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_e2284f54a04c454aa8b98a0ea50bdee4",
+   "category": "ROAD_CIRCUIT",
+   "x": 2556.0,
+   "z": 4848.5,
+   "names": {
+    "zh": "曾尔环道赛",
+    "tw": "曾爾環道",
+    "en": "Soni Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_e2284f54a04c454aa8b98a0ea50bdee4",
+   "source_name": "Soni Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_c680f9677489417abd26f78c3b5f1c8d",
+   "category": "ROAD_FINALE",
+   "x": 4114.4,
+   "z": -5028.7,
+   "names": {
+    "zh": "歌利亚赛",
+    "tw": "歌利亞",
+    "en": "The Goliath"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_c680f9677489417abd26f78c3b5f1c8d",
+   "source_name": "The Goliath",
+   "source_category": "Road Racing Event",
+   "icon": "race_goliath"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_0d95e95dd7444c468ee800b3ca3bb30c",
+   "category": "ROAD_CIRCUIT",
+   "x": 4346.8,
+   "z": -5585.3,
+   "names": {
+    "zh": "传奇岛环道赛",
+    "tw": "傳奇島環道",
+    "en": "Legend Island Circuit"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_0d95e95dd7444c468ee800b3ca3bb30c",
+   "source_name": "Legend Island Circuit",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_7e1c49f51baa4bd9ad5625b35c937999",
+   "category": "ROAD_SPRINT",
+   "x": 2209.5,
+   "z": -6677.0,
+   "names": {
+    "zh": "海滨公园冲刺赛",
+    "tw": "海濱公園衝刺賽",
+    "en": "Seaside Park Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_7e1c49f51baa4bd9ad5625b35c937999",
+   "source_name": "Seaside Park Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_ef1987c7030e4f79b55a9f3424dcf51d",
+   "category": "ROAD_FINALE",
+   "x": -3844.5,
+   "z": 256.6,
+   "names": {
+    "zh": "迎战巨汉赛",
+    "tw": "迎戰巨漢",
+    "en": "The Colossus"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_ef1987c7030e4f79b55a9f3424dcf51d",
+   "source_name": "The Colossus",
+   "source_category": "Road Racing Event",
+   "icon": "race_colossus"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_c98c836972c346e8adae2c9a82136ffd",
+   "category": "ROAD_SPRINT",
+   "x": -275.0,
+   "z": 6393.3,
+   "names": {
+    "zh": "立山黑部冲刺赛",
+    "tw": "立山黑部衝刺賽",
+    "en": "Tateyama Kurobe Sprint"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_c98c836972c346e8adae2c9a82136ffd",
+   "source_name": "Tateyama Kurobe Sprint",
+   "source_category": "Road Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_d3b1d8adbd6e40cb80927e2d1c2fc17d",
+   "category": "STREET_RACE",
+   "x": -3793.3,
+   "z": -5969.5,
+   "names": {
+    "zh": "彩虹桥下坡赛",
+    "tw": "彩虹大橋下坡賽",
+    "en": "Rainbow Bridge Descent"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_d3b1d8adbd6e40cb80927e2d1c2fc17d",
+   "source_name": "Rainbow Bridge Descent",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_45c696bf4cb44099b048ed7096b40b85",
+   "category": "STREET_RACE",
+   "x": -651.7,
+   "z": -6489.0,
+   "names": {
+    "zh": "大黑追逐赛",
+    "tw": "大黑追逐賽",
+    "en": "Daikoku Chase"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_45c696bf4cb44099b048ed7096b40b85",
+   "source_name": "Daikoku Chase",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_4af3c9aac71e47299dbfb77570820384",
+   "category": "STREET_RACE",
+   "x": 1190.5,
+   "z": -5352.2,
+   "names": {
+    "zh": "东京码头冲锋赛",
+    "tw": "東京港衝鋒賽",
+    "en": "Tokyo City Docks Charge"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_4af3c9aac71e47299dbfb77570820384",
+   "source_name": "Tokyo City Docks Charge",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_890f390d21834a1ca07431c2a221837d",
+   "category": "STREET_RACE",
+   "x": -4510.7,
+   "z": -3470.5,
+   "names": {
+    "zh": "南区追逐赛",
+    "tw": "南方追逐賽",
+    "en": "Minami Chase"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_890f390d21834a1ca07431c2a221837d",
+   "source_name": "Minami Chase",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_36d8da87af9040e39607f6a756acca57",
+   "category": "STREET_RACE",
+   "x": -4009.8,
+   "z": -1633.2,
+   "names": {
+    "zh": "六见爬坡赛",
+    "tw": "松見攀爬賽",
+    "en": "Matsumi Climb"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_36d8da87af9040e39607f6a756acca57",
+   "source_name": "Matsumi Climb",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_b9ec2247a05343968d5f74d6b8ae8e5b",
+   "category": "STREET_RACE",
+   "x": -7132.2,
+   "z": -1031.2,
+   "names": {
+    "zh": "霜山冲锋赛",
+    "tw": "島之山衝鋒賽",
+    "en": "Shimanoyama Charge"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_b9ec2247a05343968d5f74d6b8ae8e5b",
+   "source_name": "Shimanoyama Charge",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_d653bb17869942ddb38c7a28bb2ff9b7",
+   "category": "STREET_RACE",
+   "x": -1823.2,
+   "z": 40.7,
+   "names": {
+    "zh": "嘉年华追逐赛",
+    "tw": "嘉年華追逐賽",
+    "en": "Festival Chase"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_d653bb17869942ddb38c7a28bb2ff9b7",
+   "source_name": "Festival Chase",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_35933de8d1534f58877c80bcdfe620bc",
+   "category": "STREET_RACE",
+   "x": 160.5,
+   "z": 118.1,
+   "names": {
+    "zh": "河流下坡赛",
+    "tw": "河川下坡賽",
+    "en": "River Descent"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_35933de8d1534f58877c80bcdfe620bc",
+   "source_name": "River Descent",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_230e827083474b33a39e255a66d7d5dc",
+   "category": "STREET_RACE",
+   "x": 152.9,
+   "z": -842.8,
+   "names": {
+    "zh": "雪松山道赛",
+    "tw": "雪松之旅",
+    "en": "Cedar Run"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_230e827083474b33a39e255a66d7d5dc",
+   "source_name": "Cedar Run",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_4f11709e90954ba38efa0325854228e6",
+   "category": "STREET_RACE",
+   "x": 3249.8,
+   "z": -633.6,
+   "names": {
+    "zh": "北伊根",
+    "tw": "北伊根",
+    "en": "Kita Ine"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_4f11709e90954ba38efa0325854228e6",
+   "source_name": "Kita Ine",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_e9a4c9bc3c7b4805850575bb9ab58175",
+   "category": "STREET_RACE",
+   "x": 1733.6,
+   "z": 2097.3,
+   "names": {
+    "zh": "向日葵冲锋赛",
+    "tw": "向日葵衝鋒賽",
+    "en": "Sunflower Charge"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_e9a4c9bc3c7b4805850575bb9ab58175",
+   "source_name": "Sunflower Charge",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_4aa62a57fab840a0bbf257133c4205c2",
+   "category": "STREET_RACE",
+   "x": -919.3,
+   "z": 3828.5,
+   "names": {
+    "zh": "那智山道赛",
+    "tw": "那智之旅",
+    "en": "Nachi Run"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_4aa62a57fab840a0bbf257133c4205c2",
+   "source_name": "Nachi Run",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_90ab6d802cac4fe694d1df9a24dbffa8",
+   "category": "STREET_RACE",
+   "x": 1024.8,
+   "z": 4128.4,
+   "names": {
+    "zh": "北部上坡赛",
+    "tw": "北部上坡賽",
+    "en": "Hokubu Ascent"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_90ab6d802cac4fe694d1df9a24dbffa8",
+   "source_name": "Hokubu Ascent",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_97a881b0efdf47609a4829958d0719c2",
+   "category": "STREET_RACE",
+   "x": 3833.9,
+   "z": 4634.0,
+   "names": {
+    "zh": "兴志内村山道赛",
+    "tw": "興志內村之旅",
+    "en": "Okishinaimura Run"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_97a881b0efdf47609a4829958d0719c2",
+   "source_name": "Okishinaimura Run",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_812400ab70ae47bd9ec4f7c5e983c2e6",
+   "category": "STREET_RACE",
+   "x": 3260.2,
+   "z": 7291.9,
+   "names": {
+    "zh": "乘鞍下坡赛",
+    "tw": "乘鞍下坡賽",
+    "en": "Norikura Descent"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_812400ab70ae47bd9ec4f7c5e983c2e6",
+   "source_name": "Norikura Descent",
+   "source_category": "Street Racing Event"
+  },
+  {
+   "id": "EVENT_TIMEATTACK_DisplayName_13272ac27ec34748ac11cb9847fbc221",
+   "category": "TIME_ATTACK",
+   "x": 2498.6,
+   "z": -5042.0,
+   "names": {
+    "zh": "石部计时赛",
+    "tw": "石部計時賽",
+    "en": "Sekibe Time Attack"
+   },
+   "locale_table": "TimeAttack",
+   "locale_key": "IDS_DisplayName_13272ac27ec34748ac11cb9847fbc221",
+   "source_name": "Sekibe Time Attack",
+   "source_category": "Time Attack"
+  },
+  {
+   "id": "EVENT_TIMEATTACK_DisplayName_c04db36897464aa6adc4b8a6cf4f9181",
+   "category": "TIME_ATTACK",
+   "x": 2838.2,
+   "z": 2680.0,
+   "names": {
+    "zh": "北部计时赛",
+    "tw": "北部計時賽",
+    "en": "Hokubu Time Attack"
+   },
+   "locale_table": "TimeAttack",
+   "locale_key": "IDS_DisplayName_c04db36897464aa6adc4b8a6cf4f9181",
+   "source_name": "Hokubu Time Attack",
+   "source_category": "Time Attack"
+  },
+  {
+   "id": "EVENT_TIMEATTACK_DisplayName_1342f4b74bda4605be9528a8f1d4c674",
+   "category": "TIME_ATTACK",
+   "x": 2771.2,
+   "z": 5005.9,
+   "names": {
+    "zh": "曾尔计时赛",
+    "tw": "曾爾計時賽",
+    "en": "Soni Time Attack"
+   },
+   "locale_table": "TimeAttack",
+   "locale_key": "IDS_DisplayName_1342f4b74bda4605be9528a8f1d4c674",
+   "source_name": "Soni Time Attack",
+   "source_category": "Time Attack"
+  },
+  {
+   "id": "EVENT_TIMEATTACK_DisplayName_c9416e3fc01647858403d70d330db88a",
+   "category": "TIME_ATTACK",
+   "x": 4262.8,
+   "z": -5247.1,
+   "names": {
+    "zh": "传奇岛计时赛",
+    "tw": "傳奇島計時賽",
+    "en": "Legend Island Time Attack"
+   },
+   "locale_table": "TimeAttack",
+   "locale_key": "IDS_DisplayName_c9416e3fc01647858403d70d330db88a",
+   "source_name": "Legend Island Time Attack",
+   "source_category": "Time Attack"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_bf4d212c160b476faad6d1d030d135f1",
+   "category": "TOUGE_RACE",
+   "x": -2362.3,
+   "z": -7575.3,
+   "names": {
+    "zh": "箱根七曲",
+    "tw": "箱根七曲",
+    "en": "Hakone Nanamagari"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_bf4d212c160b476faad6d1d030d135f1",
+   "source_name": "Hakone Nanamagari",
+   "source_category": "Touge Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_4f1f6a5efa6542fb98c9ff9effaa4a91",
+   "category": "TOUGE_RACE",
+   "x": -374.0,
+   "z": -1153.8,
+   "names": {
+    "zh": "岚山高雄大道",
+    "tw": "嵐山高雄公園大道",
+    "en": "Arashiyama Takao"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_4f1f6a5efa6542fb98c9ff9effaa4a91",
+   "source_name": "Arashiyama Takao",
+   "source_category": "Touge Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_74c1dec37fa745e4879ce2a6f81a79ea",
+   "category": "TOUGE_RACE",
+   "x": 3558.1,
+   "z": 6076.0,
+   "names": {
+    "zh": "榛名山",
+    "tw": "榛名山",
+    "en": "Mt. Haruna"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_74c1dec37fa745e4879ce2a6f81a79ea",
+   "source_name": "Mt. Haruna",
+   "source_category": "Touge Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_0528012dab2c4f69947ba58d9c019517",
+   "category": "TOUGE_RACE",
+   "x": -103.7,
+   "z": 7108.0,
+   "names": {
+    "zh": "乘鞍天际线公路",
+    "tw": "乘鞍天際公路",
+    "en": "Norikura Skyline"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_0528012dab2c4f69947ba58d9c019517",
+   "source_name": "Norikura Skyline",
+   "source_category": "Touge Racing Event"
+  },
+  {
+   "id": "EVENT_CAREERTRACKINFO_DisplayName_7096bd70f9e84f6b838f4a6fb1da3145",
+   "category": "TOUGE_RACE",
+   "x": -4843.3,
+   "z": -1460.1,
+   "names": {
+    "zh": "磐梯吾妻",
+    "tw": "磐梯吾妻道路",
+    "en": "Bandai Azuma"
+   },
+   "locale_table": "CareerTrackInfo",
+   "locale_key": "IDS_DisplayName_7096bd70f9e84f6b838f4a6fb1da3145",
+   "source_name": "Bandai Azuma",
+   "source_category": "Touge Racing Event"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389810_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": -1635.3,
+   "z": -5581.6,
+   "names": {
+    "zh": "地平线街道",
+    "tw": "Horizon 街道",
+    "en": "Horizon Kaido"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389810",
+   "source_name": "Horizon Kaido Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389811_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": 4853.1,
+   "z": 4128.5,
+   "names": {
+    "zh": "山区下坡",
+    "tw": "山區下坡",
+    "en": "Mountain Descent"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389811",
+   "source_name": "Mountain Descent Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389813_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": 3219.2,
+   "z": -4483.7,
+   "names": {
+    "zh": "石部海上桥",
+    "tw": "石部海上橋",
+    "en": "Sekibe Kaijo"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389813",
+   "source_name": "Sekibe Kaijo Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389814_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": 3466.3,
+   "z": 3080.3,
+   "names": {
+    "zh": "穿林近道",
+    "tw": "森林近路",
+    "en": "Forest Cut-Through"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389814",
+   "source_name": "Forest Cut-Through Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389816_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": -3430.7,
+   "z": -76.1,
+   "names": {
+    "zh": "下坂",
+    "tw": "下坂",
+    "en": "Kudarizaka"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389816",
+   "source_name": "Kudarizaka Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389817_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": 4376.6,
+   "z": -524.7,
+   "names": {
+    "zh": "索道路段",
+    "tw": "纜車競速",
+    "en": "Ropeway Run"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389817",
+   "source_name": "Ropeway Run Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389819_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": 386.8,
+   "z": -1061.1,
+   "names": {
+    "zh": "势均力敌",
+    "tw": "勢均力敵",
+    "en": "On Par"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389819",
+   "source_name": "On Par Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_ddb3619010dd4d019bf683342410b6f4_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": -3150.9,
+   "z": -8017.8,
+   "names": {
+    "zh": "海岸下坡",
+    "tw": "海岸下坡",
+    "en": "Coastal Descent"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_ddb3619010dd4d019bf683342410b6f4",
+   "source_name": "Coastal Descent Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389815_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": -6856.9,
+   "z": -1252.8,
+   "names": {
+    "zh": "小太刀下坡",
+    "tw": "小太刀下坡",
+    "en": "Kodachi Descent"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389815",
+   "source_name": "Kodachi Descent Finish",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184031aac8a9393c389818_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": -3110.7,
+   "z": -3297.5,
+   "names": {
+    "zh": "桥下通道",
+    "tw": "橋下穿越道",
+    "en": "Bridge Underpasses"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184031aac8a9393c389818",
+   "source_name": "Bridge Underpasses Finish Gate",
+   "source_category": "Trailblazer Finish"
+  },
+  {
+   "id": "EVENT_TRAILBLAZER_AmbientGameplayId_737629f10a184041aac8a9393c389812_FINISH",
+   "category": "TRAIL_FINISH",
+   "x": -731.8,
+   "z": 6020.5,
+   "names": {
+    "zh": "那智瀑布",
+    "tw": "那智瀑布",
+    "en": "Nachi Falls"
+   },
+   "locale_table": "Trailblazer",
+   "locale_key": "IDS_AmbientGameplayId_737629f10a184041aac8a9393c389812",
+   "source_name": "Nachi Falls Finish Gate",
+   "source_category": "Trailblazer Finish"
+  }
+ ]
+}
