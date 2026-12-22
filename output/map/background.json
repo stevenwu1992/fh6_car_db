@@ -1,0 +1,111 @@
+{
+  "schema": 2,
+  "label": "官方道路地图",
+  "subtitle": "Brio · 官方道路图 · 夏季",
+  "image": "official-overview-18e438fb39d4.webp",
+  "width": 4320,
+  "height": 5400,
+  "season": "Summer",
+  "roadsBaked": true,
+  "bounds": {
+    "x": 694.0378009592749,
+    "y": 131.3707394514617,
+    "width": 3053.983480535224,
+    "height": 3817.47935066903
+  },
+  "tiles": {
+    "url": "official-18e438fb39d4/{level}-{row}-{col}.avif",
+    "fallbackUrl": "official-18e438fb39d4/{level}-{row}-{col}.webp",
+    "probe": "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKm1kYXQSAAoIGAAGiAhoNCAyFBlHh4Yhh5555oJIAJBBGex24O9g",
+    "size": 512,
+    "gutter": 8,
+    "maxLevel": 4,
+    "levels": [
+      {
+        "width": 270,
+        "height": 338,
+        "rows": 1,
+        "columns": 1
+      },
+      {
+        "width": 540,
+        "height": 675,
+        "rows": 2,
+        "columns": 2
+      },
+      {
+        "width": 1080,
+        "height": 1350,
+        "rows": 3,
+        "columns": 3
+      },
+      {
+        "width": 2160,
+        "height": 2700,
+        "rows": 6,
+        "columns": 5
+      },
+      {
+        "width": 4320,
+        "height": 5400,
+        "rows": 11,
+        "columns": 9
+      }
+    ]
+  },
+  "projection": {
+    "size": 22035,
+    "ox": -12548,
+    "oz": -11281,
+    "logicalPixels": 4096
+  },
+  "source": {
+    "kind": "user-upscaled-official",
+    "file": "VOSR2--20261222225858_00001_.png",
+    "sha256": "fda0bbedb9be12ea716ea6f9d8c007f8259f80752bd70f81ae7a4f9ae429daaf",
+    "bytes": 39301215,
+    "registration": {
+      "source_size": [
+        4320,
+        5400
+      ],
+      "native_size": [
+        8192,
+        8192
+      ],
+      "matches": 3587,
+      "inliers": 3468,
+      "median_native_px": 0.9176849126815796,
+      "p95_native_px": 3.492262125015259,
+      "native_matrix": [
+        [
+          1.4138812409885295,
+          1.249330622522514e-05,
+          1388.0756019185499
+        ],
+        [
+          -1.249330622522514e-05,
+          1.4138812409885295,
+          262.7414789029234
+        ]
+      ],
+      "logical_bounds": {
+        "x": 694.0378009592749,
+        "y": 131.3707394514617,
+        "width": 3053.983480535224,
+        "height": 3817.47935066903
+      },
+      "rotation_degrees": -0.000506275702725089
+    },
+    "editorMetadataRemoved": true
+  },
+  "compression": {
+    "avifQuality": 70,
+    "avifSubsampling": "4:4:4",
+    "webpQuality": 90,
+    "tilesPerFormat": 143,
+    "avifBytes": 5558924,
+    "webpBytes": 8463928,
+    "overviewBytes": 20000
+  }
+}

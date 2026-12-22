@@ -132,8 +132,9 @@ JS = r"""
   function fitCover() {
     if (innerWidth > 820) return;
     var w = stage.clientWidth, h = stage.clientHeight;
-    var s = Math.max(w / 4096, h / 4096);
-    view.k = s; view.x = (w - 4096 * s) / 2; view.y = (h - 4096 * s) / 2;
+    var bounds = typeof MAP_RECT === 'object' ? MAP_RECT : {x:0,y:0,width:4096,height:4096};
+    var s = Math.max(w / bounds.width, h / bounds.height);
+    view.k = s; view.x = (w - bounds.width * s) / 2 - bounds.x * s; view.y = (h - bounds.height * s) / 2 - bounds.y * s;
     draw();
   }
   setTimeout(fitCover, 80);

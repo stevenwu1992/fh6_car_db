@@ -314,7 +314,7 @@ def main() -> None:
     path = ROOT / "data/map_poi.json"
     poi = merge_poi(json.loads(path.read_text(encoding="utf-8")), events)
     write(path, poi)
-    (ROOT / "output/map.html").write_text(render(poi,"fh6_map_summer_4096.webp"),encoding="utf-8")
+    (ROOT / "output/map.html").write_text(render(poi),encoding="utf-8")
     print("Updated map.html; source snapshot and official localization keys saved in data/map_events.json")
     print("Backup:", backup)
 

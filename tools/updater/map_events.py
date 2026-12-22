@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from map_mobile import patch as patch_mobile
+from map_background import LEGACY_IMAGE, load_background
 
 ROOT = Path(__file__).resolve().parents[2]
 EVENTS_PATH = ROOT / "data" / "map_events.json"
@@ -39,8 +40,13 @@ def merge_poi(poi: list, events: dict | None = None) -> list:
     return merged
 
 
-def render(poi: list, img_name: str) -> str:
+def render(poi: list, img_name: str | None = None, *, map_dir: Path | None = None) -> str:
     events = load_events()
+    background = load_background(map_dir)
+    img_name = background.get("image", img_name or LEGACY_IMAGE)
+    roads_path = ROOT / "data/map_roads.json"
+    roads = (json.loads(roads_path.read_text(encoding="utf-8"))
+             if roads_path.exists() and not background.get("roadsBaked") else {"roads": [], "source": {}})
     names = json.loads((ROOT / "data" / "map_names.json").read_text(encoding="utf-8"))
     icons = json.loads((ROOT / "data" / "map_icons.json").read_text(encoding="utf-8"))
     for identity, correction in events.get("native_name_corrections", {}).items():
@@ -58,6 +64,8 @@ def render(poi: list, img_name: str) -> str:
         "__EVENT_CATEGORIES__": events["categories"],
         "__EVENT_POINTS__": metadata,
         "__EVENT_SOURCE__": events["source"],
+        "__MAP_BACKGROUND__": {key: background[key] for key in ("width", "height", "tiles", "season", "bounds", "label", "subtitle", "roadsBaked") if key in background},
+        "__MAP_ROADS__": {key: roads[key] for key in ("roads", "source")},
     }
     html = TEMPLATE.read_text(encoding="utf-8")
     for marker, value in values.items():

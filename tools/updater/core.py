@@ -21,6 +21,7 @@ from typing import Any, Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from map_events import merge_poi as merge_event_poi, render as render_map_html  # noqa: E402
+from map_background import load_background  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output"
@@ -42,6 +43,9 @@ CODE_FILES = [
     "physics_dict.py", "updates_page.py",
     "tools/import_map_events.py", "tools/updater/map_events.py",
     "tools/updater/map_template.html", "tools/updater/map_mobile.py",
+    "tools/import_map_background.py", "tools/updater/map_background.py",
+    "tools/import_map_roads.py",
+    "tools/import_official_map.py",
 ]
 CLASS_ORDER = {0: "D", 1: "C", 2: "B", 3: "A", 4: "S1", 5: "S2", 6: "R", 7: "X"}
 
@@ -568,7 +572,7 @@ def import_thumbnails(folder: Path, ids: list[int], log: Logger = _log_default) 
 
 def _map_html(html: str, poi: list, img_name: str) -> str:
     """保留旧调用接口，使用站内模板，避免同步上游地图时丢失赛事功能。"""
-    return render_map_html(poi, img_name)
+    return render_map_html(poi, img_name, map_dir=OUT / "map")
 
 
 def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any] | None:
@@ -594,15 +598,20 @@ def sync_map(src_dir: Path | None, log: Logger = _log_default) -> dict[str, Any]
 
     dest_dir = OUT / "map"
     dest_dir.mkdir(parents=True, exist_ok=True)
-    img_name = "fh6_map_summer_4096.webp"
-    try:
-        from PIL import Image  # noqa: PLC0415
-        im = Image.open(img_jpg).convert("RGB")
-        im.save(dest_dir / img_name, "WEBP", quality=86, method=6)
-    except Exception:
-        img_name = "fh6_map_summer_4096.jpg"
-        if img_jpg.exists():
-            shutil.copy2(img_jpg, dest_dir / img_name)
+    background = load_background(dest_dir)
+    if background:
+        img_name = background["image"]
+        log(f"  地图：保留{background.get('label', '高清底图')}（{background['width']}×{background['height']}）")
+    else:
+        img_name = "fh6_map_summer_4096.webp"
+        try:
+            from PIL import Image  # noqa: PLC0415
+            im = Image.open(img_jpg).convert("RGB")
+            im.save(dest_dir / img_name, "WEBP", quality=86, method=6)
+        except Exception:
+            img_name = "fh6_map_summer_4096.jpg"
+            if img_jpg.exists():
+                shutil.copy2(img_jpg, dest_dir / img_name)
 
     (OUT / "map.html").write_text(_map_html(html, poi, img_name), encoding="utf-8")
 
@@ -697,7 +706,7 @@ def make_backup(version: str = "", log: Logger = _log_default) -> Path:
             zf.write(SITE_DB, f"output/{SITE_DB.name}")
         for p in (UPDATES_JSON, SITE_META, ACQ_PATCH, MAP_POI,
                   DATA_DIR / "map_events.json", DATA_DIR / "map_names.json",
-                  DATA_DIR / "map_icons.json"):
+                  DATA_DIR / "map_icons.json", DATA_DIR / "map_roads.json"):
             if p.exists():
                 zf.write(p, f"data/{p.name}")
     prune_backups(keep=3)
