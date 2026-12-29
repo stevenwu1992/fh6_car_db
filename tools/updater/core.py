@@ -526,21 +526,6 @@ def _import_new_car_dict(con: sqlite3.Connection, entries: list[dict[str, Any]])
         con.commit()
 
 
-def strip_thumb_shadow(im):
-    """去掉缩略图自带的半透明黑色阴影：alpha 1–179、RGB 暗且近中性的像素置透明。"""
-    px = im.load()
-    w, h = im.size
-    for y in range(h):
-        for x in range(w):
-            r, g, b, a = px[x, y]
-            if 0 < a < 180:
-                mx = r if r >= g and r >= b else (g if g >= b else b)
-                mn = r if r <= g and r <= b else (g if g <= b else b)
-                if mx < 90 and mx - mn < 30:
-                    px[x, y] = (r, g, b, 0)
-    return im
-
-
 def make_thumbnail(src: Path, dest: Path, width: int = 420, quality: int = 80) -> None:
     from PIL import Image  # noqa: PLC0415
 
@@ -552,7 +537,6 @@ def make_thumbnail(src: Path, dest: Path, width: int = 420, quality: int = 80) -
     if im.width > width:
         h = round(im.height * width / im.width)
         im = im.resize((width, h), Image.LANCZOS)
-    im = strip_thumb_shadow(im)
     dest.parent.mkdir(parents=True, exist_ok=True)
     im.save(dest, "WEBP", quality=quality, method=6)
 
