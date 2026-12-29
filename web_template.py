@@ -234,6 +234,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   #clsBtn.on{background:var(--cc,var(--ink));color:var(--ct,#fff);border-color:transparent}
   #clsBtn.on .dot{background:currentColor}
   #clsMenu{position:fixed;z-index:120}
+  .clsmenu .altnote{margin:4px 10px 8px;font-size:11px;line-height:1.6;color:var(--steel)}
+  .clsmenu .gi.altgrp i{display:block;font-style:normal;font-size:10px;color:var(--steel);font-weight:400;margin-top:2px}
   #clsMenu.open{display:block}
   .clsmenu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:236px;max-height:340px;overflow:auto;
     background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);
@@ -1064,7 +1066,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hero-acts{margin-top:14px}
     .hero-acts .btn{width:100%;justify-content:center;height:44px}
     .hero-acts .btn--ghost{display:none}
-    .hero-acts .btn.mapbtn,.hero-acts .btn.engbtn{display:inline-flex}
+    .hero-acts .btn.mapbtn,.hero-acts .btn.engbtn,.hero-acts .btn.tourbtn{display:inline-flex}
     /* 网站说明是声明入口，手机上也要留着；并排比对仍隐藏 */
     .hero-acts #heroAbout{display:inline-flex;width:auto;height:38px;padding:0 16px;margin-top:2px}
     .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px;padding-top:12px}
@@ -1230,7 +1232,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <a class="btn btn--solid" href="#catalogue">浏览全部车辆
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <button class="btn btn--ghost" id="heroCompare">并排比对</button>
+      <button class="btn btn--ghost tourbtn" id="heroTour">使用引导</button>
       <button class="btn btn--ghost" id="heroAbout">网站说明</button>
       <a class="btn btn--ghost mapbtn" href="map.html">点位地图</a>
       <a class="btn btn--ghost engbtn" href="engines.html">引擎目录</a>
@@ -1764,7 +1766,8 @@ const clsClasses = Object.keys(CLASS).filter(c => cars.some(x => x.cls === c));
 const grpOfCls = c => TIER_GROUPS.filter(g => g.split(/\s+/)[0] === c);
 
 function buildClsMenu() {
-  const rows = [`<button class="all" data-cls="" data-grp="">全部等级</button>`];
+  const rows = [`<button class="all" data-cls="" data-grp="">全部等级</button>`,
+    `<button class="all nonstock" type="button">非原厂组别 · 仅 Meta 车型 →</button>`];
   clsClasses.forEach(c => {
     const groups = grpOfCls(c);
     if (!groups.length) {
@@ -1819,8 +1822,24 @@ $("driftBtn").onclick = e => {
   $("clsDD").classList.remove("open");
 };
 $("clsMenu").addEventListener("click", e => {
+  const ns = e.target.closest(".nonstock");
+  if (ns) { e.stopPropagation(); $("clsMenu").innerHTML = buildNonStockMenu(); return; }
+  const back = e.target.closest(".clsBack");
+  if (back) { e.stopPropagation(); $("clsMenu").innerHTML = CLS_MENU_HOME; return; }
+  const alt = e.target.closest(".altgrp");
+  if (alt) {
+    const prevT = S.tgrp;
+    S.cls = alt.dataset.cls; S.tgrp = alt.dataset.grp || ""; S.metaOnly = true;
+    $("clsLbl").textContent = `${S.tgrp} · Meta`;
+    $("clsBtn").style.setProperty("--cc", ccOf(S.cls));
+    $("clsBtn").classList.add("on");
+    closeDD();
+    if (prevT !== S.tgrp) { renderGallery(); refreshCardBadges(); } else apply();
+    return;
+  }
   const b = e.target.closest("[data-cls]"); if (!b) return;
   const prevTgrp = S.tgrp;
+  S.metaOnly = false;
   S.cls = b.dataset.cls; S.tgrp = b.dataset.grp || "";
   const lbl = S.tgrp || (S.cls ? `${S.cls} 级（原厂）` : "全部等级");
   $("clsLbl").textContent = lbl;
@@ -2258,6 +2277,7 @@ function buildTable(force) {
     if (!mode || !list.length) { TROWS.push({ c, e: null }); return; }
     list.forEach(e => {
       if (S.tgrp && TIER_GROUPS[e[1]] !== S.tgrp) return;
+      if (S.metaOnly && e[0] > 1) return;
       TROWS.push({ c, e });
     });
   });
@@ -2346,6 +2366,10 @@ function matches(c) {
   if (S.fav && MY.garage.get(String(c.id)) !== "favorite") return false;  // 只看收藏
   /* 选了具体组别时只按组别筛（车子的原厂等级可能与该组别不同） */
   if (S.tgrp) { if (!carGroups(c).includes(S.tgrp)) return false; }
+  if (S.metaOnly) {
+    const list = TIER[String(c.id)] || [];
+    if (!list.some(([ti, gi]) => TIER_GROUPS[gi] === S.tgrp && ti <= 1)) return false;
+  }
   else if (S.cls && c.cls !== S.cls) return false;
   if (S.drift && effDrift(c) !== S.drift) return false;
   if (S.ctry && String(c.ctry) !== S.ctry) return false;
@@ -2407,7 +2431,7 @@ function apply() {
   if (active) {
     const bits = [];
     if (q) bits.push(`“${esc(q)}”`);
-    if (S.tgrp) bits.push(S.tgrp); else if (S.cls) bits.push(`${S.cls} 级（原厂等级）`);
+    if (S.tgrp) bits.push(S.tgrp + (S.metaOnly ? " · 仅 Meta 车型" : "")); else if (S.cls) bits.push(`${S.cls} 级（原厂等级）`);
     if (S.drift) bits.push(`漂移 ${S.drift}`);
     if (S.drv) bits.push(`${DRIVE_LABEL[S.drv] || S.drv} ${S.drv}`);
     if (S.place) bits.push(placeCode(+S.place));
@@ -2428,12 +2452,15 @@ function apply() {
 }
 
 function clearFilters() {
-  S.q = ""; S.cls = ""; S.tgrp = ""; S.drift = ""; S.drv = ""; S.place = ""; S.brand = ""; S.ctry = ""; S.bk = ""; S.acq = ""; S.eng = ""; S.engName = "";
+  S.q = ""; S.cls = ""; S.tgrp = ""; S.metaOnly = false; S.drift = ""; S.drv = ""; S.place = ""; S.brand = ""; S.ctry = ""; S.bk = ""; S.acq = ""; S.eng = ""; S.engName = "";
   S.wide = false; $("fWide").checked = false;
   S.fav = false; $("fFav").checked = false;
   $("q").value = ""; $("fDrv").value = ""; $("fPlace").value = ""; $("fBrand").value = ""; $("fCtry").value = "";
   $("fBk").value = ""; $("fAcq").value = "";
   [...chips.children].forEach((x, i) => x.classList.toggle("on", i === 0));
+  $("clsLbl").textContent = "全部等级";
+  $("clsBtn").classList.remove("on");
+  $("clsBtn").style.setProperty("--cc", "var(--ink)");
   apply();
 }
 $("clearFilters").onclick = clearFilters;
@@ -3228,11 +3255,11 @@ function openCompare() {
   document.body.style.overflow = "hidden";
 }
 $("btnCompare").onclick = openCompare;
-$("heroCompare").onclick = () => {
+$("heroTour").onclick = () => startTour();
+$("navCompare").onclick = () => {
   if (S.sel.size >= 2) openCompare();
   else { document.getElementById("catalogue").scrollIntoView({behavior: "smooth"}); }
 };
-$("navCompare").onclick = () => $("heroCompare").click();
 $("btnCmpClose").onclick = () => { $("cmp").classList.remove("on"); document.body.style.overflow = ""; };
 $("cmpZoomIn").onclick = () => setCmpZoom(CMP_ZOOM + 0.1);
 $("cmpZoomOut").onclick = () => setCmpZoom(CMP_ZOOM - 0.1);
@@ -3872,6 +3899,7 @@ function placeClsMenu() {
     const open = dd.classList.contains("open");
     menu.classList.toggle("open", open);
     if (open) placeClsMenu();
+    else if (typeof CLS_MENU_HOME !== "undefined") menu.innerHTML = CLS_MENU_HOME;
   }).observe(dd, { attributes: true, attributeFilter: ["class"] });
   addEventListener("scroll", () => { if (dd.classList.contains("open")) placeClsMenu(); }, { passive: true });
   addEventListener("resize", () => { if (dd.classList.contains("open")) placeClsMenu(); });
@@ -3911,6 +3939,24 @@ document.addEventListener("click", e => {
   document.querySelectorAll("#dBody .kv.show-desc").forEach(x => { if (x !== kv) x.classList.remove("show-desc"); });
   kv.classList.toggle("show-desc");
 });
+
+/* ── 非原厂组别（仅 Meta）：等级菜单第二页 ── */
+let CLS_MENU_HOME = $("clsMenu").innerHTML;
+function buildNonStockMenu() {
+  let out = `<button class="all clsBack" type="button">← 返回等级 / 原厂组别</button>
+    <div class="gh" style="--cc:var(--accent)">非原厂组别</div>
+    <p class="altnote">只筛选该线上组别内强度为 <b>Meta+ / Meta</b> 的车辆</p>`;
+  clsClasses.forEach(c => {
+    const items = grpOfCls(c).map(g => {
+      const n = cars.filter(car => (TIER[String(car.id)] || []).some(([ti, gi]) => TIER_GROUPS[gi] === g && ti <= 1)).length;
+      if (!n) return "";
+      return `<button class="gi altgrp" type="button" data-cls="${c}" data-grp="${esc(g)}" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
+        <span class="dot"></span><span>${esc(g)}<i>${n} 台 Meta</i></span></button>`;
+    }).join("");
+    if (items) out += `<div class="gh" style="--cc:${ccOf(c)}">${c} 级</div>` + items;
+  });
+  return out;
+}
 
 /* ── 功能引导：聚光灯 + 上一步/下一步 ── */
 const TOUR_KEY = "fh6.tour.v1";
@@ -3999,8 +4045,24 @@ const TOUR_STEPS = [
       (tourAdded || []).forEach(id => { if (!tourPrevSel || !tourPrevSel.has(id)) toggleSel(id, false); });
       tourAdded = [];
     }
+  },
+  {
+    title: "引擎目录",
+    text: "点「引擎目录」进入独立引擎库：713 个引擎、原厂安装/可改装车辆数，支持搜索；点「查看车辆」会跳回首页并自动筛出所有能装该引擎的车。",
+    target: () => tourFindLink("engines.html"),
+    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(360); }
+  },
+  {
+    title: "点位地图",
+    text: "点「点位地图」进入 FH6 世界互动地图：875 个地标/赛事/挑战点，支持三语名称搜索、分类开关与缩放，点右上角可返回车辆索引。",
+    target: () => tourFindLink("map.html"),
+    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(320); }
   }
 ];
+function tourFindLink(href) {
+  const els = [...document.querySelectorAll(`a[href="${href}"]`)].filter(tourTargetVisible);
+  return els.find(e => e.closest(".hero-acts")) || els.find(e => e.closest(".nav-links")) || els[0] || null;
+}
 let tourPrevGroup = null, tourPrevSel = null, tourAdded = [];
 
 function positionTour(el) {
