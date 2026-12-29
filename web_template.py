@@ -1153,7 +1153,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .tour.on{display:block}
   .tour-hole{position:fixed;left:0;top:0;width:0;height:0;border-radius:10px;pointer-events:none;z-index:501;
     box-shadow:0 0 0 9999px rgba(8,8,12,.66),0 0 0 2px var(--accent);
-    transition:left .2s ease,top .2s ease,width .2s ease,height .2s ease}
+    will-change:left,top,width,height}  /* 不要过渡：切步骤立即到位 */
   .tour-pop{position:fixed;z-index:502;width:min(380px,calc(100vw - 24px));padding:15px 17px;border-radius:12px;
     background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
   .tour-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--steel)}
@@ -3933,9 +3933,9 @@ const TOUR_STEPS = [
       closeModals(); closeCar();
       if (S.view !== "gallery") setView("gallery");
       $("clsBtn").scrollIntoView({ block: "center" });
-      await tourWait(260);
+      await tourWait(110);
       if (!$("clsDD").classList.contains("open")) $("clsBtn").click();
-      await tourWait(80);
+      await tourWait(30);
       placeClsMenu();
     },
     after: () => { $("clsDD").classList.remove("open"); $("clsBtn").setAttribute("aria-expanded", "false"); }
@@ -3948,15 +3948,15 @@ const TOUR_STEPS = [
       closeModals(); closeCar();
       if (S.view !== "gallery") setView("gallery");
       $("clsBtn").scrollIntoView({ block: "center" });
-      await tourWait(260);
+      await tourWait(110);
       if (!$("clsDD").classList.contains("open")) $("clsBtn").click();
-      await tourWait(140);
+      await tourWait(50);
       placeClsMenu();
       // 滚到线上组别示例附近，方便对照文案
       const menu = $("clsMenu");
       const grp = [...menu.querySelectorAll(".gi[data-grp]")].find(b => b.dataset.grp === "A 700公路");
       if (grp) menu.scrollTop = Math.max(0, grp.offsetTop - menu.clientHeight / 2);
-      await tourWait(120);
+      await tourWait(40);
     },
     after: () => { closeDD(); $("clsBtn").setAttribute("aria-expanded", "false"); }
   },
@@ -3970,7 +3970,7 @@ const TOUR_STEPS = [
       const b = document.querySelector('#groupBy [data-g="tier"]');
       if (b && S.group !== "tier") b.click();
       $("catalogue").scrollIntoView({ block: "start" });
-      await tourWait(320);
+      await tourWait(80);
     },
     after: () => {
       const b = tourPrevGroup && document.querySelector(`#groupBy [data-g="${tourPrevGroup}"]`);
@@ -3985,11 +3985,11 @@ const TOUR_STEPS = [
     before: async () => {
       closeModals(); closeCar();
       openCar(247);
-      await tourWait(420);
+      await tourWait(110);
       const el = [...document.querySelectorAll("#dBody .kv[title]")].find(x => x.title && x.title.length > 6 && tourTargetVisible(x));
       TOUR_STEPS[2]._el = el || document.querySelector("#dBody .kv");
       if (TOUR_STEPS[2]._el) TOUR_STEPS[2]._el.scrollIntoView({ block: "center" });
-      await tourWait(320);
+      await tourWait(80);
     },
     after: () => { closeCar(); }
   },
@@ -4000,10 +4000,10 @@ const TOUR_STEPS = [
     before: async () => {
       closeModals(); closeCar();
       $("catalogue").scrollIntoView({ block: "start" });
-      await tourWait(320);
+      await tourWait(80);
       const el = [...document.querySelectorAll("#gallery .car-add")].find(tourTargetVisible);
       if (el) el.scrollIntoView({ block: "center" });
-      await tourWait(260);
+      await tourWait(110);
     }
   },
   {
@@ -4016,7 +4016,7 @@ const TOUR_STEPS = [
       picks.forEach(id => toggleSel(id, true));
       tourAdded = picks;
       $("selbar").classList.add("on");
-      await tourWait(260);
+      await tourWait(110);
     },
     after: () => {
       (tourAdded || []).forEach(id => { if (!tourPrevSel || !tourPrevSel.has(id)) toggleSel(id, false); });
@@ -4027,13 +4027,13 @@ const TOUR_STEPS = [
     title: "引擎目录",
     text: "点「引擎目录」进入独立引擎库：713 个引擎、原厂安装/可改装车辆数，支持搜索；点「查看车辆」会跳回首页并自动筛出所有能装该引擎的车。",
     target: () => tourFindLink("engines.html"),
-    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(360); }
+    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(80); }
   },
   {
     title: "点位地图",
     text: "点「点位地图」进入 FH6 世界互动地图：875 个地标/赛事/挑战点，支持三语名称搜索、分类开关与缩放，点右上角可返回车辆索引。",
     target: () => tourFindLink("map.html"),
-    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(320); }
+    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(80); }
   }
 ];
 function tourFindLink(href) {
@@ -4080,11 +4080,13 @@ async function tourShow(i) {
   $("tourText").textContent = st.text;
   $("tourPrev").disabled = i === 0;
   $("tourNext").textContent = i === TOUR_STEPS.length - 1 ? "完成" : "下一步";
+  $("tourHole").style.opacity = "0";
   if (st.before) { try { await st.before(); } catch (e) {} }
-  await tourWait(180);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   document.querySelectorAll("[data-tour]").forEach(x => x.removeAttribute("data-tour"));
   const el = typeof st.target === "function" ? st.target() : document.querySelector(st.target);
   positionTour(el && tourTargetVisible(el) ? el : null);
+  $("tourHole").style.opacity = "1";
   if (el && tourTargetVisible(el)) el.setAttribute("data-tour", "1");
 }
 
