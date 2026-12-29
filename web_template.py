@@ -231,7 +231,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   #clsBtn::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:currentColor;
     margin-top:3px;opacity:.55}
   #clsBtn .dot{width:7px;height:7px;border-radius:50%;background:var(--cc,var(--steel));flex:none}
-  #clsBtn.on{background:var(--cc,var(--ink));color:var(--ct,#fff);border-color:transparent}
+  #clsBtn.on{background:var(--cc,var(--ink));color:var(--ct,var(--paper));border-color:transparent}
   #clsBtn.on .dot{background:currentColor}
   #clsMenu{position:fixed;z-index:120}
   #clsMenu.open{display:block}
@@ -1826,6 +1826,7 @@ $("clsMenu").addEventListener("click", e => {
   $("clsLbl").textContent = lbl;
   const cc = S.cls ? ccOf(S.cls) : "var(--ink)";
   $("clsBtn").style.setProperty("--cc", cc);
+  $("clsBtn").style.setProperty("--ct", S.cls ? "#fff" : "var(--paper)");
   $("clsBtn").classList.toggle("on", !!S.cls);
   closeDD();
   if (prevTgrp !== S.tgrp) { renderGallery(); refreshCardBadges(); }
@@ -2437,6 +2438,7 @@ function clearFilters() {
   $("clsLbl").textContent = "全部等级";
   $("clsBtn").classList.remove("on");
   $("clsBtn").style.setProperty("--cc", "var(--ink)");
+  $("clsBtn").style.setProperty("--ct", "var(--paper)");
   apply();
 }
 $("clearFilters").onclick = clearFilters;
