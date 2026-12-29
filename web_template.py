@@ -234,8 +234,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   #clsBtn.on{background:var(--cc,var(--ink));color:var(--ct,#fff);border-color:transparent}
   #clsBtn.on .dot{background:currentColor}
   #clsMenu{position:fixed;z-index:120}
-  .clsmenu .altnote{margin:4px 10px 8px;font-size:11px;line-height:1.6;color:var(--steel)}
-  .clsmenu .gi.altgrp i{display:block;font-style:normal;font-size:10px;color:var(--steel);font-weight:400;margin-top:2px}
   #clsMenu.open{display:block}
   .clsmenu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:236px;max-height:340px;overflow:auto;
     background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);
@@ -1766,8 +1764,7 @@ const clsClasses = Object.keys(CLASS).filter(c => cars.some(x => x.cls === c));
 const grpOfCls = c => TIER_GROUPS.filter(g => g.split(/\s+/)[0] === c);
 
 function buildClsMenu() {
-  const rows = [`<button class="all" data-cls="" data-grp="">全部等级</button>`,
-    `<button class="all nonstock" type="button">非原厂组别 · 仅 Meta 车型 →</button>`];
+  const rows = [`<button class="all" data-cls="" data-grp="">全部等级</button>`];
   clsClasses.forEach(c => {
     const groups = grpOfCls(c);
     if (!groups.length) {
@@ -1822,24 +1819,8 @@ $("driftBtn").onclick = e => {
   $("clsDD").classList.remove("open");
 };
 $("clsMenu").addEventListener("click", e => {
-  const ns = e.target.closest(".nonstock");
-  if (ns) { e.stopPropagation(); $("clsMenu").innerHTML = buildNonStockMenu(); return; }
-  const back = e.target.closest(".clsBack");
-  if (back) { e.stopPropagation(); $("clsMenu").innerHTML = CLS_MENU_HOME; return; }
-  const alt = e.target.closest(".altgrp");
-  if (alt) {
-    const prevT = S.tgrp;
-    S.cls = alt.dataset.cls; S.tgrp = alt.dataset.grp || ""; S.metaOnly = true;
-    $("clsLbl").textContent = `${S.tgrp} · Meta`;
-    $("clsBtn").style.setProperty("--cc", ccOf(S.cls));
-    $("clsBtn").classList.add("on");
-    closeDD();
-    if (prevT !== S.tgrp) { renderGallery(); refreshCardBadges(); } else apply();
-    return;
-  }
   const b = e.target.closest("[data-cls]"); if (!b) return;
   const prevTgrp = S.tgrp;
-  S.metaOnly = false;
   S.cls = b.dataset.cls; S.tgrp = b.dataset.grp || "";
   const lbl = S.tgrp || (S.cls ? `${S.cls} 级（原厂）` : "全部等级");
   $("clsLbl").textContent = lbl;
@@ -2277,7 +2258,6 @@ function buildTable(force) {
     if (!mode || !list.length) { TROWS.push({ c, e: null }); return; }
     list.forEach(e => {
       if (S.tgrp && TIER_GROUPS[e[1]] !== S.tgrp) return;
-      if (S.metaOnly && e[0] > 1) return;
       TROWS.push({ c, e });
     });
   });
@@ -2366,10 +2346,6 @@ function matches(c) {
   if (S.fav && MY.garage.get(String(c.id)) !== "favorite") return false;  // 只看收藏
   /* 选了具体组别时只按组别筛（车子的原厂等级可能与该组别不同） */
   if (S.tgrp) { if (!carGroups(c).includes(S.tgrp)) return false; }
-  if (S.metaOnly) {
-    const list = TIER[String(c.id)] || [];
-    if (!list.some(([ti, gi]) => TIER_GROUPS[gi] === S.tgrp && ti <= 1)) return false;
-  }
   else if (S.cls && c.cls !== S.cls) return false;
   if (S.drift && effDrift(c) !== S.drift) return false;
   if (S.ctry && String(c.ctry) !== S.ctry) return false;
@@ -2431,7 +2407,7 @@ function apply() {
   if (active) {
     const bits = [];
     if (q) bits.push(`“${esc(q)}”`);
-    if (S.tgrp) bits.push(S.tgrp + (S.metaOnly ? " · 仅 Meta 车型" : "")); else if (S.cls) bits.push(`${S.cls} 级（原厂等级）`);
+    if (S.tgrp) bits.push(S.tgrp); else if (S.cls) bits.push(`${S.cls} 级（原厂等级）`);
     if (S.drift) bits.push(`漂移 ${S.drift}`);
     if (S.drv) bits.push(`${DRIVE_LABEL[S.drv] || S.drv} ${S.drv}`);
     if (S.place) bits.push(placeCode(+S.place));
@@ -2452,7 +2428,7 @@ function apply() {
 }
 
 function clearFilters() {
-  S.q = ""; S.cls = ""; S.tgrp = ""; S.metaOnly = false; S.drift = ""; S.drv = ""; S.place = ""; S.brand = ""; S.ctry = ""; S.bk = ""; S.acq = ""; S.eng = ""; S.engName = "";
+  S.q = ""; S.cls = ""; S.tgrp = ""; S.drift = ""; S.drv = ""; S.place = ""; S.brand = ""; S.ctry = ""; S.bk = ""; S.acq = ""; S.eng = ""; S.engName = "";
   S.wide = false; $("fWide").checked = false;
   S.fav = false; $("fFav").checked = false;
   $("q").value = ""; $("fDrv").value = ""; $("fPlace").value = ""; $("fBrand").value = ""; $("fCtry").value = "";
@@ -3899,7 +3875,6 @@ function placeClsMenu() {
     const open = dd.classList.contains("open");
     menu.classList.toggle("open", open);
     if (open) placeClsMenu();
-    else if (typeof CLS_MENU_HOME !== "undefined") menu.innerHTML = CLS_MENU_HOME;
   }).observe(dd, { attributes: true, attributeFilter: ["class"] });
   addEventListener("scroll", () => { if (dd.classList.contains("open")) placeClsMenu(); }, { passive: true });
   addEventListener("resize", () => { if (dd.classList.contains("open")) placeClsMenu(); });
@@ -3940,24 +3915,6 @@ document.addEventListener("click", e => {
   kv.classList.toggle("show-desc");
 });
 
-/* ── 非原厂组别（仅 Meta）：等级菜单第二页 ── */
-let CLS_MENU_HOME = $("clsMenu").innerHTML;
-function buildNonStockMenu() {
-  let out = `<button class="all clsBack" type="button">← 返回等级 / 原厂组别</button>
-    <div class="gh" style="--cc:var(--accent)">非原厂组别</div>
-    <p class="altnote">只筛选该线上组别内强度为 <b>Meta+ / Meta</b> 的车辆</p>`;
-  clsClasses.forEach(c => {
-    const items = grpOfCls(c).map(g => {
-      const n = cars.filter(car => (TIER[String(car.id)] || []).some(([ti, gi]) => TIER_GROUPS[gi] === g && ti <= 1)).length;
-      if (!n) return "";
-      return `<button class="gi altgrp" type="button" data-cls="${c}" data-grp="${esc(g)}" style="--cc:${ccOf(c)};--ct:${ctOf(c)}">
-        <span class="dot"></span><span>${esc(g)}<i>${n} 台 Meta</i></span></button>`;
-    }).join("");
-    if (items) out += `<div class="gh" style="--cc:${ccOf(c)}">${c} 级</div>` + items;
-  });
-  return out;
-}
-
 /* ── 功能引导：聚光灯 + 上一步/下一步 ── */
 const TOUR_KEY = "fh6.tour.v1";
 let tourIdx = 0, tourActive = false;
@@ -3984,8 +3941,8 @@ const TOUR_STEPS = [
     after: () => { $("clsDD").classList.remove("open"); $("clsBtn").setAttribute("aria-expanded", "false"); }
   },
   {
-    title: "非原厂组别 · 找 Meta 轮椅车",
-    text: "点击「非原厂组别」，例如选「A 700公路」：只会筛选该线上组别里强度为 Meta+ / Meta 的车型，方便你快速找到适合自己上分的轮椅车。",
+    title: "非原厂组别：按线上强度筛选",
+    text: "「原厂等级」下面是线上组别（如 A 700公路、S1 800公路）。点击这些非原厂组别时，只会筛选该组别里有线上强度的车型（Meta+、Meta、T0.5…），没有线上强度的车不会出现在结果里。",
     target: () => $("clsMenu"),
     before: async () => {
       closeModals(); closeCar();
@@ -3993,10 +3950,13 @@ const TOUR_STEPS = [
       $("clsBtn").scrollIntoView({ block: "center" });
       await tourWait(260);
       if (!$("clsDD").classList.contains("open")) $("clsBtn").click();
-      await tourWait(120);
-      $("clsMenu").innerHTML = buildNonStockMenu();
+      await tourWait(140);
       placeClsMenu();
-      await tourWait(150);
+      // 滚到线上组别示例附近，方便对照文案
+      const menu = $("clsMenu");
+      const grp = [...menu.querySelectorAll(".gi[data-grp]")].find(b => b.dataset.grp === "A 700公路");
+      if (grp) menu.scrollTop = Math.max(0, grp.offsetTop - menu.clientHeight / 2);
+      await tourWait(120);
     },
     after: () => { closeDD(); $("clsBtn").setAttribute("aria-expanded", "false"); }
   },
