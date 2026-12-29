@@ -3984,6 +3984,23 @@ const TOUR_STEPS = [
     after: () => { $("clsDD").classList.remove("open"); $("clsBtn").setAttribute("aria-expanded", "false"); }
   },
   {
+    title: "非原厂组别 · 找 Meta 轮椅车",
+    text: "点击「非原厂组别」，例如选「A 700公路」：只会筛选该线上组别里强度为 Meta+ / Meta 的车型，方便你快速找到适合自己上分的轮椅车。",
+    target: () => $("clsMenu"),
+    before: async () => {
+      closeModals(); closeCar();
+      if (S.view !== "gallery") setView("gallery");
+      $("clsBtn").scrollIntoView({ block: "center" });
+      await tourWait(260);
+      if (!$("clsDD").classList.contains("open")) $("clsBtn").click();
+      await tourWait(120);
+      $("clsMenu").innerHTML = buildNonStockMenu();
+      placeClsMenu();
+      await tourWait(150);
+    },
+    after: () => { closeDD(); $("clsBtn").setAttribute("aria-expanded", "false"); }
+  },
+  {
     title: "查找 Meta 车辆",
     text: "把「分组」切到「强度分级」：车辆会按 Meta+、Meta、T0.5、T1… 分段显示，直接找到该强度段的全部车辆；点进详情还能看到它在各线上组别的强度。",
     target: () => document.querySelector('#groupBy [data-g="tier"]'),
