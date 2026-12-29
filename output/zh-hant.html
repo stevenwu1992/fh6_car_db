@@ -220,8 +220,10 @@
   #clsBtn::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:currentColor;
     margin-top:3px;opacity:.55}
   #clsBtn .dot{width:7px;height:7px;border-radius:50%;background:var(--cc,var(--steel));flex:none}
-  #clsBtn.on{background:var(--cc,var(--ink));color:var(--ct,#fff);border-color:transparent}
+  #clsBtn.on{background:var(--cc,var(--ink));color:var(--ct,var(--paper));border-color:transparent}
   #clsBtn.on .dot{background:currentColor}
+  #clsMenu{position:fixed;z-index:120}
+  #clsMenu.open{display:block}
   .clsmenu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:236px;max-height:340px;overflow:auto;
     background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);
     box-shadow:0 14px 34px var(--shadow);padding:6px;display:none}
@@ -1051,7 +1053,7 @@
     .hero-acts{margin-top:14px}
     .hero-acts .btn{width:100%;justify-content:center;height:44px}
     .hero-acts .btn--ghost{display:none}
-    .hero-acts .btn.mapbtn,.hero-acts .btn.engbtn{display:inline-flex}
+    .hero-acts .btn.mapbtn,.hero-acts .btn.engbtn,.hero-acts .btn.tourbtn{display:inline-flex}
     /* 網站說明是聲明入口，手機上也要留着；並排比對仍隱藏 */
     .hero-acts #heroAbout{display:inline-flex;width:auto;height:38px;padding:0 16px;margin-top:2px}
     .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px;padding-top:12px}
@@ -1091,7 +1093,7 @@
     .car-nums{margin-top:9px;padding-top:8px}
     .car-nums dt{font-size:10px;letter-spacing:.04em}
     .car-nums dd{font-size:15px}
-    .car-add{display:none}
+    .car-add{display:grid;opacity:1;width:28px;height:28px;top:0;right:0}
     .brand-h{gap:12px;padding-bottom:16px;margin-bottom:18px}
     .make{width:34px;height:34px}
     .brand-name{font-size:22px}
@@ -1134,6 +1136,55 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .hero-in>*{animation:none;opacity:1}
   }
+
+  /* ── 功能引導（聚光燈） ─────────────────────────── */
+  .tour{position:fixed;inset:0;z-index:500;display:none}
+  .tour.on{display:block}
+  .tour-hole{position:fixed;left:0;top:0;width:0;height:0;border-radius:10px;pointer-events:none;z-index:501;
+    box-shadow:0 0 0 9999px rgba(8,8,12,.66),0 0 0 2px var(--accent);
+    will-change:left,top,width,height}  /* 不要過渡：切步驟立即到位 */
+  .tour-pop{position:fixed;z-index:502;width:min(380px,calc(100vw - 24px));padding:15px 17px;border-radius:12px;
+    background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  .tour-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--steel)}
+  .tour-top button{border:0;background:none;color:var(--steel);cursor:pointer;font:500 12px/1 var(--text);padding:2px}
+  .tour-top button:hover{color:var(--ink)}
+  .tour-pop h3{margin:8px 0 6px;font:600 16px/1.35 var(--disp)}
+  .tour-pop p{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+  .tour-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .tour-foot .btn{height:36px;padding:0 14px;font-size:13px}
+  .tour-foot .btn:disabled{opacity:.35;cursor:default}
+  @media(max-width:640px){
+    .tour-pop{left:12px!important;right:12px!important;top:auto!important;bottom:14px;width:auto}
+  }
+  #dBody .kv{cursor:help}
+  #dBody .kv.show-desc::after{content:attr(title);position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:4px;
+    padding:7px 9px;border-radius:4px;background:var(--ink);color:var(--paper);font-size:11.5px;line-height:1.5;
+    white-space:normal;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+  /* ── 移動端：篩選下拉、對比表 ───────────────────── */
+  @media(max-width:760px){
+    #clsMenu{position:fixed!important;left:12px;right:12px;width:auto!important;max-height:min(62vh,420px);z-index:160}
+    #clsMenu.open{display:block}
+  }
+  @media(max-width:720px){
+    .cmp-h{padding:10px 12px;gap:8px;min-height:0}
+    .cmp-h h2{font-size:16px}
+    .cmp-h p{order:5;flex:1 0 100%;font-size:11px;margin:0}
+    .cmp-h .btn{height:34px;padding:0 10px;font-size:12px}
+    .cmp-b{padding:0 0 54px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y}
+    .cmp thead th{width:360px;min-width:360px;max-width:360px;padding:10px 8px 8px}
+    .cmp thead th:first-child{width:100px;min-width:100px;max-width:100px;padding:10px 8px}
+    .cmp thead th .cmp-thumb{width:112px;height:56px;margin-bottom:5px}
+    .cmp thead th b{font-size:13px}
+    .cmp thead th em{font-size:10.5px;margin-top:3px}
+    .cmp tbody td{padding:7px 8px;font-size:12px;max-width:360px}
+    .cmp tbody td.f{font-size:11.5px;padding-left:8px}
+    .cmp tbody td.f em{display:none}
+    .cmp .csr{padding:2px 0;gap:2px}
+    .cmp .csr>span{font-size:9.5px}
+    .cmp .tline img{height:18px}
+  }
+
 </style>
 </head>
 <body>
@@ -1151,6 +1202,7 @@
       <a href="#catalogue" data-view="table">數據表</a>
       <button id="navCompare">並排比對</button>
       <button id="navGlossary">字段說明</button>
+      <button id="navTour">使用引導</button>
       <a href="updates.html">更新記錄</a>
       <a href="map.html">點位地圖</a>
       <a href="engines.html">引擎目錄</a>
@@ -1167,7 +1219,7 @@
       <a class="btn btn--solid" href="#catalogue">瀏覽全部車輛
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <button class="btn btn--ghost" id="heroCompare">並排比對</button>
+      <button class="btn btn--ghost tourbtn" id="heroTour">使用引導</button>
       <button class="btn btn--ghost" id="heroAbout">網站說明</button>
       <a class="btn btn--ghost mapbtn" href="map.html">點位地圖</a>
       <a class="btn btn--ghost engbtn" href="engines.html">引擎目錄</a>
@@ -1226,6 +1278,7 @@
         <button data-act="glossary">字段說明<kbd>199</kbd></button>
         <button data-act="compare">並排比對</button>
         <button data-act="about">網站說明</button>
+        <button data-act="tour">使用引導</button>
       </div>
     </div>
   </div>
@@ -1323,6 +1376,7 @@
           <li><button data-act="curves">輪胎曲線庫</button></li>
           <li><button data-act="compare">並排比對</button></li>
           <li><button data-act="about">網站說明</button></li>
+          <li><button data-act="tour">使用引導</button></li>
           <li><a href="feedback.html">問題反饋</a></li>
         </ul>
       </div>
@@ -1444,11 +1498,27 @@
   </div>
 </div>
 
+
+<div class="tour" id="tour" aria-hidden="true">
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-pop" id="tourPop" role="dialog" aria-label="使用引導">
+    <div class="tour-top"><span id="tourStep"></span><button id="tourSkip" type="button">跳過引導</button></div>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-foot">
+      <button class="btn btn--line" id="tourPrev" type="button">上一步</button>
+      <button class="btn btn--ink" id="tourNext" type="button">下一步</button>
+    </div>
+  </div>
+</div>
+
 <div class="cmp" id="cmp" aria-label="並排比對">
   <div class="cmp-h">
     <h2>並排比對</h2>
     <p id="cmpInfo"></p>
     <div class="grow"></div>
+    <button class="btn btn--line" id="cmpZoomOut" type="button" title="縮小對比表">－</button>
+    <button class="btn btn--line" id="cmpZoomIn" type="button" title="放大對比表">＋</button>
     <button class="btn btn--ink" id="btnCmpClose">退出比對</button>
   </div>
   <div class="cmp-b"><table id="cmpTbl"><thead></thead><tbody></tbody></table></div>
@@ -1745,6 +1815,7 @@ $("clsMenu").addEventListener("click", e => {
   $("clsLbl").textContent = lbl;
   const cc = S.cls ? ccOf(S.cls) : "var(--ink)";
   $("clsBtn").style.setProperty("--cc", cc);
+  $("clsBtn").style.setProperty("--ct", S.cls ? "#fff" : "var(--paper)");
   $("clsBtn").classList.toggle("on", !!S.cls);
   closeDD();
   if (prevTgrp !== S.tgrp) { renderGallery(); refreshCardBadges(); }
@@ -2353,6 +2424,10 @@ function clearFilters() {
   $("q").value = ""; $("fDrv").value = ""; $("fPlace").value = ""; $("fBrand").value = ""; $("fCtry").value = "";
   $("fBk").value = ""; $("fAcq").value = "";
   [...chips.children].forEach((x, i) => x.classList.toggle("on", i === 0));
+  $("clsLbl").textContent = "全部等級";
+  $("clsBtn").classList.remove("on");
+  $("clsBtn").style.setProperty("--cc", "var(--ink)");
+  $("clsBtn").style.setProperty("--ct", "var(--paper)");
   apply();
 }
 $("clearFilters").onclick = clearFilters;
@@ -3093,7 +3168,7 @@ function openCompare() {
   const ids = [...S.sel];
   if (ids.length < 2) { $("selbar").classList.add("on"); return; }
   const list = ids.map(id => cars.find(c => c.id === id)).filter(Boolean);
-  $("cmpInfo").textContent = `已選 ${list.length} 臺 · 全量字段 · 下劃線標出這一項更優的車`;
+  $("cmpInfo").textContent = `已選 ${list.length} 臺 · 全量字段 · 下劃線標出這一項更優的車` + (innerWidth <= 720 ? " · 左右滑動/雙指縮放" : "");
   document.querySelector("#cmpTbl thead").innerHTML = `<tr><th>字段</th>${list.map(c => {
     return `<th><img class="cmp-thumb" src="assets/car/${c.id}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>${esc(nm(c))}</b><em>${c.year} · ${c.cls} 級 · PI ${c.pi}</em></th>`;
   }).join("")}</tr>`;
@@ -3142,16 +3217,19 @@ function openCompare() {
     rows += `<tr><td class="f">${esc(f.cn)}<em>${esc(f.n)}</em></td>${tds}</tr>`;
   });
   document.querySelector("#cmpTbl tbody").innerHTML = exRows + rows;
+  setCmpZoom(innerWidth <= 720 ? 0.82 : 1);
   $("cmp").classList.add("on");
   document.body.style.overflow = "hidden";
 }
 $("btnCompare").onclick = openCompare;
-$("heroCompare").onclick = () => {
+$("heroTour").onclick = () => startTour();
+$("navCompare").onclick = () => {
   if (S.sel.size >= 2) openCompare();
   else { document.getElementById("catalogue").scrollIntoView({behavior: "smooth"}); }
 };
-$("navCompare").onclick = () => $("heroCompare").click();
 $("btnCmpClose").onclick = () => { $("cmp").classList.remove("on"); document.body.style.overflow = ""; };
+$("cmpZoomIn").onclick = () => setCmpZoom(CMP_ZOOM + 0.1);
+$("cmpZoomOut").onclick = () => setCmpZoom(CMP_ZOOM - 0.1);
 
 /* ── 彈層 ─────────────────────────────────────────── */
 const cmpsel = $("cmpSel");
@@ -3228,6 +3306,7 @@ moreMenu.addEventListener("click", e => {
   if (act === "curves") openCurves();
   if (act === "glossary") openGlossary();
   if (act === "about") openAbout();
+  if (act === "tour") startTour();
   if (act === "compare") { if (S.sel.size >= 2) openCompare(); else document.getElementById("catalogue").scrollIntoView({behavior: "smooth"}); }
 });
 document.addEventListener("click", () => { moreMenu.classList.remove("on"); moreBtn.setAttribute("aria-expanded", "false"); });
@@ -3236,6 +3315,7 @@ document.querySelectorAll('.foot [data-act]').forEach(b => b.onclick = () => {
   if (a === "curves") openCurves();
   if (a === "glossary") openGlossary();
   if (a === "about") openAbout();
+  if (a === "tour") startTour();
   if (a === "compare") { if (S.sel.size >= 2) openCompare(); else document.getElementById("catalogue").scrollIntoView({behavior: "smooth"}); }
 });
 
@@ -3756,6 +3836,285 @@ bootAuth();
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, 260);
 })();
+
+/* ── 移動端：等級下拉固定定位（避免被橫向滾動的 chips 裁切） ── */
+function placeClsMenu() {
+  const dd = $("clsDD"), btn = $("clsBtn"), menu = $("clsMenu");
+  if (!dd || !btn || !menu || !dd.classList.contains("open")) return;
+  const r = btn.getBoundingClientRect();
+  const mh = Math.min(420, innerHeight - 24);
+  const below = innerHeight - r.bottom - 12, above = r.top - 12;
+  if (innerWidth <= 760) {
+    menu.style.left = "12px"; menu.style.right = "12px";
+  } else {
+    menu.style.left = Math.max(8, Math.min(r.left, innerWidth - 244)) + "px"; menu.style.right = "auto";
+  }
+  if (below >= mh || below >= above) {
+    menu.style.top = (r.bottom + 6) + "px"; menu.style.bottom = "auto";
+    menu.style.maxHeight = Math.max(120, Math.min(mh, below)) + "px";
+  } else {
+    menu.style.top = "auto"; menu.style.bottom = (innerHeight - r.top + 6) + "px";
+    menu.style.maxHeight = Math.max(120, Math.min(mh, above)) + "px";
+  }
+}
+/* 菜單掛到 body：避免被 chips 的橫向滾動或 sticky 祖先的 fixed 包含塊帶偏 */
+(function () {
+  const dd = $("clsDD"), menu = $("clsMenu");
+  if (!dd || !menu) return;
+  document.body.appendChild(menu);
+  new MutationObserver(() => {
+    const open = dd.classList.contains("open");
+    menu.classList.toggle("open", open);
+    if (open) placeClsMenu();
+  }).observe(dd, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("scroll", () => { if (dd.classList.contains("open")) placeClsMenu(); }, { passive: true });
+  addEventListener("resize", () => { if (dd.classList.contains("open")) placeClsMenu(); });
+})();
+
+/* ── 對比表縮放（按鈕 + 雙指） ── */
+let CMP_ZOOM = 1;
+function setCmpZoom(z) {
+  CMP_ZOOM = Math.min(1.5, Math.max(0.55, Math.round(z * 100) / 100));
+  const t = $("cmpTbl");
+  if (t) t.style.zoom = String(CMP_ZOOM);
+}
+(function () {
+  const box = document.querySelector(".cmp-b");
+  if (!box) return;
+  let pinch = null;
+  box.addEventListener("touchstart", e => {
+    if (e.touches.length === 2) {
+      const a = e.touches[0], b = e.touches[1];
+      pinch = { d: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), z: CMP_ZOOM };
+    }
+  }, { passive: true });
+  box.addEventListener("touchmove", e => {
+    if (pinch && e.touches.length === 2) {
+      e.preventDefault();
+      const a = e.touches[0], b = e.touches[1];
+      setCmpZoom(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d);
+    }
+  }, { passive: false });
+  box.addEventListener("touchend", () => { if (!arguments.length) pinch = null; pinch = null; });
+})();
+
+/* ── 詳情字段：點按顯示說明（手機上代替 hover） ── */
+document.addEventListener("click", e => {
+  const kv = e.target.closest("#dBody .kv[title]");
+  if (!kv || !kv.title) return;
+  document.querySelectorAll("#dBody .kv.show-desc").forEach(x => { if (x !== kv) x.classList.remove("show-desc"); });
+  kv.classList.toggle("show-desc");
+});
+
+/* ── 功能引導：聚光燈 + 上一步/下一步 ── */
+const TOUR_KEY = "fh6.tour.v1";
+let tourIdx = 0, tourActive = false;
+const tourWait = ms => new Promise(r => setTimeout(r, ms));
+function tourTargetVisible(el) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0;
+}
+const TOUR_STEPS = [
+  {
+    title: "按等級 / 組別找車",
+    text: "點擊「全部等級」展開菜單：先選原廠等級（如 B 級），再選具體線上組別（如 S1 800公路）。每選中一項，下方車輛會立即篩選。",
+    target: () => $("clsMenu"),
+    before: async () => {
+      closeModals(); closeCar();
+      if (S.view !== "gallery") setView("gallery");
+      $("clsBtn").scrollIntoView({ block: "center" });
+      await tourWait(110);
+      if (!$("clsDD").classList.contains("open")) $("clsBtn").click();
+      await tourWait(30);
+      placeClsMenu();
+    },
+    after: () => { $("clsDD").classList.remove("open"); $("clsBtn").setAttribute("aria-expanded", "false"); }
+  },
+  {
+    title: "非原廠組別：按線上強度篩選",
+    text: "「原廠等級」下面是線上組別（如 A 700公路、S1 800公路）。點擊這些非原廠組別時，只會篩選該組別裏有線上強度的車型（Meta+、Meta、T0.5…），沒有線上強度的車不會出現在結果裏。",
+    target: () => $("clsMenu"),
+    before: async () => {
+      closeModals(); closeCar();
+      if (S.view !== "gallery") setView("gallery");
+      $("clsBtn").scrollIntoView({ block: "center" });
+      await tourWait(110);
+      if (!$("clsDD").classList.contains("open")) $("clsBtn").click();
+      await tourWait(50);
+      placeClsMenu();
+      // 滾到線上組別示例附近，方便對照文案
+      const menu = $("clsMenu");
+      const grp = [...menu.querySelectorAll(".gi[data-grp]")].find(b => b.dataset.grp === "A 700公路");
+      if (grp) menu.scrollTop = Math.max(0, grp.offsetTop - menu.clientHeight / 2);
+      await tourWait(40);
+    },
+    after: () => { closeDD(); $("clsBtn").setAttribute("aria-expanded", "false"); }
+  },
+  {
+    title: "查找 Meta 車輛",
+    text: "把「分組」切到「強度分級」：車輛會按 Meta+、Meta、T0.5、T1… 分段顯示，直接找到該強度段的全部車輛；點進詳情還能看到它在各線上組別的強度。",
+    target: () => document.querySelector('#groupBy [data-g="tier"]'),
+    before: async () => {
+      closeModals(); $("clsDD").classList.remove("open");
+      tourPrevGroup = S.group;
+      const b = document.querySelector('#groupBy [data-g="tier"]');
+      if (b && S.group !== "tier") b.click();
+      $("catalogue").scrollIntoView({ block: "start" });
+      await tourWait(80);
+    },
+    after: () => {
+      const b = tourPrevGroup && document.querySelector(`#groupBy [data-g="${tourPrevGroup}"]`);
+      if (b && S.group !== tourPrevGroup) b.click();
+      tourPrevGroup = null;
+    }
+  },
+  {
+    title: "詳情字段懸浮說明",
+    text: "打開任意車輛詳情：把鼠標停在字段名上，或手機端點一下字段，就能看到該字段的中文解釋、單位和取值說明。",
+    target: () => TOUR_STEPS[2]._el,
+    before: async () => {
+      closeModals(); closeCar();
+      openCar(247);
+      await tourWait(110);
+      const el = [...document.querySelectorAll("#dBody .kv[title]")].find(x => x.title && x.title.length > 6 && tourTargetVisible(x));
+      TOUR_STEPS[2]._el = el || document.querySelector("#dBody .kv");
+      if (TOUR_STEPS[2]._el) TOUR_STEPS[2]._el.scrollIntoView({ block: "center" });
+      await tourWait(80);
+    },
+    after: () => { closeCar(); }
+  },
+  {
+    title: "選擇要並排對比的車輛",
+    text: "在車卡右上角點「＋」加入對比（數據表裏也可以勾選），最少 2 臺、最多 6 臺。",
+    target: () => [...document.querySelectorAll("#gallery .car-add")].find(tourTargetVisible),
+    before: async () => {
+      closeModals(); closeCar();
+      $("catalogue").scrollIntoView({ block: "start" });
+      await tourWait(80);
+      const el = [...document.querySelectorAll("#gallery .car-add")].find(tourTargetVisible);
+      if (el) el.scrollIntoView({ block: "center" });
+      await tourWait(110);
+    }
+  },
+  {
+    title: "啓動並排比對",
+    text: "選好 2–6 臺後，底部工具欄的「並排比對」會亮起；點它進入全量數據對比。進入後可雙指捏合或用頂部 ＋ / − 縮放表格。",
+    target: () => $("btnCompare"),
+    before: async () => {
+      tourPrevSel = new Set(S.sel);
+      const picks = cars.filter(c => !c.npc && !S.sel.has(c.id)).slice(0, Math.max(0, 2 - S.sel.size)).map(c => c.id);
+      picks.forEach(id => toggleSel(id, true));
+      tourAdded = picks;
+      $("selbar").classList.add("on");
+      await tourWait(110);
+    },
+    after: () => {
+      (tourAdded || []).forEach(id => { if (!tourPrevSel || !tourPrevSel.has(id)) toggleSel(id, false); });
+      tourAdded = [];
+    }
+  },
+  {
+    title: "引擎目錄",
+    text: "點「引擎目錄」進入獨立引擎庫：713 個引擎、原廠安裝/可改裝車輛數，支持搜索；點「查看車輛」會跳回首頁並自動篩出所有能裝該引擎的車。",
+    target: () => tourFindLink("engines.html"),
+    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(80); }
+  },
+  {
+    title: "點位地圖",
+    text: "點「點位地圖」進入 FH6 世界互動地圖：875 個地標/賽事/挑戰點，支持三語名稱搜索、分類開關與縮放，點右上角可返回車輛索引。",
+    target: () => tourFindLink("map.html"),
+    before: async () => { closeModals(); closeCar(); window.scrollTo(0, 0); await tourWait(80); }
+  }
+];
+function tourFindLink(href) {
+  const els = [...document.querySelectorAll(`a[href="${href}"]`)].filter(tourTargetVisible);
+  return els.find(e => e.closest(".hero-acts")) || els.find(e => e.closest(".nav-links")) || els[0] || null;
+}
+let tourPrevGroup = null, tourPrevSel = null, tourAdded = [];
+
+function positionTour(el) {
+  const hole = $("tourHole"), pop = $("tourPop");
+  const pad = 6, vw = innerWidth, vh = innerHeight;
+  let r;
+  if (el) {
+    r = el.getBoundingClientRect();
+    // 菜單可能超出視口，裁剪到視口內
+    const x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad);
+    const w = Math.min(vw - 8 - x, r.width + pad * 2), h = Math.min(vh - 8 - y, r.height + pad * 2);
+    hole.style.left = x + "px"; hole.style.top = y + "px";
+    hole.style.width = Math.max(1, w) + "px"; hole.style.height = Math.max(1, h) + "px";
+    r = { left: x, top: y, right: x + w, bottom: y + h, width: w, height: h };
+  } else {
+    hole.style.left = (vw / 2 - 1) + "px"; hole.style.top = (vh / 2 - 1) + "px";
+    hole.style.width = "2px"; hole.style.height = "2px";
+    r = { left: vw / 2, top: vh / 2, right: vw / 2, bottom: vh / 2, width: 0, height: 0 };
+  }
+  if (vw <= 640) { pop.style.left = pop.style.top = ""; return; }
+  const pw = pop.offsetWidth || 360, ph = pop.offsetHeight || 180;
+  let left = Math.min(vw - pw - 12, Math.max(12, r.left + r.width / 2 - pw / 2));
+  let top = r.bottom + 14;
+  if (top + ph > vh - 12) top = Math.max(12, r.top - ph - 14);
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+}
+
+async function tourShow(i) {
+  if (!tourActive) return;
+  if (i < 0) i = 0;
+  if (i >= TOUR_STEPS.length) { endTour(); return; }
+  const prev = TOUR_STEPS[tourIdx];
+  if (prev && prev !== TOUR_STEPS[i] && prev.after) { try { prev.after(); } catch (e) {} }
+  tourIdx = i;
+  const st = TOUR_STEPS[i];
+  $("tourStep").textContent = `${i + 1} / ${TOUR_STEPS.length}`;
+  $("tourTitle").textContent = st.title;
+  $("tourText").textContent = st.text;
+  $("tourPrev").disabled = i === 0;
+  $("tourNext").textContent = i === TOUR_STEPS.length - 1 ? "完成" : "下一步";
+  $("tourHole").style.opacity = "0";
+  if (st.before) { try { await st.before(); } catch (e) {} }
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  document.querySelectorAll("[data-tour]").forEach(x => x.removeAttribute("data-tour"));
+  const el = typeof st.target === "function" ? st.target() : document.querySelector(st.target);
+  positionTour(el && tourTargetVisible(el) ? el : null);
+  $("tourHole").style.opacity = "1";
+  if (el && tourTargetVisible(el)) el.setAttribute("data-tour", "1");
+}
+
+function startTour() {
+  if (tourActive) return;
+  tourActive = true; tourIdx = 0;
+  $("tour").classList.add("on"); $("tour").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  tourShow(0);
+}
+function endTour(skip) {
+  if (!tourActive) return;
+  const cur = TOUR_STEPS[tourIdx];
+  if (cur && cur.after) { try { cur.after(); } catch (e) {} }
+  // 清掉可能殘留的步驟狀態
+  $("clsDD").classList.remove("open");
+  closeCar(); closeModals();
+  tourActive = false;
+  $("tour").classList.remove("on"); $("tour").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  try { localStorage.setItem(TOUR_KEY, "1"); } catch (e) {}
+  if (!skip) try { localStorage.setItem(TOUR_KEY, "1"); } catch (e) {}
+}
+$("tourSkip").onclick = () => endTour(true);
+$("tourNext").onclick = () => { if (tourIdx >= TOUR_STEPS.length - 1) endTour(); else tourShow(tourIdx + 1); };
+$("tourPrev").onclick = () => { if (tourIdx > 0) tourShow(tourIdx - 1); };
+$("navTour").onclick = startTour;
+addEventListener("resize", () => { if (tourActive) positionTour(TOUR_STEPS[tourIdx]._el || null); });
+addEventListener("scroll", () => { if (tourActive) positionTour((TOUR_STEPS[tourIdx]._el) || null); }, { passive: true });
+
+/* 自動引導：首次訪問自動開始；?tour=0 關閉自動，?tour=1 強制 */
+setTimeout(() => {
+  let seen = "";
+  try { seen = localStorage.getItem(TOUR_KEY) || ""; } catch (e) {}
+  const q = new URLSearchParams(location.search).get("tour");
+  if (q === "1" || (!seen && q !== "0")) startTour();
+}, 900);
 
 </script>
 </body>
